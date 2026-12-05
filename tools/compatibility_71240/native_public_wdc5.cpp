@@ -182,7 +182,9 @@ try
         throw std::runtime_error("expected table, DB2 path, reference path, optional readable-atlas scope");
     bool atlasReadableOnly = argc == 5 && std::string(argv[1]) == "UiTextureAtlas" &&
         std::string(argv[4]) == "--readable-atlas-only";
-    Require(argc == 4 || atlasReadableOnly, "unexpected scoped comparison");
+    bool skillReadableOnly = argc == 5 && std::string(argv[1]) == "SkillLineAbility" &&
+        std::string(argv[4]) == "--readable-skill-only";
+    Require(argc == 4 || atlasReadableOnly || skillReadableOnly, "unexpected scoped comparison");
     DB2Meta const& meta = SelectMeta(argv[1]);
     // Use real metadata order, including a non-leading inline ID and strings.
     // Expand real server metadata arrays to individual load-info columns.
@@ -233,36 +235,57 @@ try
         Require(expected.size() == 2571 && loader.GetRecordCount() == 2573 &&
             sectionRecords == 2573 && taggedRecords == 2 && loader.GetRecordCopyCount() == 0,
             "atlas scoped counts differ from R192 evidence");
+    else if (skillReadableOnly)
+        Require(expected.size() == 18155 && loader.GetRecordCount() == 18173 &&
+            sectionRecords == 18173 && taggedRecords == 33 && loader.GetRecordCopyCount() == 0,
+            "skill scoped counts differ from R193 evidence");
     else
         Require(loader.GetRecordCount() <= expected.size(), "unexpected native record count");
     Require(loader.GetRecordCopyCount() <= expected.size(), "unexpected copy count");
     Require(loader.GetMaxId() <= 10000000, "native index exceeds test bound");
 
     std::size_t checked = 0, unreadable = 0;
+    std::size_t rawMissing = 0, materializedMissing = 0, rawMatched = 0, materializedMatched = 0;
+    std::vector<std::size_t> rawDifferences(fields.size()), materializedDifferences(fields.size());
     std::map<uint32, bool> physicalIds;
     for (uint32 i = 0; i < loader.GetRecordCount(); ++i)
     {
         DB2Record record = loader.GetRecord(i);
         if (!record)
         {
-            Require(atlasReadableOnly, "unreadable native record (possibly encrypted)");
+            Require(atlasReadableOnly || skillReadableOnly, "unreadable native record (possibly encrypted)");
             ++unreadable;
             continue;
         }
         Require(physicalIds.emplace(record.GetId(), true).second, "duplicate native physical ID");
         auto found = expected.find(record.GetId());
-        Require(found != expected.end(), "native record absent from reference");
+        if (found == expected.end())
+        {
+            Require(skillReadableOnly, "native record absent from reference");
+            ++rawMissing;
+            continue;
+        }
         Row row;
         if (!meta.HasIndexFieldInData())
             row.push_back(std::to_string(record.GetId()));
         for (uint32 field = 0; field < meta.FieldCount; ++field)
             for (uint32 element = 0; element < meta.Fields[field].ArraySize; ++element)
                 row.push_back(ReadPhysicalScalar(record, meta.Fields[field], field, element));
-        Require(row == found->second, "typed native field differs from CSV");
-        checked += row.size();
+        if (row != found->second)
+        {
+            Require(skillReadableOnly, "typed native field differs from CSV");
+            for (std::size_t j = 0; j < row.size(); ++j)
+                rawDifferences[j] += row[j] != found->second[j];
+        }
+        else
+        {
+            ++rawMatched;
+            checked += row.size();
+        }
     }
 
-    Require(unreadable == (atlasReadableOnly ? 2u : 0u), "unexpected unreadable count");
+    Require(unreadable == (atlasReadableOnly ? 2u : skillReadableOnly ? 33u : 0u),
+        "unexpected unreadable count");
     uint32 indexSize = 0;
     char** rawIndex = nullptr;
     std::unique_ptr<char[]> materialized(loader.AutoProduceData(indexSize, rawIndex));
@@ -281,7 +304,13 @@ try
         if (!index[id])
             continue;
         auto found = expected.find(id);
-        Require(found != expected.end(), "extra materialized ID");
+        if (found == expected.end())
+        {
+            Require(skillReadableOnly, "extra materialized ID");
+            ++materializedMissing;
+            ++materializedRows;
+            continue;
+        }
         Row row;
         std::size_t offset = 0;
         for (auto const& field : fields)
@@ -304,11 +333,40 @@ try
             offset += width;
         }
         Require(offset == packedWidth, "packed record traversal mismatch");
-        Require(row == found->second, "materialized row differs from CSV");
+        if (row != found->second)
+        {
+            Require(skillReadableOnly, "materialized row differs from CSV");
+            for (std::size_t j = 0; j < row.size(); ++j)
+                materializedDifferences[j] += row[j] != found->second[j];
+        }
+        else
+            ++materializedMatched;
         ++materializedRows;
     }
-    Require(materializedRows == expected.size(), "missing materialized rows");
-    std::cout << (atlasReadableOnly ? "R193_NATIVE_PUBLIC_WDC5_READABLE_ONLY table=" :
+    if (skillReadableOnly)
+    {
+        std::cout << "R194_SKILL_RECONCILIATION native_readable=" << physicalIds.size()
+            << " native_unreadable=" << unreadable
+            << " raw_ids_missing_from_csv=" << rawMissing
+            << " raw_exact_rows=" << rawMatched
+            << " materialized_rows=" << materializedRows
+            << " materialized_ids_missing_from_csv=" << materializedMissing
+            << " materialized_exact_rows=" << materializedMatched
+            << " csv_rows_not_in_native_readable=" << expected.size() - (physicalIds.size() - rawMissing)
+            << std::endl;
+        for (std::size_t j = 0; j < fields.size(); ++j)
+            if (rawDifferences[j] || materializedDifferences[j])
+                std::cout << "R194_SKILL_FIELD_DIFFERENCE column=" << j
+                    << " raw_mismatches=" << rawDifferences[j]
+                    << " materialized_mismatches=" << materializedDifferences[j] << std::endl;
+        Require(physicalIds.size() == 18140 && rawMissing == 0 && rawMatched == 18140 &&
+            materializedRows == 18140 && materializedMissing == 0 && materializedMatched == 18140,
+            "skill readable-only field reconciliation failed");
+    }
+    else
+        Require(materializedRows == expected.size(), "missing materialized rows");
+    std::cout << (skillReadableOnly ? "R194_NATIVE_PUBLIC_SKILL_READABLE_ONLY table=" :
+        atlasReadableOnly ? "R193_NATIVE_PUBLIC_WDC5_READABLE_ONLY table=" :
         "R190_NATIVE_PUBLIC_WDC5_PASS table=") << argv[1]
         << " physical_records=" << loader.GetRecordCount()
         << " copy_records=" << loader.GetRecordCopyCount()

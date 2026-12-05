@@ -175,6 +175,12 @@ def main():
                     "csv_sha256": hashlib.sha256(payload).hexdigest()}), flush=True)
                 command = [executable, name, str(db2), str(reference)]
                 atlas_scope = name == "UiTextureAtlas"
+                skill_scope = name == "SkillLineAbility"
+                if skill_scope:
+                    if (hashlib.sha256(binary).hexdigest() != "94db0482552efaa9cd047520fd3dbd590050f5eaee89f45b7806bf53cf2d0641" or
+                            hashlib.sha256(payload).hexdigest() != "14b80d06372b4615c8d97c2a53c5e32729d88579480931644dfaf6da8891c0ab"):
+                        raise EvidenceError("skill inputs differ from sealed R193 evidence")
+                    command.append("--readable-skill-only")
                 if atlas_scope:
                     if (hashlib.sha256(binary).hexdigest() != "99d84ceb9658829b530dedb821bbc62c5df49e85bf27e456265a9a469d39e538" or
                             hashlib.sha256(payload).hexdigest() != "ef250245fbd308837222efe7e89ce6fd56e9be2d882664c915777ae6e84a91e3"):
@@ -183,25 +189,31 @@ def main():
                 result = subprocess.run(command,
                     text=True, capture_output=True, timeout=60, check=False)
                 for line in result.stdout.splitlines():
-                    if line.startswith(("R192_NATIVE_RECORD_COUNTS", "R190_NATIVE_PUBLIC_WDC5_PASS", "R193_NATIVE_PUBLIC_WDC5_READABLE_ONLY")):
+                    if line.startswith(("R192_NATIVE_RECORD_COUNTS", "R190_NATIVE_PUBLIC_WDC5_PASS",
+                                        "R193_NATIVE_PUBLIC_WDC5_READABLE_ONLY", "R194_NATIVE_PUBLIC_SKILL_READABLE_ONLY",
+                                        "R194_SKILL_RECONCILIATION", "R194_SKILL_FIELD_DIFFERENCE")):
                         print(line, flush=True)
-                expected_marker = ("R193_NATIVE_PUBLIC_WDC5_READABLE_ONLY" if atlas_scope
+                expected_marker = ("R194_NATIVE_PUBLIC_SKILL_READABLE_ONLY" if skill_scope
+                                   else "R193_NATIVE_PUBLIC_WDC5_READABLE_ONLY" if atlas_scope
                                    else "R190_NATIVE_PUBLIC_WDC5_PASS")
                 if result.returncode or not any(line.startswith(expected_marker)
                                                 for line in result.stdout.splitlines()):
                     raise EvidenceError(f"native comparison rejected table (exit {result.returncode}): {result.stderr[:250]}")
+                verified_count = 18140 if skill_scope else len(rows)
                 print(json.dumps({"table": name, "requested_build": BUILD, "fileDataId": fdid,
-                    "layout_hash": layout, "record_count": len(rows),
-                    "materialized_fields": len(rows) * len(columns),
+                    "layout_hash": layout, "record_count": verified_count,
+                    "csv_record_count": len(rows), "unmatched_csv_records": len(rows) - verified_count,
+                    "materialized_fields": verified_count * len(columns),
                     "packed_record_bytes": sum(bits // 8 if bits else 96 for _, bits, _ in columns),
                     "binary_sha256": hashlib.sha256(binary).hexdigest(),
                     "csv_sha256": hashlib.sha256(payload).hexdigest(),
-                    "native_wdc5_matches_public_csv": True,
-                    "full_binary_table_verified": not atlas_scope,
-                    "unreadable_records": 2 if atlas_scope else 0,
+                    "native_wdc5_matches_public_csv": not skill_scope,
+                    "all_readable_rows_match_csv": True,
+                    "full_binary_table_verified": not (atlas_scope or skill_scope),
+                    "unreadable_records": 33 if skill_scope else 2 if atlas_scope else 0,
                     "owner_client_identity_verified": False}),
                     flush=True)
-                (readable_only if atlas_scope else accepted).append(name)
+                (readable_only if atlas_scope or skill_scope else accepted).append(name)
             except (EvidenceError, OSError, subprocess.SubprocessError) as exc:
                 print(json.dumps({"table": name, "accepted": False, "reason": str(exc)[:350]}), flush=True)
             finally:
@@ -210,7 +222,9 @@ def main():
         "readable_only_tables": readable_only, "full_acceptance": len(accepted) == len(TABLES),
         "expected_tables": list(TABLES), "build_auth_key_verified": False,
         "numeric_opcode_mapping_verified": False, "playable": False}), flush=True)
-    return 0 if len(accepted) == len(TABLES) - 1 and readable_only == ["UiTextureAtlas"] else 1
+    # The scoped acceptance job checks exactly these two readable-only sets;
+    # neither is promoted to a complete table match.
+    return 0 if len(accepted) == len(TABLES) - 2 and readable_only == ["UiTextureAtlas", "SkillLineAbility"] else 1
 
 
 if __name__ == "__main__":
