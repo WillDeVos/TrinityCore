@@ -847,23 +847,24 @@ struct AreaPOIMeta
 
 struct AreaPOIStateMeta
 {
-    static constexpr DB2MetaField Fields[5] =
+    static constexpr DB2MetaField Fields[6] =
     {
-        { .Type = FT_STRING,               .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING             , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE               , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE               , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
     };
 
     static constexpr DB2Meta Instance =
     {
         .FileDataId         = 1000631,
         .IndexField         = -1,
-        .ParentIndexField   = 4,
-        .FieldCount         = 5,
-        .FileFieldCount     = 4,
-        .LayoutHash         = 0x60943110,
+        .ParentIndexField   = 5,
+        .FieldCount         = 6,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0xB7EBEB5A,
         .Fields             = Fields
     };
 };
@@ -891,7 +892,7 @@ struct AreaPOIUiWidgetSetMeta
 
 struct AreaTableMeta
 {
-    static constexpr DB2MetaField Fields[23] =
+    static constexpr DB2MetaField Fields[24] =
     {
         { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_STRING,               .ArraySize =  1, .IsSigned =  true },
@@ -904,6 +905,7 @@ struct AreaTableMeta
         { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned = false },
         { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned = false },
         { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE               , .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned = false },
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned = false },
         { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned = false },
@@ -923,9 +925,9 @@ struct AreaTableMeta
         .FileDataId         = 1353545,
         .IndexField         = -1,
         .ParentIndexField   = -1,
-        .FieldCount         = 23,
-        .FileFieldCount     = 23,
-        .LayoutHash         = 0x5DB1A3FF,
+        .FieldCount         = 24,
+        .FileFieldCount     = 24,
+        .LayoutHash         = 0x9995B797,
         .Fields             = Fields
     };
 };
@@ -2811,14 +2813,15 @@ struct Cfg_GameRulesMeta
 
 struct Cfg_RegionsMeta
 {
-    static constexpr DB2MetaField Fields[6] =
+    static constexpr DB2MetaField Fields[7] =
     {
         { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING             , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT              , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE               , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
     };
 
     static constexpr DB2Meta Instance =
@@ -2826,9 +2829,9 @@ struct Cfg_RegionsMeta
         .FileDataId         = 1082876,
         .IndexField         = -1,
         .ParentIndexField   = -1,
-        .FieldCount         = 6,
-        .FileFieldCount     = 6,
-        .LayoutHash         = 0xFB9CBD8A,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0x66694D4D,
         .Fields             = Fields
     };
 };
@@ -3203,11 +3206,12 @@ struct CharacterFacialHairStylesMeta
 
 struct CharacterLoadoutMeta
 {
-    static constexpr DB2MetaField Fields[4] =
+    static constexpr DB2MetaField Fields[5] =
     {
         { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_INT,                  .ArraySize =  2, .IsSigned =  true },
     };
 
@@ -3216,9 +3220,9 @@ struct CharacterLoadoutMeta
         .FileDataId         = 1344281,
         .IndexField         = -1,
         .ParentIndexField   = -1,
-        .FieldCount         = 4,
-        .FileFieldCount     = 4,
-        .LayoutHash         = 0xA5B16B13,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x713CE8BB,
         .Fields             = Fields
     };
 };
@@ -4247,12 +4251,13 @@ struct ChrRacesMeta
 
 struct ChrRacesCreateScreenIconMeta
 {
-    static constexpr DB2MetaField Fields[4] =
+    static constexpr DB2MetaField Fields[5] =
     {
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE               , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
     };
 
     static constexpr DB2Meta Instance =
@@ -4260,9 +4265,9 @@ struct ChrRacesCreateScreenIconMeta
         .FileDataId         = 4566929,
         .IndexField         = 0,
         .ParentIndexField   = 1,
-        .FieldCount         = 4,
-        .FileFieldCount     = 4,
-        .LayoutHash         = 0x24C83D97,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x244A3430,
         .Fields             = Fields
     };
 };
@@ -5730,24 +5735,26 @@ struct CreatureMeta
 
 struct CreatureDifficultyMeta
 {
-    static constexpr DB2MetaField Fields[6] =
+    static constexpr DB2MetaField Fields[8] =
     {
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  9, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT              , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  9, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
     };
 
     static constexpr DB2Meta Instance =
     {
         .FileDataId         = 879282,
         .IndexField         = -1,
-        .ParentIndexField   = 5,
-        .FieldCount         = 6,
-        .FileFieldCount     = 5,
-        .LayoutHash         = 0x29113DAF,
+        .ParentIndexField   = 7,
+        .FieldCount         = 8,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0x2A5DE105,
         .Fields             = Fields
     };
 };
@@ -6472,7 +6479,7 @@ struct CurrencyContainerMeta
 
 struct CurrencyTypesMeta
 {
-    static constexpr DB2MetaField Fields[22] =
+    static constexpr DB2MetaField Fields[23] =
     {
         { .Type = FT_STRING,               .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_STRING,               .ArraySize =  1, .IsSigned =  true },
@@ -6491,6 +6498,7 @@ struct CurrencyTypesMeta
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned = false },
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned = false },
         { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned = false },
         { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned = false },
@@ -6503,9 +6511,9 @@ struct CurrencyTypesMeta
         .FileDataId         = 1095531,
         .IndexField         = -1,
         .ParentIndexField   = -1,
-        .FieldCount         = 22,
-        .FileFieldCount     = 22,
-        .LayoutHash         = 0xFA3226AB,
+        .FieldCount         = 23,
+        .FileFieldCount     = 23,
+        .LayoutHash         = 0xEBEAF439,
         .Fields             = Fields
     };
 };
@@ -7778,7 +7786,7 @@ struct ExtraAbilityInfoMeta
 
 struct FactionMeta
 {
-    static constexpr DB2MetaField Fields[20] =
+    static constexpr DB2MetaField Fields[21] =
     {
         { .Type = FT_STRING,               .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_STRING,               .ArraySize =  1, .IsSigned =  true },
@@ -7790,6 +7798,7 @@ struct FactionMeta
         { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned = false },
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_SHORT,                .ArraySize =  4, .IsSigned =  true },
         { .Type = FT_SHORT,                .ArraySize =  4, .IsSigned = false },
         { .Type = FT_INT,                  .ArraySize =  4, .IsSigned =  true },
@@ -7807,9 +7816,9 @@ struct FactionMeta
         .FileDataId         = 1361972,
         .IndexField         = -1,
         .ParentIndexField   = -1,
-        .FieldCount         = 20,
-        .FileFieldCount     = 20,
-        .LayoutHash         = 0xE7553DC7,
+        .FieldCount         = 21,
+        .FileFieldCount     = 21,
+        .LayoutHash         = 0x6D443C38,
         .Fields             = Fields
     };
 };
@@ -9887,10 +9896,11 @@ struct GlobalColorMeta
 
 struct GlobalCurveMeta
 {
-    static constexpr DB2MetaField Fields[2] =
+    static constexpr DB2MetaField Fields[3] =
     {
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
     };
 
     static constexpr DB2Meta Instance =
@@ -9898,9 +9908,9 @@ struct GlobalCurveMeta
         .FileDataId         = 3752002,
         .IndexField         = -1,
         .ParentIndexField   = -1,
-        .FieldCount         = 2,
-        .FileFieldCount     = 2,
-        .LayoutHash         = 0xBED3B583,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x1DC57BDD,
         .Fields             = Fields
     };
 };
@@ -10298,38 +10308,39 @@ struct GroundEffectTextureMeta
 
 struct GroupFinderActivityMeta
 {
-    static constexpr DB2MetaField Fields[20] =
+    static constexpr DB2MetaField Fields[21] =
     {
-        { .Type = FT_STRING,               .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_STRING,               .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING             , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING             , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE               , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE               , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT              , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT              , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT              , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT              , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE               , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE               , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
     };
 
     static constexpr DB2Meta Instance =
     {
         .FileDataId         = 974813,
-        .IndexField         = -1,
+        .IndexField         = 2,
         .ParentIndexField   = -1,
-        .FieldCount         = 20,
-        .FileFieldCount     = 20,
-        .LayoutHash         = 0xC3DB15C2,
+        .FieldCount         = 21,
+        .FileFieldCount     = 21,
+        .LayoutHash         = 0x410A29E6,
         .Fields             = Fields
     };
 };
@@ -10920,13 +10931,14 @@ struct HouseDecorThemeSetMeta
 
 struct HouseExteriorWmoDataMeta
 {
-    static constexpr DB2MetaField Fields[5] =
+    static constexpr DB2MetaField Fields[6] =
     {
-        { .Type = FT_STRING,               .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING             , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
     };
 
     static constexpr DB2Meta Instance =
@@ -10934,9 +10946,9 @@ struct HouseExteriorWmoDataMeta
         .FileDataId         = 6931309,
         .IndexField         = 1,
         .ParentIndexField   = -1,
-        .FieldCount         = 5,
-        .FileFieldCount     = 5,
-        .LayoutHash         = 0x95E7A088,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0x8600AEC8,
         .Fields             = Fields
     };
 };
@@ -11311,13 +11323,14 @@ struct InvasionClientDataMeta
 
 struct ItemMeta
 {
-    static constexpr DB2MetaField Fields[15] =
+    static constexpr DB2MetaField Fields[16] =
     {
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned = false },
         { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned = false },
         { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned = false },
@@ -11335,9 +11348,9 @@ struct ItemMeta
         .FileDataId         = 841626,
         .IndexField         = -1,
         .ParentIndexField   = -1,
-        .FieldCount         = 15,
-        .FileFieldCount     = 15,
-        .LayoutHash         = 0x996192AA,
+        .FieldCount         = 16,
+        .FileFieldCount     = 16,
+        .LayoutHash         = 0x9A2A4834,
         .Fields             = Fields
     };
 };
@@ -12584,19 +12597,20 @@ struct ItemOffsetCurveMeta
 
 struct ItemPetFoodMeta
 {
-    static constexpr DB2MetaField Fields[1] =
+    static constexpr DB2MetaField Fields[2] =
     {
-        { .Type = FT_STRING,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING             , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned = false },
     };
 
     static constexpr DB2Meta Instance =
     {
         .FileDataId         = 1302240,
-        .IndexField         = -1,
+        .IndexField         = 1,
         .ParentIndexField   = -1,
-        .FieldCount         = 1,
-        .FileFieldCount     = 1,
-        .LayoutHash         = 0xDAD218A6,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x798F6B1A,
         .Fields             = Fields
     };
 };
@@ -12835,7 +12849,7 @@ struct ItemSetSpellMeta
 
 struct ItemSparseMeta
 {
-    static constexpr DB2MetaField Fields[67] =
+    static constexpr DB2MetaField Fields[68] =
     {
         { .Type = FT_STRING,               .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_STRING,               .ArraySize =  1, .IsSigned =  true },
@@ -12904,6 +12918,7 @@ struct ItemSparseMeta
         { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE               , .ArraySize =  1, .IsSigned = false },
     };
 
     static constexpr DB2Meta Instance =
@@ -12911,9 +12926,9 @@ struct ItemSparseMeta
         .FileDataId         = 1572924,
         .IndexField         = -1,
         .ParentIndexField   = -1,
-        .FieldCount         = 67,
-        .FileFieldCount     = 67,
-        .LayoutHash         = 0x1C17D17F,
+        .FieldCount         = 68,
+        .FileFieldCount     = 68,
+        .LayoutHash         = 0x6FCC3191,
         .Fields             = Fields
     };
 };
@@ -13701,105 +13716,128 @@ struct LightMeta
 
 struct LightDataMeta
 {
-    static constexpr DB2MetaField Fields[47] =
+    static constexpr DB2MetaField Fields[63] =
     {
-        { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  4, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  4, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT              , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT              , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  4, .IsSigned =  true },
     };
 
     static constexpr DB2Meta Instance =
     {
         .FileDataId         = 1375580,
-        .IndexField         = -1,
-        .ParentIndexField   = 0,
-        .FieldCount         = 47,
-        .FileFieldCount     = 47,
-        .LayoutHash         = 0x6ABF2921,
+        .IndexField         = 0,
+        .ParentIndexField   = 1,
+        .FieldCount         = 63,
+        .FileFieldCount     = 63,
+        .LayoutHash         = 0x360DA016,
         .Fields             = Fields
     };
 };
 
 struct LightParamsMeta
 {
-    static constexpr DB2MetaField Fields[32] =
+    static constexpr DB2MetaField Fields[39] =
     {
-        { .Type = FT_FLOAT,                .ArraySize =  3, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  3, .IsSigned =  true },
-        { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_BYTE               , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT              , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE               , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
     };
 
     static constexpr DB2Meta Instance =
@@ -13807,9 +13845,9 @@ struct LightParamsMeta
         .FileDataId         = 1334669,
         .IndexField         = -1,
         .ParentIndexField   = -1,
-        .FieldCount         = 32,
-        .FileFieldCount     = 32,
-        .LayoutHash         = 0xCAE394E7,
+        .FieldCount         = 39,
+        .FileFieldCount     = 39,
+        .LayoutHash         = 0xA7F31923,
         .Fields             = Fields
     };
 };
@@ -14167,23 +14205,25 @@ struct LoadingScreensMeta
 
 struct LocaleMeta
 {
-    static constexpr DB2MetaField Fields[5] =
+    static constexpr DB2MetaField Fields[7] =
     {
-        { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_STRING             , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE               , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE               , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE               , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE               , .ArraySize =  1, .IsSigned = false },
     };
 
     static constexpr DB2Meta Instance =
     {
         .FileDataId         = 801706,
-        .IndexField         = -1,
+        .IndexField         = 1,
         .ParentIndexField   = -1,
-        .FieldCount         = 5,
-        .FileFieldCount     = 5,
-        .LayoutHash         = 0x95961A74,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0x70ECE967,
         .Fields             = Fields
     };
 };
@@ -14529,7 +14569,7 @@ struct ManifestInterfaceItemIconMeta
 
 struct MapMeta
 {
-    static constexpr DB2MetaField Fields[25] =
+    static constexpr DB2MetaField Fields[26] =
     {
         { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_STRING,               .ArraySize =  1, .IsSigned =  true },
@@ -14553,6 +14593,7 @@ struct MapMeta
         { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_INT,                  .ArraySize =  3, .IsSigned =  true },
@@ -14563,9 +14604,9 @@ struct MapMeta
         .FileDataId         = 1349477,
         .IndexField         = -1,
         .ParentIndexField   = -1,
-        .FieldCount         = 25,
-        .FileFieldCount     = 25,
-        .LayoutHash         = 0x75863E23,
+        .FieldCount         = 26,
+        .FileFieldCount     = 26,
+        .LayoutHash         = 0xD43AFAC3,
         .Fields             = Fields
     };
 };
@@ -15748,11 +15789,12 @@ struct NPCSoundsMeta
 
 struct NameGenMeta
 {
-    static constexpr DB2MetaField Fields[3] =
+    static constexpr DB2MetaField Fields[4] =
     {
         { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE               , .ArraySize =  1, .IsSigned = false },
     };
 
     static constexpr DB2Meta Instance =
@@ -15760,9 +15802,9 @@ struct NameGenMeta
         .FileDataId         = 1122117,
         .IndexField         = -1,
         .ParentIndexField   = -1,
-        .FieldCount         = 3,
-        .FileFieldCount     = 3,
-        .LayoutHash         = 0x3CA45193,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x584300FA,
         .Fields             = Fields
     };
 };
@@ -19647,25 +19689,26 @@ struct SkillLineMeta
 
 struct SkillLineAbilityMeta
 {
-    static constexpr DB2MetaField Fields[17] =
+    static constexpr DB2MetaField Fields[18] =
     {
-        { .Type = FT_STRING,               .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_STRING,               .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_STRING             , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING             , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE               , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  2, .IsSigned =  true },
     };
 
     static constexpr DB2Meta Instance =
@@ -19673,9 +19716,9 @@ struct SkillLineAbilityMeta
         .FileDataId         = 1266278,
         .IndexField         = 2,
         .ParentIndexField   = 3,
-        .FieldCount         = 17,
-        .FileFieldCount     = 17,
-        .LayoutHash         = 0xF98AA48E,
+        .FieldCount         = 18,
+        .FileFieldCount     = 18,
+        .LayoutHash         = 0x224F7EA0,
         .Fields             = Fields
     };
 };
@@ -21128,9 +21171,10 @@ struct SpellDispelTypeMeta
 
 struct SpellDurationMeta
 {
-    static constexpr DB2MetaField Fields[3] =
+    static constexpr DB2MetaField Fields[4] =
     {
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
     };
@@ -21140,9 +21184,9 @@ struct SpellDurationMeta
         .FileDataId         = 1137828,
         .IndexField         = -1,
         .ParentIndexField   = -1,
-        .FieldCount         = 3,
-        .FileFieldCount     = 3,
-        .LayoutHash         = 0xA931BD2B,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x4FDF0951,
         .Fields             = Fields
     };
 };
@@ -23364,7 +23408,7 @@ struct TraitCostMeta
 
 struct TraitCurrencyMeta
 {
-    static constexpr DB2MetaField Fields[7] =
+    static constexpr DB2MetaField Fields[8] =
     {
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned = false },
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
@@ -23373,6 +23417,7 @@ struct TraitCurrencyMeta
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
     };
 
     static constexpr DB2Meta Instance =
@@ -23380,16 +23425,16 @@ struct TraitCurrencyMeta
         .FileDataId         = 4524216,
         .IndexField         = 0,
         .ParentIndexField   = -1,
-        .FieldCount         = 7,
-        .FileFieldCount     = 7,
-        .LayoutHash         = 0x7E04D40D,
+        .FieldCount         = 8,
+        .FileFieldCount     = 8,
+        .LayoutHash         = 0xA8B0874B,
         .Fields             = Fields
     };
 };
 
 struct TraitCurrencySourceMeta
 {
-    static constexpr DB2MetaField Fields[9] =
+    static constexpr DB2MetaField Fields[10] =
     {
         { .Type = FT_STRING,               .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned = false },
@@ -23399,6 +23444,7 @@ struct TraitCurrencySourceMeta
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
     };
 
@@ -23407,9 +23453,9 @@ struct TraitCurrencySourceMeta
         .FileDataId         = 4539393,
         .IndexField         = 1,
         .ParentIndexField   = 2,
-        .FieldCount         = 9,
-        .FileFieldCount     = 9,
-        .LayoutHash         = 0x3FE6D68D,
+        .FieldCount         = 10,
+        .FileFieldCount     = 10,
+        .LayoutHash         = 0x4C49B6AA,
         .Fields             = Fields
     };
 };
@@ -23750,7 +23796,7 @@ struct TraitSubTreeMeta
 
 struct TraitSystemMeta
 {
-    static constexpr DB2MetaField Fields[6] =
+    static constexpr DB2MetaField Fields[7] =
     {
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned = false },
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
@@ -23758,6 +23804,7 @@ struct TraitSystemMeta
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
         { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
     };
 
     static constexpr DB2Meta Instance =
@@ -23765,9 +23812,9 @@ struct TraitSystemMeta
         .FileDataId         = 4635649,
         .IndexField         = 0,
         .ParentIndexField   = -1,
-        .FieldCount         = 6,
-        .FileFieldCount     = 6,
-        .LayoutHash         = 0x495EE552,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0xC42D9A70,
         .Fields             = Fields
     };
 };
@@ -25293,18 +25340,19 @@ struct UiModelSceneMeta
 
 struct UiModelSceneActorMeta
 {
-    static constexpr DB2MetaField Fields[10] =
+    static constexpr DB2MetaField Fields[11] =
     {
         { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  3, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_FLOAT,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT              , .ArraySize =  1, .IsSigned =  true },
     };
 
     static constexpr DB2Meta Instance =
@@ -25312,9 +25360,9 @@ struct UiModelSceneActorMeta
         .FileDataId         = 1548214,
         .IndexField         = 2,
         .ParentIndexField   = 3,
-        .FieldCount         = 10,
-        .FileFieldCount     = 10,
-        .LayoutHash         = 0xDC34C10E,
+        .FieldCount         = 11,
+        .FileFieldCount     = 11,
+        .LayoutHash         = 0xB777EC3A,
         .Fields             = Fields
     };
 };
@@ -25433,13 +25481,14 @@ struct UiQuestDetailsThemeMeta
 
 struct UiTextureAtlasMeta
 {
-    static constexpr DB2MetaField Fields[5] =
+    static constexpr DB2MetaField Fields[6] =
     {
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_INT,                  .ArraySize =  1, .IsSigned =  true },
-        { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_SHORT,                .ArraySize =  1, .IsSigned = false },
-        { .Type = FT_BYTE,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT                , .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT              , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT              , .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE               , .ArraySize =  1, .IsSigned = false },
     };
 
     static constexpr DB2Meta Instance =
@@ -25447,9 +25496,9 @@ struct UiTextureAtlasMeta
         .FileDataId         = 897470,
         .IndexField         = 0,
         .ParentIndexField   = -1,
-        .FieldCount         = 5,
-        .FileFieldCount     = 5,
-        .LayoutHash         = 0xEF905486,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0x91378408,
         .Fields             = Fields
     };
 };

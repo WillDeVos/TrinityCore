@@ -1,0 +1,601 @@
+{
+  "schema": "r166-pinned-independent-wowdbdefs-71240-v1",
+  "scope": "part2",
+  "verifiedSource": "wowdev/WoWDBDefs",
+  "items": [
+    {
+      "table": "AreaPOIState",
+      "layoutHash": "0xB7EBEB5A",
+      "publicDbdBlob": "9bfe4868f1fd70a3e25d02b00486656ad1845d04",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 1000631,
+      "index": -1,
+      "parent": 5,
+      "fieldCount": 6,
+      "fileFieldCount": 5,
+      "fields": [
+        {
+          "name": "Description_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "WorldStateValue",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "IconEnumValue",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "UiTextureAtlasMemberID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "UiTextureAtlasMemberIconGlowID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "AreaPoiID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        }
+      ]
+    },
+    {
+      "table": "Cfg_Regions",
+      "layoutHash": "0x66694D4D",
+      "publicDbdBlob": "465290370321d470087bfb2d8702867c2990cbb0",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 1082876,
+      "index": -1,
+      "parent": -1,
+      "fieldCount": 7,
+      "fileFieldCount": 7,
+      "fields": [
+        {
+          "name": "Tag",
+          "type": "FT_STRING_NOT_LOCALIZED",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Name_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Region_ID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "Raidorigin",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "Region_group_mask",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "Challenge_origin",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "Cfg_TimeEventRegionGroupID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        }
+      ]
+    },
+    {
+      "table": "CharacterLoadout",
+      "layoutHash": "0x713CE8BB",
+      "publicDbdBlob": "7e9993dca4c92d10a2ea5059b12ee4c4ed552a57",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 1344281,
+      "index": -1,
+      "parent": -1,
+      "fieldCount": 5,
+      "fileFieldCount": 5,
+      "fields": [
+        {
+          "name": "ChrClassID",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Purpose",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ModID",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "Field_1_60_1_69876_003",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Racemask",
+          "type": "FT_INT",
+          "size": 2,
+          "signed": true
+        }
+      ]
+    },
+    {
+      "table": "ChrRacesCreateScreenIcon",
+      "layoutHash": "0x244A3430",
+      "publicDbdBlob": "2dd9d43d25e461314664edcfa4365b5903de7f6d",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 4566929,
+      "index": 0,
+      "parent": 1,
+      "fieldCount": 5,
+      "fileFieldCount": 5,
+      "fields": [
+        {
+          "name": "ID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "ChrRacesID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Sex",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "RaceIcon",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "RaceIconSD",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        }
+      ]
+    },
+    {
+      "table": "CurrencyTypes",
+      "layoutHash": "0xEBEAF439",
+      "publicDbdBlob": "5cc64f9a8713407cbde52dfb4d39a0086f7b138b",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 1095531,
+      "index": -1,
+      "parent": -1,
+      "fieldCount": 23,
+      "fileFieldCount": 23,
+      "fields": [
+        {
+          "name": "Name_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Description_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "CategoryID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "InventoryIconFileID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "SpellWeight",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "SpellCategory",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "MaxQty",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "MaxEarnablePerWeek",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "Quality",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "FactionID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ItemGroupSoundsID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "XpQuestDifficulty",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "AwardConditionID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "MaxQtyWorldStateID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "RechargingAmountPerCycle",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "RechargingCycleDurationMS",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "WarbondTransferPercentage",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "MaxQtyCurveID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "OrderIndex",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "RecraftReagentCountPercentage",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "OrderSource",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "MCRCurrencyID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Flags",
+          "type": "FT_INT",
+          "size": 2,
+          "signed": true
+        }
+      ]
+    },
+    {
+      "table": "Faction",
+      "layoutHash": "0x6D443C38",
+      "publicDbdBlob": "64edbc3d1dad1ff8e91e02d3503516b3ba33ea78",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 1361972,
+      "index": -1,
+      "parent": -1,
+      "fieldCount": 21,
+      "fileFieldCount": 21,
+      "fields": [
+        {
+          "name": "Name_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Description_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ReputationIndex",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ParentFactionID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "Expansion",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "FriendshipRepID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "Flags",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ParagonFactionID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "RenownFactionID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "RenownCurrencyID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "RenownThresholdCurveID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ReputationClassMask",
+          "type": "FT_SHORT",
+          "size": 4,
+          "signed": true
+        },
+        {
+          "name": "ReputationFlags",
+          "type": "FT_SHORT",
+          "size": 4,
+          "signed": false
+        },
+        {
+          "name": "ReputationBase",
+          "type": "FT_INT",
+          "size": 4,
+          "signed": true
+        },
+        {
+          "name": "ReputationMax",
+          "type": "FT_INT",
+          "size": 4,
+          "signed": true
+        },
+        {
+          "name": "ParentFactionMod",
+          "type": "FT_FLOAT",
+          "size": 2,
+          "signed": true
+        },
+        {
+          "name": "ParentFactionCap",
+          "type": "FT_BYTE",
+          "size": 2,
+          "signed": false
+        },
+        {
+          "name": "ReputationRaceMasks0",
+          "type": "FT_INT",
+          "size": 2,
+          "signed": true
+        },
+        {
+          "name": "ReputationRaceMasks1",
+          "type": "FT_INT",
+          "size": 2,
+          "signed": true
+        },
+        {
+          "name": "ReputationRaceMasks2",
+          "type": "FT_INT",
+          "size": 2,
+          "signed": true
+        },
+        {
+          "name": "ReputationRaceMasks3",
+          "type": "FT_INT",
+          "size": 2,
+          "signed": true
+        }
+      ]
+    },
+    {
+      "table": "GlobalCurve",
+      "layoutHash": "0x1DC57BDD",
+      "publicDbdBlob": "a257ac68a1362a3085b8b7416b7768b3a983d4a7",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 3752002,
+      "index": -1,
+      "parent": -1,
+      "fieldCount": 3,
+      "fileFieldCount": 3,
+      "fields": [
+        {
+          "name": "CurveID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Type",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Subtype",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        }
+      ]
+    },
+    {
+      "table": "HouseExteriorWmoData",
+      "layoutHash": "0x8600AEC8",
+      "publicDbdBlob": "bedf406d6c1af796dff54243f752a996a354e0d6",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 6931309,
+      "index": 1,
+      "parent": -1,
+      "fieldCount": 6,
+      "fileFieldCount": 6,
+      "fields": [
+        {
+          "name": "Name_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "Flags",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "UnlockItemID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "IconFileDataID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "OnSelectSoundKitID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        }
+      ]
+    },
+    {
+      "table": "ItemPetFood",
+      "layoutHash": "0x798F6B1A",
+      "publicDbdBlob": "7bdd8604a1492375667ea5ba83e426343dd88e20",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 1302240,
+      "index": 1,
+      "parent": -1,
+      "fieldCount": 2,
+      "fileFieldCount": 2,
+      "fields": [
+        {
+          "name": "Name_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1595 @@
+{
+  "schema": "r166-pinned-independent-wowdbdefs-71240-v1",
+  "scope": "part1",
+  "verifiedSource": "wowdev/WoWDBDefs",
+  "items": [
+    {
+      "table": "LightData",
+      "layoutHash": "0x360DA016",
+      "publicDbdBlob": "0dda44c1ded9dec4ada8dd6d1381fd47d171d1d2",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 1375580,
+      "index": 0,
+      "parent": 1,
+      "fieldCount": 63,
+      "fileFieldCount": 63,
+      "fields": [
+        {
+          "name": "ID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "LightParamID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "Time",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "DirectColor",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "AmbientColor",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "SkyTopColor",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "SkyMiddleColor",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "SkyBand1Color",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "SkyBand2Color",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "SkySmogColor",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "SkyFogColor",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "SunColor",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "CloudSunColor",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "CloudEmissiveColor",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "CloudLayer1AmbientColor",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "CloudLayer2AmbientColor",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "OceanCloseColor",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "OceanFarColor",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "RiverCloseColor",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "RiverFarColor",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ShadowOpacity",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "FogEnd",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "FogScaler",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "FogDensity",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "FogHeight",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "FogHeightScaler",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "FogHeightDensity",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "FogZScalar",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "MainFogStartDist",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "MainFogEndDist",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "SunFogAngle",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "CloudDensity",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ColorGradingFileDataID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "DarkerColorGradingFileDataID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "HorizonAmbientColor",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "GroundAmbientColor",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "EndFogColor",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "EndFogColorDistance",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "FogStartOffset",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "SunFogColor",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "SunFogStrength",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "FogHeightColor",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "EndFogHeightColor",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_10_0_0_44649_042",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_12_0_0_63854_043",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_1_60_1_69876_045",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_1_60_1_69876_046",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_1_60_1_69876_047",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_1_60_1_69876_048",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_1_60_1_69876_049",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_1_60_1_69876_050",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_1_60_1_69876_051",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_1_60_1_69876_052",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_1_60_1_69876_053",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_1_60_1_69876_054",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_1_60_1_69876_055",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_1_60_1_69876_056",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_1_60_1_69876_057",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_1_60_1_69876_058",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_1_60_1_69876_059",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "FogHeightCoefficients",
+          "type": "FT_FLOAT",
+          "size": 4,
+          "signed": true
+        },
+        {
+          "name": "MainFogCoefficients",
+          "type": "FT_FLOAT",
+          "size": 4,
+          "signed": true
+        },
+        {
+          "name": "HeightDensityFogCoeff",
+          "type": "FT_FLOAT",
+          "size": 4,
+          "signed": true
+        }
+      ]
+    },
+    {
+      "table": "LightParams",
+      "layoutHash": "0xA7F31923",
+      "publicDbdBlob": "d33fccccd8e5c36f9d98db126ddd2ea6716af242",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 1334669,
+      "index": -1,
+      "parent": -1,
+      "fieldCount": 39,
+      "fileFieldCount": 39,
+      "fields": [
+        {
+          "name": "OverrideCelestialSphere",
+          "type": "FT_FLOAT",
+          "size": 3,
+          "signed": true
+        },
+        {
+          "name": "OverrideSunPosition",
+          "type": "FT_FLOAT",
+          "size": 3,
+          "signed": true
+        },
+        {
+          "name": "HighlightSky",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "LightSkyboxID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "CloudTypeID",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "Glow",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "WaterShallowAlpha",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "WaterDeepAlpha",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "OceanShallowAlpha",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "OceanDeepAlpha",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Flags",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "SsaoSettingsID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "SunPolar",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "SunAzimuth",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "SunAttenuationStart",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "SunAttenuationEnd",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_12_0_0_63534_016",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_12_0_0_63534_017",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_12_0_0_63534_018",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_12_0_0_63534_019",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_12_0_0_63534_020",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_12_0_0_63534_021",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_12_0_0_63534_022",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_12_0_0_63534_023",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_12_0_0_63534_024",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_12_0_0_63534_025",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_12_0_0_63534_026",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_12_0_0_63534_027",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_12_0_0_63534_028",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_12_0_0_63534_029",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_12_0_1_65617_030",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_12_0_1_65617_031",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_1_60_1_69876_032",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_1_60_1_69876_033",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_1_60_1_69876_034",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_1_60_1_69876_035",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_1_60_1_69876_036",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_1_60_1_69876_037",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_1_60_1_69876_038",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        }
+      ]
+    },
+    {
+      "table": "ItemSparse",
+      "layoutHash": "0x6FCC3191",
+      "publicDbdBlob": "c26639f119e1e8fd8ccf2fb383c3927a85177991",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 1572924,
+      "index": -1,
+      "parent": -1,
+      "fieldCount": 68,
+      "fileFieldCount": 68,
+      "fields": [
+        {
+          "name": "Description_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Display3_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Display2_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Display1_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Display_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ExpansionID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "DmgVariance",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "LimitCategory",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "DurationInInventory",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "QualityModifier",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "BagFamily",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "StartQuestID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "LanguageID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ItemRange",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "StatPercentageOfSocket",
+          "type": "FT_FLOAT",
+          "size": 10,
+          "signed": true
+        },
+        {
+          "name": "StatPercentEditor",
+          "type": "FT_INT",
+          "size": 10,
+          "signed": true
+        },
+        {
+          "name": "StatModifier_bonusStat",
+          "type": "FT_INT",
+          "size": 10,
+          "signed": true
+        },
+        {
+          "name": "Stackable",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "MaxCount",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "MinReputation",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "RequiredAbility",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "AllowableRace",
+          "type": "FT_INT",
+          "size": 2,
+          "signed": true
+        },
+        {
+          "name": "SellPrice",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "BuyPrice",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "VendorStackCount",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "PriceVariance",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "PriceRandomValue",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Flags",
+          "type": "FT_INT",
+          "size": 5,
+          "signed": true
+        },
+        {
+          "name": "OppositeFactionItemID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ModifiedCraftingReagentItemID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ContentTuningID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "PlayerLevelToItemLevelCurveID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ItemLevelOffsetCurveID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ItemLevelOffsetItemLevel",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ItemSquishEraID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ItemNameDescriptionID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "RequiredTransmogHoliday",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "RequiredHoliday",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "Gem_properties",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "Socket_match_enchantment_ID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "TotemCategoryID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "InstanceBound",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "ZoneBound",
+          "type": "FT_SHORT",
+          "size": 2,
+          "signed": false
+        },
+        {
+          "name": "ItemSet",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "LockID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "PageID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "ItemDelay",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "MinFactionID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "RequiredSkillRank",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "RequiredSkill",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "ItemLevel",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "AllowableClass",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ArtifactID",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "SpellWeight",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "SpellWeightCategory",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "SocketType",
+          "type": "FT_BYTE",
+          "size": 3,
+          "signed": false
+        },
+        {
+          "name": "SheatheType",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "Material",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "PageMaterialID",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "Bonding",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "DamageType",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "ContainerSlots",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "RequiredPVPMedal",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "RequiredPVPRank",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "RequiredLevel",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "InventoryType",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "OverallQualityID",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "AmmunitionType",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        }
+      ]
+    },
+    {
+      "table": "AreaTable",
+      "layoutHash": "0x9995B797",
+      "publicDbdBlob": "0e889780223249d805d01d73a359037bb1c41e99",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 1353545,
+      "index": -1,
+      "parent": -1,
+      "fieldCount": 24,
+      "fileFieldCount": 24,
+      "fields": [
+        {
+          "name": "ZoneName",
+          "type": "FT_STRING_NOT_LOCALIZED",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "AreaName_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ContinentID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "ParentAreaID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "AreaBit",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "SoundProviderPref",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "SoundProviderPrefUnderwater",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "AmbienceID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "UwAmbience",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "ZoneMusic",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "UwZoneMusic",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "ExplorationLevel",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "IntroSound",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "UwIntroSound",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "FactionGroupMask",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "Ambient_multiplier",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "MountFlags",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "PvpCombatWorldStateID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "WildBattlePetLevelMin",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "WildBattlePetLevelMax",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "WindSettingsID",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "ContentTuningID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Flags",
+          "type": "FT_INT",
+          "size": 2,
+          "signed": true
+        },
+        {
+          "name": "LiquidTypeID",
+          "type": "FT_SHORT",
+          "size": 4,
+          "signed": false
+        }
+      ]
+    },
+    {
+      "table": "Item",
+      "layoutHash": "0x9A2A4834",
+      "publicDbdBlob": "80529299494753e27025a37958799d5c5959ab2f",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 841626,
+      "index": -1,
+      "parent": -1,
+      "fieldCount": 16,
+      "fileFieldCount": 16,
+      "fields": [
+        {
+          "name": "ClassID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "SubclassID",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "Material",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "InventoryType",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "SheatheType",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "ItemPetFoodID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Sound_override_subclassID",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "IconFileDataID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ItemGroupSoundsID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "ContentTuningID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ModifiedCraftingReagentItemID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "AmmunitionType",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "CraftingQualityID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ItemSquishEraID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "RecraftReagentCountPercentage",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "OrderSource",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        }
+      ]
+    },
+    {
+      "table": "CreatureDifficulty",
+      "layoutHash": "0x2A5DE105",
+      "publicDbdBlob": "02a6f8fc7971644c6c903114d39a4e3cd2652f0f",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 879282,
+      "index": -1,
+      "parent": 7,
+      "fieldCount": 8,
+      "fileFieldCount": 7,
+      "fields": [
+        {
+          "name": "MinLevel",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "MaxLevel",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_9_0_1_35522_003Min",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_9_0_1_35522_003Max",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "FactionTemplateID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "ContentTuningID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Flags",
+          "type": "FT_INT",
+          "size": 9,
+          "signed": true
+        },
+        {
+          "name": "CreatureID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        }
+      ]
+    },
+    {
+      "table": "Locale",
+      "layoutHash": "0x70ECE967",
+      "publicDbdBlob": "7c01db20804d5533ab4b6c19fcab7de8853ae091",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 801706,
+      "index": 1,
+      "parent": -1,
+      "fieldCount": 7,
+      "fileFieldCount": 7,
+      "fields": [
+        {
+          "name": "Name_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "WowLocale",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "FontFileDataID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ClientDisplayExpansion",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "Secondary",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "Cfg_regionsID",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        }
+      ]
+    },
+    {
+      "table": "GroupFinderActivity",
+      "layoutHash": "0x410A29E6",
+      "publicDbdBlob": "c56ae2c76ae0f9794ff6f6918a08baa04ef4c85d",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 974813,
+      "index": 2,
+      "parent": -1,
+      "fieldCount": 21,
+      "fileFieldCount": 21,
+      "fields": [
+        {
+          "name": "FullName_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ShortName_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "GroupFinderCategoryID",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "OrderIndex",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "GroupFinderActivityGrpID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "Flags",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "MinGearLevelSuggestion",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "PlayerConditionID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "MapID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "DifficultyID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "AreaID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "ExpansionID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "MaxPlayers",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "DisplayType",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "Field_11_0_7_57361_013",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_11_0_7_57361_014",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "MinLevel",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "MaxLevelSuggestion",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "OverrideContentTuningID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "MapChallengeModeID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        }
+      ]
+    }
+  ]
+}
