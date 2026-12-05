@@ -32,7 +32,7 @@ class RemainingMetadata71240(unittest.TestCase):
                                    ("FileDataId", spec["filedDataId"])):
                     self.assertRegex(block, rf"\.{key}\s*=\s*{value}\s*,")
                 self.assertIn(f'Fields[{spec["fieldCount"]}]', block)
-                matches = re.findall(r"\{\s*\.Type = (FT_[A-Z_]+),\s*\.ArraySize =\s*(\d+),\s*\.IsSigned =\s*(true|false)\s*\}", block)
+                matches = re.findall(r"\{\s*\.Type\s*=\s*(FT_[A-Z_]+)\s*,\s*\.ArraySize\s*=\s*(\d+)\s*,\s*\.IsSigned\s*=\s*(true|false)\s*\}", block)
                 materialized = [{"type": t, "size": int(n), "signed": flag == "true"} for t, n, flag in matches]
                 self.assertEqual(materialized, spec["fields"])
 
