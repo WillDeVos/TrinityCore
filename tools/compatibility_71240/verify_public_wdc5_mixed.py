@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Native acceptance for three additional exact-requested-build integer tables.
+
+R190 four-table sealed acceptance remains unchanged. This check compares new
+public responses at the field level, not just row counts. No private client
+files, executable data, auth secrets, or raw game data published.
+"""
+import csv
+import hashlib
+import io
+import json
+from pathlib import Path
+import re
+import struct
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+
+from verify_public_db2_csv import BUILD, DBD_COMMIT, ROOT, MAX_BYTES, NoRedirect, EvidenceError
+
+TABLES = {
+    "CharacterLoadout": (1344281, "0x713CE8BB"),
+    "ChrRacesCreateScreenIcon": (4566929, "0x244A3430"),
+    "UiTextureAtlas": (897470, "0x91378408"),
+}
+BITS = {"FT_BYTE": 8, "FT_SHORT": 16, "FT_INT": 32}
+
+
+def pinned_items(root=ROOT):
+    items = {}
+    for part in (1, 2, 3):
+        data = json.loads((root / "tests/compatibility_71240/fixtures" /
+                           f"r166_pinned_dbd_part{part}.json").read_text(encoding="utf-8"))
+        for item in data["items"]:
+            name = item["table"]
+            if name not in TABLES:
+                continue
+            if (name in items or item["clientVersion"] != BUILD or
+                    item["publicDbdCommit"] != DBD_COMMIT or
+                    (item["fileDataId"], item["layoutHash"]) != TABLES[name] or
+                    item["fieldCount"] != len(item["fields"]) or
+                    item["fileFieldCount"] != item["fieldCount"] or
+                    item["index"] not in (-1, 0)):
+                raise EvidenceError("pinned mixed-width schema mismatch")
+            items[name] = item
+    if set(items) != set(TABLES):
+        raise EvidenceError("missing pinned mixed-width schema")
+    return items
+
+
+def columns_for_header(item, header):
+    fields = list(item["fields"])
+    if item["index"] == -1:
+        fields = [{"name": "ID", "type": "FT_INT", "size": 1, "signed": False}] + fields
+    if fields[0]["name"] != "ID" or fields[0]["signed"]:
+        raise EvidenceError("expected unsigned leading ID")
+    # Recognize explicit array-index notation only. A complete one-to-one
+    # header must identify a single mapping, never guess from column position.
+    options = []
+    for template, start in (("[{}]", 0), ("[{}]", 1), ("_{}", 0), ("_{}", 1),
+                            ("{}", 0), ("{}", 1)):
+        columns = []
+        for field in fields:
+            if field["type"] not in BITS or not 1 <= field["size"] <= 16:
+                raise EvidenceError("unsupported integer field")
+            for n in range(field["size"]):
+                name = field["name"] if field["size"] == 1 else field["name"] + template.format(n + start)
+                columns.append((name, BITS[field["type"]], field["signed"]))
+        if (len(header) == len(columns) == len(set(header)) and
+                set(header) == {column[0] for column in columns} and columns not in options):
+            options.append(columns)
+    if len(options) != 1:
+        raise EvidenceError("CSV header does not uniquely match pinned fields and array indices")
+    return options[0]
+
+
+def validate_rows(item, payload):
+    if not payload or len(payload) > MAX_BYTES:
+        raise EvidenceError("empty or oversized CSV")
+    try:
+        reader = csv.reader(io.StringIO(payload.decode("utf-8-sig"), newline=""), strict=True)
+        header = next(reader, [])
+        columns = columns_for_header(item, header)
+        positions = [header.index(name) for name, _, _ in columns]
+        rows = {}
+        for raw in reader:
+            if len(raw) != len(header):
+                raise EvidenceError("CSV row width mismatch")
+            words = []
+            for pos, (_, bits, signed) in zip(positions, columns):
+                text = raw[pos]
+                if not re.fullmatch(r"-?[0-9]{1,10}", text):
+                    raise EvidenceError("noninteger CSV field")
+                number = int(text)
+                low, high = (-(1 << (bits - 1)), (1 << (bits - 1)) - 1) if signed else (0, (1 << bits) - 1)
+                if not low <= number <= high:
+                    raise EvidenceError("value outside pinned field width")
+                words.append(number & ((1 << bits) - 1))
+            if words[0] in rows:
+                raise EvidenceError("duplicate ID")
+            rows[words[0]] = words
+        if not 0 < len(rows) <= 100000:
+            raise EvidenceError("invalid row count")
+        return columns, rows
+    except (UnicodeError, csv.Error) as exc:
+        raise EvidenceError("invalid CSV encoding or syntax") from exc
+
+
+def fetch(url, accept):
+    request = urllib.request.Request(url, headers={
+        "Accept": accept, "User-Agent": "TrinityCore-71240-public-mixed-WDC5/1.0"})
+    with urllib.request.build_opener(NoRedirect()).open(request, timeout=30) as response:
+        if response.status != 200 or response.geturl() != url:
+            raise EvidenceError("unexpected response URL or status")
+        payload = response.read(MAX_BYTES + 1)
+        if not 0 < len(payload) <= MAX_BYTES:
+            raise EvidenceError("empty or oversized response")
+        return payload
+
+
+def main():
+    if len(sys.argv) != 2:
+        raise SystemExit("usage: verify_public_wdc5_mixed.py NATIVE_PROBE")
+    executable = str(Path(sys.argv[1]).resolve(strict=True))
+    specs = pinned_items()
+    accepted = []
+    with tempfile.TemporaryDirectory(prefix="r191-public-wdc5-") as directory:
+        root = Path(directory)
+        for name, (fdid, layout) in TABLES.items():
+            try:
+                payload = fetch(f"https://wago.tools/db2/{name}/csv?build={BUILD}", "text/csv")
+                columns, rows = validate_rows(specs[name], payload)
+                reference = root / (name + ".words")
+                with reference.open("x", encoding="ascii") as f:
+                    f.write(f"{len(rows)} {len(columns)}\n")
+                    for row in rows.values():
+                        f.write(" ".join(map(str, row)) + "\n")
+                time.sleep(1)
+                binary = fetch(f"https://wago.tools/api/casc/{fdid}?download&version={BUILD}", "application/octet-stream")
+                if len(binary) < 204 or binary[:4] != b"WDC5":
+                    raise EvidenceError("not a WDC5 response")
+                version, = struct.unpack_from("<I", binary, 4)
+                count, _, _, _, _, observed_layout = struct.unpack_from("<6I", binary, 136)
+                if version != 5 or observed_layout != int(layout, 16) or not 0 < count <= 100000:
+                    raise EvidenceError("binary layout/version/count mismatch")
+                db2 = root / (name + ".db2")
+                db2.write_bytes(binary)
+                result = subprocess.run([executable, name, str(db2), str(reference)],
+                    text=True, capture_output=True, timeout=60, check=False)
+                if result.returncode or not result.stdout.startswith("R190_NATIVE_PUBLIC_WDC5_PASS"):
+                    raise EvidenceError(f"native comparison rejected table (exit {result.returncode}): {result.stderr[:250]}")
+                print(result.stdout.strip(), flush=True)
+                print(json.dumps({"table": name, "requested_build": BUILD, "fileDataId": fdid,
+                    "layout_hash": layout, "record_count": len(rows),
+                    "materialized_fields": len(rows) * len(columns),
+                    "packed_record_bytes": sum(bits // 8 for _, bits, _ in columns),
+                    "binary_sha256": hashlib.sha256(binary).hexdigest(),
+                    "csv_sha256": hashlib.sha256(payload).hexdigest(),
+                    "native_wdc5_matches_public_csv": True, "owner_client_identity_verified": False}),
+                    flush=True)
+                accepted.append(name)
+            except (EvidenceError, OSError, subprocess.SubprocessError) as exc:
+                print(json.dumps({"table": name, "accepted": False, "reason": str(exc)[:350]}), flush=True)
+            finally:
+                time.sleep(1)
+    print(json.dumps({"requested_build": BUILD, "accepted_tables": accepted,
+        "expected_tables": list(TABLES), "build_auth_key_verified": False,
+        "numeric_opcode_mapping_verified": False, "playable": False}), flush=True)
+    return 0 if len(accepted) == len(TABLES) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

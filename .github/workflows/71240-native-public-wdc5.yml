@@ -6,6 +6,7 @@ on:
     paths:
       - 'tools/compatibility_71240/verify_public_wdc5_native.py'
       - 'tools/compatibility_71240/native_public_wdc5.cpp'
+      - 'tools/compatibility_71240/verify_public_wdc5_mixed.py'
       - '.github/workflows/71240-native-public-wdc5.yml'
   workflow_dispatch:
 permissions:
@@ -33,3 +34,5 @@ jobs:
             -o "$RUNNER_TEMP/r190-native-wdc5"
       - name: Read exact requested-build public WDC5 and compare every materialized field
         run: python3 tools/compatibility_71240/verify_public_wdc5_native.py "$RUNNER_TEMP/r190-native-wdc5"
+      - name: Validate three additional mixed-width public WDC5 layouts
+        run: python3 tools/compatibility_71240/verify_public_wdc5_mixed.py "$RUNNER_TEMP/r190-native-wdc5"

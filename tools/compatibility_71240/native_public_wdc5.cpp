@@ -2,7 +2,7 @@
  * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information.
  * Licensed under the GNU General Public License, version 2 or later.
  *
- * Standalone native acceptance probe for four public version-pinned DB2 tables.
+ * Standalone native acceptance probe for seven public version-pinned integer DB2 tables.
  * Uses production DB2FileLoader.cpp, DB2Meta.cpp, metadata and StringFormat.cpp.
  * No game process, executable analysis, auth key, SQL, or network in this program.
  */
@@ -103,7 +103,34 @@ DB2Meta const& SelectMeta(std::string const& table)
     if (table == "SpellDuration") return SpellDurationMeta::Instance;
     if (table == "TraitCurrency") return TraitCurrencyMeta::Instance;
     if (table == "TraitSystem") return TraitSystemMeta::Instance;
+    if (table == "CharacterLoadout") return CharacterLoadoutMeta::Instance;
+    if (table == "ChrRacesCreateScreenIcon") return ChrRacesCreateScreenIconMeta::Instance;
+    if (table == "UiTextureAtlas") return UiTextureAtlasMeta::Instance;
     throw std::runtime_error("table not allowlisted");
+}
+
+std::size_t ScalarWidth(DBCFormer type)
+{
+    switch (type)
+    {
+        case FT_BYTE: return 1;
+        case FT_SHORT: return 2;
+        case FT_INT: return 4;
+        default: throw std::runtime_error("unsupported scalar width");
+    }
+}
+
+uint32 ReadPhysicalScalar(DB2Record const& record, DB2MetaField const& meta, uint32 field, uint32 element)
+{
+    // Compare the actual on-disk/materialized bit patterns at the declared width.
+    // Python independently checks the signed numeric range before encoding them.
+    switch (meta.Type)
+    {
+        case FT_BYTE: return record.GetUInt8(field, element);
+        case FT_SHORT: return record.GetUInt16(field, element);
+        case FT_INT: return meta.IsSigned ? uint32(record.GetInt32(field, element)) : record.GetUInt32(field, element);
+        default: throw std::runtime_error("unsupported scalar field");
+    }
 }
 
 Rows ReadExpected(char const* path, std::size_t fields)
@@ -136,9 +163,10 @@ try
     if (argc != 4)
         throw std::runtime_error("expected table, DB2 path, reference path");
     DB2Meta const& meta = SelectMeta(argv[1]);
-    // The four pinned tables are scalar int32/uint32 with ID first in the
-    // materialized record. Build the load descriptor from real server metadata.
-    // The Python reference uses independently pinned public DBD field order.
+    // The seven pinned integer-only tables have ID first in materialized data.
+    // Expand real server metadata arrays to individual load-info columns.
+    // The Python reference uses independently pinned DBD field order.
+    Require(meta.FileFieldCount == meta.FieldCount, "external parent columns unsupported");
     std::vector<DB2FieldMeta> fields;
     if (!meta.HasIndexFieldInData())
         fields.push_back({false, FT_INT, "ID"});
@@ -146,8 +174,10 @@ try
         Require(meta.IndexField == 0, "unsupported inline ID position");
     for (uint32 i = 0; i < meta.FieldCount; ++i)
     {
-        Require(meta.Fields[i].Type == FT_INT && meta.Fields[i].ArraySize == 1, "unsupported metadata");
-        fields.push_back({meta.Fields[i].IsSigned, FT_INT, "Scalar"});
+        ScalarWidth(meta.Fields[i].Type);
+        Require(meta.Fields[i].ArraySize != 0, "empty metadata array");
+        for (uint32 element = 0; element < meta.Fields[i].ArraySize; ++element)
+            fields.push_back({meta.Fields[i].IsSigned, meta.Fields[i].Type, "Scalar"});
     }
     DB2FileLoadInfo info(fields.data(), fields.size(), &meta);
     Rows expected = ReadExpected(argv[3], fields.size());
@@ -156,7 +186,10 @@ try
     loader.Load(&source, &info);
     Require(loader.GetLayoutHash() == meta.LayoutHash, "layout mismatch");
     Require(!(loader.GetHeader().Flags & 1), "unexpected sparse storage");
-    Require(meta.GetRecordSize() == fields.size() * sizeof(uint32), "materialized width mismatch");
+    std::size_t packedWidth = 0;
+    for (auto const& field : fields)
+        packedWidth += ScalarWidth(field.Type);
+    Require(meta.GetRecordSize() == packedWidth, "materialized width mismatch");
     Require(loader.GetRecordCount() <= expected.size(), "unexpected native record count");
     Require(loader.GetRecordCopyCount() <= expected.size(), "unexpected copy count");
     Require(loader.GetMaxId() <= 10000000, "native index exceeds test bound");
@@ -172,8 +205,8 @@ try
         if (!meta.HasIndexFieldInData())
             row.push_back(record.GetId());
         for (uint32 field = 0; field < meta.FieldCount; ++field)
-            row.push_back(meta.Fields[field].IsSigned ?
-                uint32(record.GetInt32(field, 0)) : record.GetUInt32(field, 0));
+            for (uint32 element = 0; element < meta.Fields[field].ArraySize; ++element)
+                row.push_back(ReadPhysicalScalar(record, meta.Fields[field], field, element));
         Require(row == found->second, "typed native field differs from CSV");
         checked += row.size();
     }
@@ -191,8 +224,19 @@ try
             continue;
         auto found = expected.find(id);
         Require(found != expected.end(), "extra materialized ID");
-        Row row(fields.size());
-        std::memcpy(row.data(), index[id], row.size() * sizeof(uint32));
+        Row row;
+        std::size_t offset = 0;
+        for (auto const& field : fields)
+        {
+            // Hosted x64 runner is little endian; copy exactly the packed width
+            // rather than interpreting an unaligned mixed-width C++ struct.
+            std::size_t width = ScalarWidth(field.Type);
+            uint32 word = 0;
+            std::memcpy(&word, index[id] + offset, width);
+            row.push_back(word);
+            offset += width;
+        }
+        Require(offset == packedWidth, "packed record traversal mismatch");
         Require(row == found->second, "materialized row differs from CSV");
         ++materializedRows;
     }
@@ -202,7 +246,8 @@ try
         << " copy_records=" << loader.GetRecordCopyCount()
         << " materialized_records=" << materializedRows
         << " typed_physical_fields=" << checked
-        << " materialized_fields=" << materializedRows * fields.size() << '\n';
+        << " materialized_fields=" << materializedRows * fields.size()
+        << " packed_record_bytes=" << packedWidth << '\n';
     return 0;
 }
 catch (std::exception const& error)
