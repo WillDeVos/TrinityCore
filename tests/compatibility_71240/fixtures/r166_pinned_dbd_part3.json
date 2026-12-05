@@ -1,0 +1,697 @@
+{
+  "schema": "r166-pinned-independent-wowdbdefs-71240-v1",
+  "scope": "part3",
+  "verifiedSource": "wowdev/WoWDBDefs",
+  "items": [
+    {
+      "table": "Map",
+      "layoutHash": "0xD43AFAC3",
+      "publicDbdBlob": "969cd941aca486a6016788ac43cf38831d9adf68",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 1349477,
+      "index": -1,
+      "parent": -1,
+      "fieldCount": 26,
+      "fileFieldCount": 26,
+      "fields": [
+        {
+          "name": "Directory",
+          "type": "FT_STRING_NOT_LOCALIZED",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "MapName_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "MapDescription0_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "MapDescription1_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "PvpShortDescription_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "PvpLongDescription_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Corpse",
+          "type": "FT_FLOAT",
+          "size": 2,
+          "signed": true
+        },
+        {
+          "name": "MapType",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "InstanceType",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ExpansionID",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "AreaTableID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "LoadingScreenID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "TimeOfDayOverride",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ParentMapID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "CosmeticParentMapID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "TimeOffset",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "MinimapIconScale",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "CorpseMapID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "MaxPlayers",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "WindSettingsID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ZmpFileDataID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "WdtFileDataID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "OceanLiquidTypeID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "NavigationMaxDistance",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "PreloadFileDataID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Flags",
+          "type": "FT_INT",
+          "size": 3,
+          "signed": true
+        }
+      ]
+    },
+    {
+      "table": "NameGen",
+      "layoutHash": "0x584300FA",
+      "publicDbdBlob": "bf197fa36076fe087d02ca72c5aa07fb2886f6a0",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 1122117,
+      "index": -1,
+      "parent": -1,
+      "fieldCount": 4,
+      "fileFieldCount": 4,
+      "fields": [
+        {
+          "name": "Name",
+          "type": "FT_STRING_NOT_LOCALIZED",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "RaceID",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Sex",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "NameType",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        }
+      ]
+    },
+    {
+      "table": "SkillLineAbility",
+      "layoutHash": "0x224F7EA0",
+      "publicDbdBlob": "2f4be40c662d5fe9cbdcb7e8575f1654142199ca",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 1266278,
+      "index": 2,
+      "parent": 3,
+      "fieldCount": 18,
+      "fileFieldCount": 18,
+      "fields": [
+        {
+          "name": "AbilityVerb_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "AbilityAllVerb_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "SkillLine",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Spell",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "MinSkillLineRank",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ClassMask",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "SupercedesSpell",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "AcquireMethod",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "TrivialSkillLineRankHigh",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "TrivialSkillLineRankLow",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Flags",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "NumSkillUps",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "UniqueBit",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "TradeSkillCategoryID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "SkillupSkillLineID",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_5_5_4_67090_014",
+          "type": "FT_INT",
+          "size": 2,
+          "signed": true
+        },
+        {
+          "name": "RaceMasks",
+          "type": "FT_INT",
+          "size": 2,
+          "signed": true
+        }
+      ]
+    },
+    {
+      "table": "SpellDuration",
+      "layoutHash": "0x4FDF0951",
+      "publicDbdBlob": "691d7605df94a6f8a0ecd4bc5d5f272bda82db1e",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 1137828,
+      "index": -1,
+      "parent": -1,
+      "fieldCount": 4,
+      "fileFieldCount": 4,
+      "fields": [
+        {
+          "name": "Duration",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "DurationPerLevel",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "MaxDuration",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "DurationPerResource",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        }
+      ]
+    },
+    {
+      "table": "TraitCurrency",
+      "layoutHash": "0xA8B0874B",
+      "publicDbdBlob": "686e736edf45194d9a08539404082db1283e0a7c",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 4524216,
+      "index": 0,
+      "parent": -1,
+      "fieldCount": 8,
+      "fileFieldCount": 8,
+      "fields": [
+        {
+          "name": "ID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "Type",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "CurrencyTypesID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Flags",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Icon",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "PlayerDataElementAccountID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "PlayerDataElementCharacterID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "SourcedMax",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        }
+      ]
+    },
+    {
+      "table": "TraitCurrencySource",
+      "layoutHash": "0x4C49B6AA",
+      "publicDbdBlob": "1ce740dbe960ce92494e351ad3acae4608482a19",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 4539393,
+      "index": 1,
+      "parent": 2,
+      "fieldCount": 10,
+      "fileFieldCount": 10,
+      "fields": [
+        {
+          "name": "Requirement_lang",
+          "type": "FT_STRING",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "TraitCurrencyID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Amount",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "QuestID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "AchievementID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "PlayerLevel",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "TraitNodeEntryID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "SuperDistrictSetID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "OrderIndex",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        }
+      ]
+    },
+    {
+      "table": "TraitSystem",
+      "layoutHash": "0xC42D9A70",
+      "publicDbdBlob": "e5a82ba9c908588da9d3de15d04b421d881a5d92",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 4635649,
+      "index": 0,
+      "parent": -1,
+      "fieldCount": 7,
+      "fileFieldCount": 7,
+      "fields": [
+        {
+          "name": "ID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "Flags",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "WidgetSetID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "TraitChangeSpell",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "ItemID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "VariationType",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "SpecializationID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        }
+      ]
+    },
+    {
+      "table": "UiModelSceneActor",
+      "layoutHash": "0xB777EC3A",
+      "publicDbdBlob": "3bdec12341a28f0640f074063a9a753a9d6e95d1",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 1548214,
+      "index": 2,
+      "parent": 3,
+      "fieldCount": 11,
+      "fileFieldCount": 11,
+      "fields": [
+        {
+          "name": "ScriptTag",
+          "type": "FT_STRING_NOT_LOCALIZED",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Position",
+          "type": "FT_FLOAT",
+          "size": 3,
+          "signed": true
+        },
+        {
+          "name": "ID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "UiModelSceneID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Flags",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "UiModelSceneActorDisplayID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "OrientationYaw",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "OrientationPitch",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "OrientationRoll",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "NormalizedScale",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "Field_1_60_1_70009_010",
+          "type": "FT_FLOAT",
+          "size": 1,
+          "signed": true
+        }
+      ]
+    },
+    {
+      "table": "UiTextureAtlas",
+      "layoutHash": "0x91378408",
+      "publicDbdBlob": "5da11c2b54e904c1a0ab71f9f41a29edccd1e491",
+      "publicDbdCommit": "7f300e661e8e9d7317a5558e9b1e0007359dcff9",
+      "clientVersion": "12.1.7.71240",
+      "fileDataId": 897470,
+      "index": 0,
+      "parent": -1,
+      "fieldCount": 6,
+      "fileFieldCount": 6,
+      "fields": [
+        {
+          "name": "ID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "FileDataID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "UiTextureAtlasSetID",
+          "type": "FT_INT",
+          "size": 1,
+          "signed": true
+        },
+        {
+          "name": "AtlasWidth",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "AtlasHeight",
+          "type": "FT_SHORT",
+          "size": 1,
+          "signed": false
+        },
+        {
+          "name": "UiCanvasID",
+          "type": "FT_BYTE",
+          "size": 1,
+          "signed": false
+        }
+      ]
+    }
+  ]
+}
