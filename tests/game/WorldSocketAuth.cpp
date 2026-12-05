@@ -108,3 +108,100 @@ TEST_CASE("WorldSocket authentication proof depends on exact key, challenges, se
         REQUIRE(differsInWireProof(changed));
     }
 }
+
+namespace
+{
+struct FakeContinuedSession
+{
+    SessionKey DerivedKey {};
+    uint64 ConnectionKey = 0x1122334455667788ULL;
+    std::array<uint8, 32> Local {};
+    std::array<uint8, 32> Server {};
+    std::array<uint8, 32> Seed {};
+
+    FakeContinuedSession()
+    {
+        for (std::size_t i = 0; i < DerivedKey.size(); ++i)
+            DerivedKey[i] = uint8(i);
+        for (std::size_t i = 0; i < Local.size(); ++i)
+        {
+            Local[i] = uint8(i);
+            Server[i] = uint8(32 + i);
+            Seed[i] = uint8(64 + i);
+        }
+    }
+
+    auto Proof() const
+    {
+        return Trinity::WorldSocketAuth::CalculateAuthContinuedSessionProof(
+            DerivedKey, ConnectionKey, Local, Server, Seed);
+    }
+};
+}
+
+TEST_CASE("WorldSocket continued-session 40-byte derived key and connection-key order match independent vector", "[WorldSocket][71240][Auth]")
+{
+    // Python: hmac.new(bytes(range(40)), struct.pack("<Q", 0x1122334455667788)
+    //     + bytes(range(96)), hashlib.sha512).digest()
+    FakeContinuedSession fake;
+    static_assert(SESSION_KEY_LENGTH == 40);
+    static_assert(WorldPackets::Auth::AuthContinuedSession::DigestLength == 24);
+    std::array<uint8, 64> expected = {
+        0x98, 0xF9, 0xAA, 0x54, 0x1E, 0x35, 0xB5, 0x7D,
+        0x9F, 0x60, 0x50, 0x27, 0x4B, 0x6A, 0x99, 0xC2,
+        0xAE, 0xC1, 0x89, 0x1D, 0x6C, 0x03, 0x1A, 0xAB,
+        0xE6, 0x47, 0xDE, 0x25, 0x2B, 0xDE, 0xA8, 0x5D,
+        0x54, 0x37, 0xB5, 0x65, 0x17, 0x85, 0x26, 0xEE,
+        0x2C, 0x1D, 0x9C, 0xA1, 0x5E, 0xCD, 0x2A, 0x7F,
+        0x72, 0xFA, 0x99, 0x19, 0xD6, 0x4D, 0x2B, 0x6D,
+        0xFD, 0xDB, 0xC6, 0x83, 0x4A, 0x72, 0x32, 0x09
+    };
+    auto actual = fake.Proof();
+    REQUIRE(actual == expected);
+    REQUIRE(std::equal(actual.begin(),
+                       actual.begin() + WorldPackets::Auth::AuthContinuedSession::DigestLength,
+                       expected.begin()));
+}
+
+TEST_CASE("WorldSocket continued-session proof binds connection key, session key, challenges and seed", "[WorldSocket][71240][Auth]")
+{
+    FakeContinuedSession original;
+    auto reference = original.Proof();
+    auto differsInWireProof = [&](FakeContinuedSession const& candidate)
+    {
+        auto check = candidate.Proof();
+        return !std::equal(reference.begin(),
+                           reference.begin() + WorldPackets::Auth::AuthContinuedSession::DigestLength,
+                           check.begin());
+    };
+    SECTION("derived session key")
+    {
+        auto changed = original;
+        changed.DerivedKey[0] ^= 0x01;
+        REQUIRE(differsInWireProof(changed));
+    }
+    SECTION("connection key")
+    {
+        auto changed = original;
+        changed.ConnectionKey ^= 0x01;
+        REQUIRE(differsInWireProof(changed));
+    }
+    SECTION("client challenge")
+    {
+        auto changed = original;
+        changed.Local[0] ^= 0x01;
+        REQUIRE(differsInWireProof(changed));
+    }
+    SECTION("server challenge")
+    {
+        auto changed = original;
+        changed.Server[0] ^= 0x01;
+        REQUIRE(differsInWireProof(changed));
+    }
+    SECTION("continued-session seed")
+    {
+        auto changed = original;
+        changed.Seed[0] ^= 0x01;
+        REQUIRE(differsInWireProof(changed));
+    }
+}

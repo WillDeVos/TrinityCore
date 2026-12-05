@@ -5,9 +5,11 @@
 #ifndef TRINITYCORE_WORLD_SOCKET_AUTH_H
 #define TRINITYCORE_WORLD_SOCKET_AUTH_H
 
+#include "AuthDefines.h"
 #include "CryptoHash.h"
 #include "HMAC.h"
 #include <array>
+#include <bit>
 
 namespace Trinity::WorldSocketAuth
 {
@@ -38,6 +40,29 @@ inline Crypto::HMAC_SHA512::Digest CalculateAuthSessionProof(
     proof.Finalize();
     return proof.GetDigest();
 }
+
+ // The continued-session (instance/world socket) proof is *not* derived from
+ // build_auth_key. It uses the 40-byte derived session key established by the
+ // earlier successful primary connection. Never substitute the 64-byte bnet key.
+inline Crypto::HMAC_SHA512::Digest CalculateAuthContinuedSessionProof(
+    SessionKey const& derivedSessionKey,
+    uint64 connectionKey,
+    std::array<uint8, 32> const& clientChallenge,
+    std::array<uint8, 32> const& serverChallenge,
+    std::array<uint8, 32> const& continuedSessionSeed)
+{
+    // Match the existing WorldSocket wire serialization. All supported
+    // Win-x64, Linux-x64 and macOS-arm64 targets are little-endian.
+    static_assert(std::endian::native == std::endian::little);
+    Crypto::HMAC_SHA512 proof(derivedSessionKey);
+    proof.UpdateData(reinterpret_cast<uint8 const*>(&connectionKey), sizeof(connectionKey));
+    proof.UpdateData(clientChallenge);
+    proof.UpdateData(serverChallenge);
+    proof.UpdateData(continuedSessionSeed);
+    proof.Finalize();
+    return proof.GetDigest();
+}
+
 }
 
 #endif // TRINITYCORE_WORLD_SOCKET_AUTH_H

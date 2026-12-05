@@ -921,14 +921,12 @@ void WorldSocket::HandleAuthContinuedSessionCallback(WorldPackets::Auth::AuthCon
     std::string login = fields[0].GetString();
     _sessionKey = fields[1].GetBinary<SESSION_KEY_LENGTH>();
 
-    Trinity::Crypto::HMAC_SHA512 hmac(_sessionKey);
-    hmac.UpdateData(reinterpret_cast<uint8 const*>(&authSession->Key), sizeof(authSession->Key));
-    hmac.UpdateData(authSession->LocalChallenge);
-    hmac.UpdateData(_serverChallenge);
-    hmac.UpdateData(ContinuedSessionSeed);
-    hmac.Finalize();
+    auto const expectedDigest = Trinity::WorldSocketAuth::CalculateAuthContinuedSessionProof(
+        _sessionKey, authSession->Key, authSession->LocalChallenge, _serverChallenge, ContinuedSessionSeed);
+    static_assert(WorldPackets::Auth::AuthContinuedSession::DigestLength <= Trinity::Crypto::HMAC_SHA512::DIGEST_LENGTH);
 
-    if (memcmp(hmac.GetDigest().data(), authSession->Digest.data(), authSession->Digest.size()))
+    // Check precisely 24 packet bytes in constant time; no secret logging.
+    if (CRYPTO_memcmp(expectedDigest.data(), authSession->Digest.data(), authSession->Digest.size()) != 0)
     {
         TC_LOG_ERROR("network", "WorldSocket::HandleAuthContinuedSession: Authentication failed for account: {} ('{}') address: {}", accountId, login, GetRemoteIpAddress());
         DelayedCloseSocket();
