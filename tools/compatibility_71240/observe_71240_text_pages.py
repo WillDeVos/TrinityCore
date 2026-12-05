@@ -4,6 +4,8 @@ import argparse
 import ctypes
 from ctypes import wintypes as w
 import json
+import ipaddress
+import re
 import math
 import os
 from pathlib import Path
@@ -79,12 +81,48 @@ def get_text(exe):
         raise Refused("expected one .text section")
     return sections[0]
 
+def require_private_portal(executable):
+    """Fail closed: only explicit loopback/RFC1918 portal in this exact copy.
+    Never export the Config.wtf contents or attempt network DNS resolution.
+    """
+    config = Path(executable).parent / "WTF" / "Config.wtf"
+    try:
+        lines = config.read_text(encoding="utf-8-sig").splitlines()
+    except (OSError, UnicodeError) as exc:
+        raise Refused("QA copy must have an explicit private portal") from exc
+    entries = []
+    for line in lines:
+        if re.match(r"^\s*SET\s+portal\b", line, re.I):
+            match = re.fullmatch(r'\s*SET\s+portal\s+"?([^\s"]+)"?\s*', line, re.I)
+            if not match:
+                raise Refused("invalid private portal directive")
+            entries.append(match.group(1))
+    if len(entries) != 1:
+        raise Refused("exactly one private portal directive is required")
+    host = entries[0]
+    if host.lower() == "localhost":
+        return True
+    # Deliberately refuse domains, IPv6, public IPs, and ambiguous formats.
+    try:
+        address = ipaddress.IPv4Address(host)
+    except ipaddress.AddressValueError as exc:
+        raise Refused("portal is not an explicit private IPv4 destination") from exc
+    accepted = (ipaddress.ip_network("127.0.0.0/8"),
+                ipaddress.ip_network("10.0.0.0/8"),
+                ipaddress.ip_network("172.16.0.0/12"),
+                ipaddress.ip_network("192.168.0.0/16"))
+    if not any(address in network for network in accepted):
+        raise Refused("portal points outside loopback or RFC1918")
+    return True
+
+
 def run(pid,exe,build_info):
     if os.name!="nt" or not 0<pid<2147483648:
         raise Refused("unsupported OS/PID")
     fp=inspect(exe,build_info)
     if fp["build"]!="12.1.7.71240" or fp["binary_sha256"]!=SHA or fp["build_info_sha256"]!=BUILD_INFO_SHA:
         raise Refused("wrong executable")
+    require_private_portal(exe)
     rva,disk=get_text(exe)
     k=ctypes.WinDLL("kernel32",use_last_error=True)
     class MOD(ctypes.Structure):
