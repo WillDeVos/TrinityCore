@@ -1,0 +1,25 @@
+name: Retail 71240 DB2 source contracts
+on:
+  push:
+    branches:
+      - engineering/71240-five-db2-runtime-port-20261205
+  pull_request:
+    paths:
+      - 'src/server/game/DataStores/DB2Metadata.h'
+      - 'src/server/game/DataStores/DB2LoadInfo.h'
+      - 'src/server/game/DataStores/DB2Structure.h'
+      - 'src/server/database/Database/Implementation/HotfixDatabase.cpp'
+      - 'sql/base/dev/hotfixes_database.sql'
+      - 'tests/compatibility_71240/**'
+permissions:
+  contents: read
+jobs:
+  db2-source-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run exact-build, five-table source coherence tests
+        run: python3 -m unittest discover -s tests/compatibility_71240 -p 'test_*.py' -v
+      - name: Check Python syntax
+        run: python3 -m py_compile tests/compatibility_71240/test_r161_five_db2_source_contract.py
