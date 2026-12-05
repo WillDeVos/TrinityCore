@@ -18,7 +18,7 @@ by_label = {label: set() for label in expected}
 for row in data["cases"]:
     if row["case_value"] in expected:
         by_label[row["case_value"]].update(row["direct_call_target_rvas"])
-assert all(by_label.values()), f"Missing actual direct CALLs: {by_label}"
+assert all(by_label.values()), f"Missing actual direct CALLs: {by_label}; report={data}"
 assert len(set.union(*by_label.values())) == 8, f"Expected eight distinct native callees: {by_label}"
 assert all(len(value) == 1 for value in by_label.values()), f"Ambiguous synthetic call mapping: {by_label}"
-print("R185_REAL_GHIDRA_WIN64_FIXTURE_PASS=8/8_EXACT_CASES_AND_DIRECT_CALLEES")
+print("R186_REAL_GHIDRA_WIN64_FIXTURE_PASS=8/8_EXACT_CASES_AND_DIRECT_CALLEES")

@@ -42,7 +42,7 @@ jobs:
           clang --target=x86_64-pc-windows-msvc -O2 -fno-stack-protector -fno-optimize-sibling-calls -c tools/compatibility_71240/ghidra/dispatch_fixture.c -o "$RUNNER_TEMP/r185-fixture/dispatch.obj"
           lld-link /entry:entry /subsystem:console /nodefaultlib /out:"$RUNNER_TEMP/r185-fixture/dispatch.exe" "$RUNNER_TEMP/r185-fixture/dispatch.obj"
           file "$RUNNER_TEMP/r185-fixture/dispatch.exe"
-          objdump -d "$RUNNER_TEMP/r185-fixture/dispatch.exe" | grep -E 'call|jmp.*\*' || true
+          objdump -d "$RUNNER_TEMP/r185-fixture/dispatch.exe" | sed -n '/140001100/,/140001190/p'
       - name: Run real Ghidra decompiler and verify exact case-to-callee recovery
         shell: bash
         run: |
