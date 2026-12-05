@@ -314,6 +314,7 @@ CREATE TABLE `area_table` (
   `UwAmbience` smallint unsigned NOT NULL DEFAULT '0',
   `ZoneMusic` smallint unsigned NOT NULL DEFAULT '0',
   `UwZoneMusic` smallint unsigned NOT NULL DEFAULT '0',
+  `ExplorationLevel` tinyint NOT NULL DEFAULT '0',
   `IntroSound` smallint unsigned NOT NULL DEFAULT '0',
   `UwIntroSound` int unsigned NOT NULL DEFAULT '0',
   `FactionGroupMask` tinyint unsigned NOT NULL DEFAULT '0',
@@ -1671,6 +1672,7 @@ CREATE TABLE `character_loadout` (
   `ChrClassID` tinyint NOT NULL DEFAULT '0',
   `Purpose` int NOT NULL DEFAULT '0',
   `ItemContext` tinyint unsigned NOT NULL DEFAULT '0',
+  `Field_1_60_1_69876_003` int NOT NULL DEFAULT '0',
   `RaceMask1` int NOT NULL DEFAULT '0',
   `RaceMask2` int NOT NULL DEFAULT '0',
   `VerifiedBuild` int NOT NULL DEFAULT '0',
@@ -2947,6 +2949,7 @@ CREATE TABLE `currency_types` (
   `RechargingAmountPerCycle` int unsigned NOT NULL DEFAULT '0',
   `RechargingCycleDurationMS` int unsigned NOT NULL DEFAULT '0',
   `AccountTransferPercentage` float NOT NULL DEFAULT '0',
+  `MaxQtyCurveID` int NOT NULL DEFAULT '0',
   `OrderIndex` tinyint unsigned NOT NULL DEFAULT '0',
   `RecraftReagentCountPercentage` float NOT NULL DEFAULT '0',
   `OrderSource` tinyint unsigned NOT NULL DEFAULT '0',
@@ -3349,6 +3352,7 @@ CREATE TABLE `faction` (
   `ParagonFactionID` smallint unsigned NOT NULL DEFAULT '0',
   `RenownFactionID` int NOT NULL DEFAULT '0',
   `RenownCurrencyID` int NOT NULL DEFAULT '0',
+  `RenownThresholdCurveID` int NOT NULL DEFAULT '0',
   `ReputationClassMask1` smallint NOT NULL DEFAULT '0',
   `ReputationClassMask2` smallint NOT NULL DEFAULT '0',
   `ReputationClassMask3` smallint NOT NULL DEFAULT '0',
@@ -4238,6 +4242,7 @@ CREATE TABLE `global_curve` (
   `ID` int unsigned NOT NULL DEFAULT '0',
   `CurveID` int NOT NULL DEFAULT '0',
   `Type` int NOT NULL DEFAULT '0',
+  `Subtype` int NOT NULL DEFAULT '0',
   `VerifiedBuild` int NOT NULL DEFAULT '0',
   PRIMARY KEY (`ID`,`VerifiedBuild`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -4649,12 +4654,13 @@ CREATE TABLE `item` (
   `Material` tinyint unsigned NOT NULL DEFAULT '0',
   `InventoryType` tinyint NOT NULL DEFAULT '0',
   `SheatheType` tinyint unsigned NOT NULL DEFAULT '0',
+  `ItemPetFoodID` int NOT NULL DEFAULT '0',
   `SoundOverrideSubclassID` tinyint NOT NULL DEFAULT '0',
   `IconFileDataID` int NOT NULL DEFAULT '0',
   `ItemGroupSoundsID` int unsigned NOT NULL DEFAULT '0',
   `ContentTuningID` int NOT NULL DEFAULT '0',
   `ModifiedCraftingReagentItemID` int NOT NULL DEFAULT '0',
-  `Unknown1200` tinyint unsigned NOT NULL DEFAULT '0',
+  `AmmunitionType` tinyint unsigned NOT NULL DEFAULT '0',
   `CraftingQualityID` int NOT NULL DEFAULT '0',
   `ItemSquishEraID` int NOT NULL DEFAULT '0',
   `RecraftReagentCountPercentage` float NOT NULL DEFAULT '0',
@@ -5691,6 +5697,7 @@ CREATE TABLE `item_sparse` (
   `RequiredLevel` tinyint NOT NULL DEFAULT '0',
   `InventoryType` tinyint NOT NULL DEFAULT '0',
   `OverallQualityID` tinyint NOT NULL DEFAULT '0',
+  `AmmunitionType` tinyint unsigned NOT NULL DEFAULT '0',
   `VerifiedBuild` int NOT NULL DEFAULT '0',
   PRIMARY KEY (`ID`,`VerifiedBuild`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -6507,6 +6514,7 @@ CREATE TABLE `map` (
   `WindSettingsID` smallint NOT NULL DEFAULT '0',
   `ZmpFileDataID` int NOT NULL DEFAULT '0',
   `WdtFileDataID` int NOT NULL DEFAULT '0',
+  `OceanLiquidTypeID` int NOT NULL DEFAULT '0',
   `NavigationMaxDistance` int NOT NULL DEFAULT '0',
   `PreloadFileDataID` int NOT NULL DEFAULT '0',
   `Flags1` int NOT NULL DEFAULT '0',
@@ -6971,6 +6979,7 @@ CREATE TABLE `name_gen` (
   `Name` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `RaceID` tinyint NOT NULL DEFAULT '0',
   `Sex` tinyint NOT NULL DEFAULT '0',
+  `NameType` tinyint unsigned NOT NULL DEFAULT '0',
   `VerifiedBuild` int NOT NULL DEFAULT '0',
   PRIMARY KEY (`ID`,`VerifiedBuild`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -8365,6 +8374,8 @@ CREATE TABLE `skill_line_ability` (
   `UniqueBit` smallint NOT NULL DEFAULT '0',
   `TradeSkillCategoryID` smallint NOT NULL DEFAULT '0',
   `SkillupSkillLineID` smallint NOT NULL DEFAULT '0',
+  `Field_5_5_4_67090_0141` int NOT NULL DEFAULT '0',
+  `Field_5_5_4_67090_0142` int NOT NULL DEFAULT '0',
   `RaceMask1` int NOT NULL DEFAULT '0',
   `RaceMask2` int NOT NULL DEFAULT '0',
   `VerifiedBuild` int NOT NULL DEFAULT '0',
@@ -8789,6 +8800,7 @@ DROP TABLE IF EXISTS `spell_duration`;
 CREATE TABLE `spell_duration` (
   `ID` int unsigned NOT NULL DEFAULT '0',
   `Duration` int NOT NULL DEFAULT '0',
+  `DurationPerLevel` int NOT NULL DEFAULT '0',
   `MaxDuration` int NOT NULL DEFAULT '0',
   `DurationPerResource` int NOT NULL DEFAULT '0',
   `VerifiedBuild` int NOT NULL DEFAULT '0',
@@ -10125,6 +10137,7 @@ CREATE TABLE `trait_currency` (
   `Icon` int NOT NULL DEFAULT '0',
   `PlayerDataElementAccountID` int NOT NULL DEFAULT '0',
   `PlayerDataElementCharacterID` int NOT NULL DEFAULT '0',
+  `SourcedMax` int NOT NULL DEFAULT '0',
   `VerifiedBuild` int NOT NULL DEFAULT '0',
   PRIMARY KEY (`ID`,`VerifiedBuild`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -10146,6 +10159,7 @@ CREATE TABLE `trait_currency_source` (
   `AchievementID` int NOT NULL DEFAULT '0',
   `PlayerLevel` int NOT NULL DEFAULT '0',
   `TraitNodeEntryID` int NOT NULL DEFAULT '0',
+  `SuperDistrictSetID` int NOT NULL DEFAULT '0',
   `OrderIndex` int NOT NULL DEFAULT '0',
   `VerifiedBuild` int NOT NULL DEFAULT '0',
   PRIMARY KEY (`ID`,`VerifiedBuild`)
@@ -10509,6 +10523,7 @@ CREATE TABLE `trait_system` (
   `TraitChangeSpell` int NOT NULL DEFAULT '0',
   `ItemID` int NOT NULL DEFAULT '0',
   `VariationType` int NOT NULL DEFAULT '0',
+  `SpecializationID` int NOT NULL DEFAULT '0',
   `VerifiedBuild` int NOT NULL DEFAULT '0',
   PRIMARY KEY (`ID`,`VerifiedBuild`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

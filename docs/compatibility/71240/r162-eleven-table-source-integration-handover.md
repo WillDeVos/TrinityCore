@@ -1,0 +1,9 @@
+# R162 — Eleven actual 12.1.7.71240 DB2 tables integrated into owner TrinityCore source
+
+Continuation of immutable [R161](r161-source-integrated-five-db2-handover.md) on the same isolated **UNMERGED DRAFT** branch engineering/71240-five-db2-runtime-port-20261205. New actual DB2Meta + DB2LoadInfo + DB2Structure + prepared hotfix SELECT + base schema changes for AreaTable, CurrencyTypes, Map, TraitCurrency, CharacterLoadout, Faction. Previously integrated five remain verified by the expanded eleven-table source regression. All new fields/hashes derived from exact-build public DBD evidence at pinned WoWDBDefs `7f300e661e8e9d7317a5558e9b1e0007359dcff9`, original TrinityCore baseline `2ce3ec2216f642850f1aa6c9a7a93c99f07666e9`.
+
+Critical correction: `Map` already had `NavigationMaxDistance`. Target adds `OceanLiquidTypeID` immediately before it. This commit preserves the original and inserts only the missing field. `CharacterLoadout` new placeholder is given its **exact public DBD field name**, no guessed semantics.
+
+R162 tests verify 11 layout hashes, field counts, C++ types and names, flattened DB2LoadInfo column ordering, hotfix prepared query ordering and SQL columns. Source validation here is not a native C++ build or original WDC5 record test, and it does not prove client playability. The optional schema migration preview has six additional ALTER TABLE statements and is **NOT auto-applied**.
+
+**CURRENT BLOCKERS:** 15 of the R158 26 mismatches remain; essential auth key mapping and authentic 71240 client numeric opcodes still unproven. Native MSVC build, DB2 actual decode, isolated QA schema migration and end-to-end TLS/auth/character/world login are still pending. No merges or runtime/DELL/client writes were performed. Continue exact-version compatibility, no version spoof or auth bypass.

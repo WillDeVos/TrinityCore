@@ -1,0 +1,38 @@
+name: Retail 71240 native public WDC5 acceptance
+on:
+  push:
+    branches:
+      - engineering/71240-five-db2-runtime-port-20261205
+    paths:
+      - 'tools/compatibility_71240/verify_public_wdc5_native.py'
+      - 'tools/compatibility_71240/native_public_wdc5.cpp'
+      - 'tools/compatibility_71240/verify_public_wdc5_mixed.py'
+      - '.github/workflows/71240-native-public-wdc5.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-public-wdc5:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile real TrinityCore DB2 reader and metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t dirs < <(find src/common -type d)
+          includes=()
+          for dir in "${dirs[@]}"; do includes+=("-I$dir"); done
+          g++ -std=c++20 -O1 -Wall -Wextra "${includes[@]}" \
+            -Isrc/server/game/DataStores -Idep/fmt/include \
+            tools/compatibility_71240/native_public_wdc5.cpp \
+            src/common/DataStores/DB2FileLoader.cpp src/common/DataStores/DB2Meta.cpp \
+            src/common/Common.cpp src/common/Utilities/StringFormat.cpp dep/fmt/src/format.cc \
+            -o "$RUNNER_TEMP/r190-native-wdc5"
+      - name: Read exact requested-build public WDC5 and compare every materialized field
+        run: python3 tools/compatibility_71240/verify_public_wdc5_native.py "$RUNNER_TEMP/r190-native-wdc5"
+      - name: Validate additional mixed-width and scoped localized public WDC5 layouts
+        run: python3 tools/compatibility_71240/verify_public_wdc5_mixed.py "$RUNNER_TEMP/r190-native-wdc5"

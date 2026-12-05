@@ -163,7 +163,7 @@ struct AreaGroupMemberLoadInfo
 
 struct AreaTableLoadInfo
 {
-    static constexpr DB2FieldMeta Fields[28] =
+    static constexpr DB2FieldMeta Fields[29] =
     {
         { .IsSigned = false, .Type = FT_INT, .Name = "ID" },
         { .IsSigned = false, .Type = FT_STRING_NOT_LOCALIZED, .Name = "ZoneName" },
@@ -177,6 +177,7 @@ struct AreaTableLoadInfo
         { .IsSigned = false, .Type = FT_SHORT, .Name = "UwAmbience" },
         { .IsSigned = false, .Type = FT_SHORT, .Name = "ZoneMusic" },
         { .IsSigned = false, .Type = FT_SHORT, .Name = "UwZoneMusic" },
+        { .IsSigned = true, .Type = FT_BYTE, .Name = "ExplorationLevel" },
         { .IsSigned = false, .Type = FT_SHORT, .Name = "IntroSound" },
         { .IsSigned = false, .Type = FT_INT, .Name = "UwIntroSound" },
         { .IsSigned = false, .Type = FT_BYTE, .Name = "FactionGroupMask" },
@@ -195,7 +196,7 @@ struct AreaTableLoadInfo
         { .IsSigned = false, .Type = FT_SHORT, .Name = "LiquidTypeID4" },
     };
 
-    static constexpr DB2LoadInfo Instance{ Fields, 28, &AreaTableMeta::Instance, HOTFIX_SEL_AREA_TABLE };
+    static constexpr DB2LoadInfo Instance{ Fields, 29, &AreaTableMeta::Instance, HOTFIX_SEL_AREA_TABLE };
 };
 
 struct AreaTriggerLoadInfo
@@ -923,17 +924,18 @@ struct CharTitlesLoadInfo
 
 struct CharacterLoadoutLoadInfo
 {
-    static constexpr DB2FieldMeta Fields[6] =
+    static constexpr DB2FieldMeta Fields[7] =
     {
         { .IsSigned = false, .Type = FT_INT, .Name = "ID" },
         { .IsSigned = true, .Type = FT_BYTE, .Name = "ChrClassID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "Purpose" },
         { .IsSigned = false, .Type = FT_BYTE, .Name = "ItemContext" },
+        { .IsSigned = true, .Type = FT_INT, .Name = "Field_1_60_1_69876_003" },
         { .IsSigned = true, .Type = FT_INT, .Name = "RaceMask1" },
         { .IsSigned = true, .Type = FT_INT, .Name = "RaceMask2" },
     };
 
-    static constexpr DB2LoadInfo Instance{ Fields, 6, &CharacterLoadoutMeta::Instance, HOTFIX_SEL_CHARACTER_LOADOUT };
+    static constexpr DB2LoadInfo Instance{ Fields, 7, &CharacterLoadoutMeta::Instance, HOTFIX_SEL_CHARACTER_LOADOUT };
 };
 
 struct CharacterLoadoutItemLoadInfo
@@ -1665,7 +1667,7 @@ struct CurrencyContainerLoadInfo
 
 struct CurrencyTypesLoadInfo
 {
-    static constexpr DB2FieldMeta Fields[24] =
+    static constexpr DB2FieldMeta Fields[25] =
     {
         { .IsSigned = false, .Type = FT_INT, .Name = "ID" },
         { .IsSigned = false, .Type = FT_STRING, .Name = "Name" },
@@ -1685,6 +1687,7 @@ struct CurrencyTypesLoadInfo
         { .IsSigned = false, .Type = FT_INT, .Name = "RechargingAmountPerCycle" },
         { .IsSigned = false, .Type = FT_INT, .Name = "RechargingCycleDurationMS" },
         { .IsSigned = false, .Type = FT_FLOAT, .Name = "AccountTransferPercentage" },
+        { .IsSigned = true, .Type = FT_INT, .Name = "MaxQtyCurveID" },
         { .IsSigned = false, .Type = FT_BYTE, .Name = "OrderIndex" },
         { .IsSigned = false, .Type = FT_FLOAT, .Name = "RecraftReagentCountPercentage" },
         { .IsSigned = false, .Type = FT_BYTE, .Name = "OrderSource" },
@@ -1693,7 +1696,7 @@ struct CurrencyTypesLoadInfo
         { .IsSigned = true, .Type = FT_INT, .Name = "Flags2" },
     };
 
-    static constexpr DB2LoadInfo Instance{ Fields, 24, &CurrencyTypesMeta::Instance, HOTFIX_SEL_CURRENCY_TYPES };
+    static constexpr DB2LoadInfo Instance{ Fields, 25, &CurrencyTypesMeta::Instance, HOTFIX_SEL_CURRENCY_TYPES };
 };
 
 struct CurveLoadInfo
@@ -1940,7 +1943,7 @@ struct ExpectedStatModLoadInfo
 
 struct FactionLoadInfo
 {
-    static constexpr DB2FieldMeta Fields[39] =
+    static constexpr DB2FieldMeta Fields[40] =
     {
         { .IsSigned = false, .Type = FT_INT, .Name = "ID" },
         { .IsSigned = false, .Type = FT_STRING, .Name = "Name" },
@@ -1953,6 +1956,7 @@ struct FactionLoadInfo
         { .IsSigned = false, .Type = FT_SHORT, .Name = "ParagonFactionID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "RenownFactionID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "RenownCurrencyID" },
+        { .IsSigned = true, .Type = FT_INT, .Name = "RenownThresholdCurveID" },
         { .IsSigned = true, .Type = FT_SHORT, .Name = "ReputationClassMask1" },
         { .IsSigned = true, .Type = FT_SHORT, .Name = "ReputationClassMask2" },
         { .IsSigned = true, .Type = FT_SHORT, .Name = "ReputationClassMask3" },
@@ -1983,7 +1987,7 @@ struct FactionLoadInfo
         { .IsSigned = true, .Type = FT_INT, .Name = "ReputationRaceMask42" },
     };
 
-    static constexpr DB2LoadInfo Instance{ Fields, 39, &FactionMeta::Instance, HOTFIX_SEL_FACTION };
+    static constexpr DB2LoadInfo Instance{ Fields, 40, &FactionMeta::Instance, HOTFIX_SEL_FACTION };
 };
 
 struct FactionTemplateLoadInfo
@@ -2462,14 +2466,15 @@ struct GemPropertiesLoadInfo
 
 struct GlobalCurveLoadInfo
 {
-    static constexpr DB2FieldMeta Fields[3] =
+    static constexpr DB2FieldMeta Fields[4] =
     {
         { .IsSigned = false, .Type = FT_INT, .Name = "ID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "CurveID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "Type" },
+        { .IsSigned = true, .Type = FT_INT, .Name = "Subtype" },
     };
 
-    static constexpr DB2LoadInfo Instance{ Fields, 3, &GlobalCurveMeta::Instance, HOTFIX_SEL_GLOBAL_CURVE };
+    static constexpr DB2LoadInfo Instance{ Fields, 4, &GlobalCurveMeta::Instance, HOTFIX_SEL_GLOBAL_CURVE };
 };
 
 struct GlyphBindableSpellLoadInfo
@@ -2731,7 +2736,7 @@ struct ImportPriceWeaponLoadInfo
 
 struct ItemLoadInfo
 {
-    static constexpr DB2FieldMeta Fields[16] =
+    static constexpr DB2FieldMeta Fields[17] =
     {
         { .IsSigned = false, .Type = FT_INT, .Name = "ID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "ClassID" },
@@ -2739,19 +2744,20 @@ struct ItemLoadInfo
         { .IsSigned = false, .Type = FT_BYTE, .Name = "Material" },
         { .IsSigned = true, .Type = FT_BYTE, .Name = "InventoryType" },
         { .IsSigned = false, .Type = FT_BYTE, .Name = "SheatheType" },
+        { .IsSigned = true, .Type = FT_INT, .Name = "ItemPetFoodID" },
         { .IsSigned = true, .Type = FT_BYTE, .Name = "SoundOverrideSubclassID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "IconFileDataID" },
         { .IsSigned = false, .Type = FT_INT, .Name = "ItemGroupSoundsID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "ContentTuningID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "ModifiedCraftingReagentItemID" },
-        { .IsSigned = false, .Type = FT_BYTE, .Name = "Unknown1200" },
+        { .IsSigned = false, .Type = FT_BYTE, .Name = "AmmunitionType" },
         { .IsSigned = true, .Type = FT_INT, .Name = "CraftingQualityID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "ItemSquishEraID" },
         { .IsSigned = false, .Type = FT_FLOAT, .Name = "RecraftReagentCountPercentage" },
         { .IsSigned = false, .Type = FT_BYTE, .Name = "OrderSource" },
     };
 
-    static constexpr DB2LoadInfo Instance{ Fields, 16, &ItemMeta::Instance, HOTFIX_SEL_ITEM };
+    static constexpr DB2LoadInfo Instance{ Fields, 17, &ItemMeta::Instance, HOTFIX_SEL_ITEM };
 };
 
 struct ItemAppearanceLoadInfo
@@ -3362,7 +3368,7 @@ struct ItemSetSpellLoadInfo
 
 struct ItemSparseLoadInfo
 {
-    static constexpr DB2FieldMeta Fields[103] =
+    static constexpr DB2FieldMeta Fields[104] =
     {
         { .IsSigned = false, .Type = FT_INT, .Name = "ID" },
         { .IsSigned = false, .Type = FT_STRING, .Name = "Description" },
@@ -3467,9 +3473,10 @@ struct ItemSparseLoadInfo
         { .IsSigned = true, .Type = FT_BYTE, .Name = "RequiredLevel" },
         { .IsSigned = true, .Type = FT_BYTE, .Name = "InventoryType" },
         { .IsSigned = true, .Type = FT_BYTE, .Name = "OverallQualityID" },
+        { .IsSigned = false, .Type = FT_BYTE, .Name = "AmmunitionType" },
     };
 
-    static constexpr DB2LoadInfo Instance{ Fields, 103, &ItemSparseMeta::Instance, HOTFIX_SEL_ITEM_SPARSE };
+    static constexpr DB2LoadInfo Instance{ Fields, 104, &ItemSparseMeta::Instance, HOTFIX_SEL_ITEM_SPARSE };
 };
 
 struct ItemSpecLoadInfo
@@ -3925,7 +3932,7 @@ struct MailTemplateLoadInfo
 
 struct MapLoadInfo
 {
-    static constexpr DB2FieldMeta Fields[29] =
+    static constexpr DB2FieldMeta Fields[30] =
     {
         { .IsSigned = false, .Type = FT_INT, .Name = "ID" },
         { .IsSigned = false, .Type = FT_STRING_NOT_LOCALIZED, .Name = "Directory" },
@@ -3951,6 +3958,7 @@ struct MapLoadInfo
         { .IsSigned = true, .Type = FT_SHORT, .Name = "WindSettingsID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "ZmpFileDataID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "WdtFileDataID" },
+        { .IsSigned = true, .Type = FT_INT, .Name = "OceanLiquidTypeID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "NavigationMaxDistance" },
         { .IsSigned = true, .Type = FT_INT, .Name = "PreloadFileDataID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "Flags1" },
@@ -3958,7 +3966,7 @@ struct MapLoadInfo
         { .IsSigned = true, .Type = FT_INT, .Name = "Flags3" },
     };
 
-    static constexpr DB2LoadInfo Instance{ Fields, 29, &MapMeta::Instance, HOTFIX_SEL_MAP };
+    static constexpr DB2LoadInfo Instance{ Fields, 30, &MapMeta::Instance, HOTFIX_SEL_MAP };
 };
 
 struct MapChallengeModeLoadInfo
@@ -4185,15 +4193,16 @@ struct MythicPlusSeasonLoadInfo
 
 struct NameGenLoadInfo
 {
-    static constexpr DB2FieldMeta Fields[4] =
+    static constexpr DB2FieldMeta Fields[5] =
     {
         { .IsSigned = false, .Type = FT_INT, .Name = "ID" },
         { .IsSigned = false, .Type = FT_STRING_NOT_LOCALIZED, .Name = "Name" },
         { .IsSigned = true, .Type = FT_BYTE, .Name = "RaceID" },
         { .IsSigned = true, .Type = FT_BYTE, .Name = "Sex" },
+        { .IsSigned = false, .Type = FT_BYTE, .Name = "NameType" },
     };
 
-    static constexpr DB2LoadInfo Instance{ Fields, 4, &NameGenMeta::Instance, HOTFIX_SEL_NAME_GEN };
+    static constexpr DB2LoadInfo Instance{ Fields, 5, &NameGenMeta::Instance, HOTFIX_SEL_NAME_GEN };
 };
 
 struct NamesProfanityLoadInfo
@@ -5078,7 +5087,7 @@ struct SkillLineLoadInfo
 
 struct SkillLineAbilityLoadInfo
 {
-    static constexpr DB2FieldMeta Fields[18] =
+    static constexpr DB2FieldMeta Fields[20] =
     {
         { .IsSigned = false, .Type = FT_STRING, .Name = "AbilityVerb" },
         { .IsSigned = false, .Type = FT_STRING, .Name = "AbilityAllVerb" },
@@ -5096,11 +5105,13 @@ struct SkillLineAbilityLoadInfo
         { .IsSigned = true, .Type = FT_SHORT, .Name = "UniqueBit" },
         { .IsSigned = true, .Type = FT_SHORT, .Name = "TradeSkillCategoryID" },
         { .IsSigned = true, .Type = FT_SHORT, .Name = "SkillupSkillLineID" },
+        { .IsSigned = true, .Type = FT_INT, .Name = "Field_5_5_4_67090_0141" },
+        { .IsSigned = true, .Type = FT_INT, .Name = "Field_5_5_4_67090_0142" },
         { .IsSigned = true, .Type = FT_INT, .Name = "RaceMask1" },
         { .IsSigned = true, .Type = FT_INT, .Name = "RaceMask2" },
     };
 
-    static constexpr DB2LoadInfo Instance{ Fields, 18, &SkillLineAbilityMeta::Instance, HOTFIX_SEL_SKILL_LINE_ABILITY };
+    static constexpr DB2LoadInfo Instance{ Fields, 20, &SkillLineAbilityMeta::Instance, HOTFIX_SEL_SKILL_LINE_ABILITY };
 };
 
 struct SkillLineXTraitTreeLoadInfo
@@ -5344,15 +5355,16 @@ struct SpellCooldownsLoadInfo
 
 struct SpellDurationLoadInfo
 {
-    static constexpr DB2FieldMeta Fields[4] =
+    static constexpr DB2FieldMeta Fields[5] =
     {
         { .IsSigned = false, .Type = FT_INT, .Name = "ID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "Duration" },
+        { .IsSigned = true, .Type = FT_INT, .Name = "DurationPerLevel" },
         { .IsSigned = true, .Type = FT_INT, .Name = "MaxDuration" },
         { .IsSigned = true, .Type = FT_INT, .Name = "DurationPerResource" },
     };
 
-    static constexpr DB2LoadInfo Instance{ Fields, 4, &SpellDurationMeta::Instance, HOTFIX_SEL_SPELL_DURATION };
+    static constexpr DB2LoadInfo Instance{ Fields, 5, &SpellDurationMeta::Instance, HOTFIX_SEL_SPELL_DURATION };
 };
 
 struct SpellEffectLoadInfo
@@ -6271,7 +6283,7 @@ struct TraitCostLoadInfo
 
 struct TraitCurrencyLoadInfo
 {
-    static constexpr DB2FieldMeta Fields[7] =
+    static constexpr DB2FieldMeta Fields[8] =
     {
         { .IsSigned = false, .Type = FT_INT, .Name = "ID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "Type" },
@@ -6280,14 +6292,15 @@ struct TraitCurrencyLoadInfo
         { .IsSigned = true, .Type = FT_INT, .Name = "Icon" },
         { .IsSigned = true, .Type = FT_INT, .Name = "PlayerDataElementAccountID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "PlayerDataElementCharacterID" },
+        { .IsSigned = true, .Type = FT_INT, .Name = "SourcedMax" },
     };
 
-    static constexpr DB2LoadInfo Instance{ Fields, 7, &TraitCurrencyMeta::Instance, HOTFIX_SEL_TRAIT_CURRENCY };
+    static constexpr DB2LoadInfo Instance{ Fields, 8, &TraitCurrencyMeta::Instance, HOTFIX_SEL_TRAIT_CURRENCY };
 };
 
 struct TraitCurrencySourceLoadInfo
 {
-    static constexpr DB2FieldMeta Fields[9] =
+    static constexpr DB2FieldMeta Fields[10] =
     {
         { .IsSigned = false, .Type = FT_STRING, .Name = "Requirement" },
         { .IsSigned = false, .Type = FT_INT, .Name = "ID" },
@@ -6297,10 +6310,11 @@ struct TraitCurrencySourceLoadInfo
         { .IsSigned = true, .Type = FT_INT, .Name = "AchievementID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "PlayerLevel" },
         { .IsSigned = true, .Type = FT_INT, .Name = "TraitNodeEntryID" },
+        { .IsSigned = true, .Type = FT_INT, .Name = "SuperDistrictSetID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "OrderIndex" },
     };
 
-    static constexpr DB2LoadInfo Instance{ Fields, 9, &TraitCurrencySourceMeta::Instance, HOTFIX_SEL_TRAIT_CURRENCY_SOURCE };
+    static constexpr DB2LoadInfo Instance{ Fields, 10, &TraitCurrencySourceMeta::Instance, HOTFIX_SEL_TRAIT_CURRENCY_SOURCE };
 };
 
 struct TraitDefinitionLoadInfo
@@ -6504,7 +6518,7 @@ struct TraitSubTreeLoadInfo
 
 struct TraitSystemLoadInfo
 {
-    static constexpr DB2FieldMeta Fields[6] =
+    static constexpr DB2FieldMeta Fields[7] =
     {
         { .IsSigned = false, .Type = FT_INT, .Name = "ID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "Flags" },
@@ -6512,9 +6526,10 @@ struct TraitSystemLoadInfo
         { .IsSigned = true, .Type = FT_INT, .Name = "TraitChangeSpell" },
         { .IsSigned = true, .Type = FT_INT, .Name = "ItemID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "VariationType" },
+        { .IsSigned = true, .Type = FT_INT, .Name = "SpecializationID" },
     };
 
-    static constexpr DB2LoadInfo Instance{ Fields, 6, &TraitSystemMeta::Instance, HOTFIX_SEL_TRAIT_SYSTEM };
+    static constexpr DB2LoadInfo Instance{ Fields, 7, &TraitSystemMeta::Instance, HOTFIX_SEL_TRAIT_SYSTEM };
 };
 
 struct TraitTreeLoadInfo

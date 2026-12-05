@@ -336,6 +336,15 @@ RealmJoinResult RealmList::JoinRealm(uint32 realmAddress, uint32 build, ClientBu
         if (realm->PopulationLevel == RealmPopulationState::Offline || realm->Build != build || accountSecurityLevel < realm->AllowedSecurityLevel)
             return { .Result = ERROR_USER_SERVER_NOT_PERMITTED_ON_REALM };
 
+        // Do not issue a join ticket or persist new account session data when
+        // the WorldSocket cannot authenticate this exact client build variant.
+        if (!ClientBuild::FindAuthKey(ClientBuild::GetBuildInfo(build), buildVariant))
+        {
+            TC_LOG_WARN("realmlist", "Realm join rejected: missing loaded authentication metadata for build {} variant {}-{}-{}.",
+                build, buildVariant.Platform, buildVariant.Arch, buildVariant.Type);
+            return { .Result = ERROR_BAD_VERSION };
+        }
+
         boost::asio::ip::address addressForClient = realm->GetAddressForClient(clientAddress);
 
         JSON::RealmList::RealmListServerIPAddresses serverAddresses;

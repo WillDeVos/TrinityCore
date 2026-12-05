@@ -16,6 +16,7 @@
  */
 
 #include "WorldSocket.h"
+#include "WorldSocketAuth.h"
 #include "AuthenticationPackets.h"
 #include "BattlenetRpcErrorCodes.h"
 #include "CharacterPackets.h"
@@ -34,10 +35,10 @@
 #include "RBAC.h"
 #include "RealmList.pb.h"
 #include "ScriptMgr.h"
-#include "SessionKeyGenerator.h"
 #include "World.h"
 #include "WorldPacket.h"
 #include "WorldSession.h"
+#include <openssl/crypto.h>
 #include <zlib.h>
 
 #pragma pack(push, 1)
@@ -680,8 +681,8 @@ void WorldSocket::HandleAuthSessionCallback(WorldPackets::Auth::AuthSession cons
         .Arch = ClientBuild::Arch::Id(joinTicket->clientarch()),
         .Type = ClientBuild::Type::Id(joinTicket->type())
     };
-    auto clientBuildAuthKey = std::ranges::find(buildInfo->AuthKeys, buildVariant, &ClientBuild::AuthKey::Variant);
-    if (clientBuildAuthKey == buildInfo->AuthKeys.end())
+    ClientBuild::AuthKey const* clientBuildAuthKey = ClientBuild::FindAuthKey(buildInfo, buildVariant);
+    if (!clientBuildAuthKey)
     {
         SendAuthResponseError(ERROR_BAD_VERSION);
         TC_LOG_ERROR("network", "WorldSocket::HandleAuthSession: Missing client build auth key for build {} variant {}-{}-{} ({}).", account.Game.Build,
@@ -690,19 +691,15 @@ void WorldSocket::HandleAuthSessionCallback(WorldPackets::Auth::AuthSession cons
         return;
     }
 
-    Trinity::Crypto::SHA512 digestKeyHash;
-    digestKeyHash.UpdateData(account.Game.KeyData.data(), account.Game.KeyData.size());
-    digestKeyHash.UpdateData(clientBuildAuthKey->Key.data(), clientBuildAuthKey->Key.size());
-    digestKeyHash.Finalize();
+    // The full SHA512 HMAC is used only for the first AuthSession::DigestLength
+    // bytes on the wire (24 for the current client protocol). Keep the build
+    // variant and its 16-byte key selection strictly unchanged and fail closed.
+    auto const expectedDigest = Trinity::WorldSocketAuth::CalculateAuthSessionProof(
+        account.Game.KeyData, clientBuildAuthKey->Key, authSession->LocalChallenge, _serverChallenge, AuthCheckSeed);
+    static_assert(WorldPackets::Auth::AuthSession::DigestLength <= Trinity::Crypto::HMAC_SHA512::DIGEST_LENGTH);
 
-    Trinity::Crypto::HMAC_SHA512 hmac(digestKeyHash.GetDigest());
-    hmac.UpdateData(authSession->LocalChallenge);
-    hmac.UpdateData(_serverChallenge);
-    hmac.UpdateData(AuthCheckSeed);
-    hmac.Finalize();
-
-    // Check that Key and account name are the same on client and server
-    if (memcmp(hmac.GetDigest().data(), authSession->Digest.data(), authSession->Digest.size()) != 0)
+    // Check client proof in constant time; never log a digest or build key.
+    if (CRYPTO_memcmp(expectedDigest.data(), authSession->Digest.data(), authSession->Digest.size()) != 0)
     {
         SendAuthResponseError(ERROR_DENIED);
         TC_LOG_ERROR("network", "WorldSocket::HandleAuthSession: Authentication failed for account: {} ('{}') address: {}", account.Game.Id, joinTicket->gameaccount(), address);
@@ -710,27 +707,12 @@ void WorldSocket::HandleAuthSessionCallback(WorldPackets::Auth::AuthSession cons
         return;
     }
 
-    Trinity::Crypto::SHA512 keyData;
-    keyData.UpdateData(account.Game.KeyData.data(), account.Game.KeyData.size());
-    keyData.Finalize();
-
-    Trinity::Crypto::HMAC_SHA512 sessionKeyHmac(keyData.GetDigest());
-    sessionKeyHmac.UpdateData(_serverChallenge);
-    sessionKeyHmac.UpdateData(authSession->LocalChallenge);
-    sessionKeyHmac.UpdateData(SessionKeySeed);
-    sessionKeyHmac.Finalize();
-
-    SessionKeyGenerator<Trinity::Crypto::SHA512> sessionKeyGenerator(sessionKeyHmac.GetDigest());
-    sessionKeyGenerator.Generate(_sessionKey.data(), 40);
-
-    Trinity::Crypto::HMAC_SHA512 encryptKeyGen(_sessionKey);
-    encryptKeyGen.UpdateData(authSession->LocalChallenge);
-    encryptKeyGen.UpdateData(_serverChallenge);
-    encryptKeyGen.UpdateData(EncryptionKeySeed);
-    encryptKeyGen.Finalize();
-
-    // only first 32 bytes of the hmac are used
-    memcpy(_encryptKey.data(), encryptKeyGen.GetDigest().data(), 32);
+    // Derive the exact 40-byte traffic session key and then its 32-byte
+    // packet-encryption key; both are independently covered by native vectors.
+    _sessionKey = Trinity::WorldSocketAuth::DeriveSessionKey(
+        account.Game.KeyData, authSession->LocalChallenge, _serverChallenge, SessionKeySeed);
+    _encryptKey = Trinity::WorldSocketAuth::DeriveEncryptionKey(
+        _sessionKey, authSession->LocalChallenge, _serverChallenge, EncryptionKeySeed);
 
     LoginDatabasePreparedStatement* stmt = nullptr;
 
@@ -923,28 +905,20 @@ void WorldSocket::HandleAuthContinuedSessionCallback(WorldPackets::Auth::AuthCon
     std::string login = fields[0].GetString();
     _sessionKey = fields[1].GetBinary<SESSION_KEY_LENGTH>();
 
-    Trinity::Crypto::HMAC_SHA512 hmac(_sessionKey);
-    hmac.UpdateData(reinterpret_cast<uint8 const*>(&authSession->Key), sizeof(authSession->Key));
-    hmac.UpdateData(authSession->LocalChallenge);
-    hmac.UpdateData(_serverChallenge);
-    hmac.UpdateData(ContinuedSessionSeed);
-    hmac.Finalize();
+    auto const expectedDigest = Trinity::WorldSocketAuth::CalculateAuthContinuedSessionProof(
+        _sessionKey, authSession->Key, authSession->LocalChallenge, _serverChallenge, ContinuedSessionSeed);
+    static_assert(WorldPackets::Auth::AuthContinuedSession::DigestLength <= Trinity::Crypto::HMAC_SHA512::DIGEST_LENGTH);
 
-    if (memcmp(hmac.GetDigest().data(), authSession->Digest.data(), authSession->Digest.size()))
+    // Check precisely 24 packet bytes in constant time; no secret logging.
+    if (CRYPTO_memcmp(expectedDigest.data(), authSession->Digest.data(), authSession->Digest.size()) != 0)
     {
         TC_LOG_ERROR("network", "WorldSocket::HandleAuthContinuedSession: Authentication failed for account: {} ('{}') address: {}", accountId, login, GetRemoteIpAddress());
         DelayedCloseSocket();
         return;
     }
 
-    Trinity::Crypto::HMAC_SHA512 encryptKeyGen(_sessionKey);
-    encryptKeyGen.UpdateData(authSession->LocalChallenge);
-    encryptKeyGen.UpdateData(_serverChallenge);
-    encryptKeyGen.UpdateData(EncryptionKeySeed);
-    encryptKeyGen.Finalize();
-
-    // only first 32 bytes of the hmac are used
-    memcpy(_encryptKey.data(), encryptKeyGen.GetDigest().data(), 32);
+    _encryptKey = Trinity::WorldSocketAuth::DeriveEncryptionKey(
+        _sessionKey, authSession->LocalChallenge, _serverChallenge, EncryptionKeySeed);
 
     SendPacketAndLogOpcode(*WorldPackets::Auth::EnterEncryptedMode(_encryptKey, true).Write());
     AsyncRead(Trinity::Net::InvokeReadHandlerCallback<WorldSocket>{ .Socket = this });
