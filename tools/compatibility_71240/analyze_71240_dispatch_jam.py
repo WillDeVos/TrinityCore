@@ -8,7 +8,6 @@ It is NEVER a proven 71240 opcode merely because an RVA/JAM name matches.
 No executable patching, game execution, network connection or secret capture.
 """
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -39,7 +38,8 @@ def number(value, field, *, allow_none=False):
         raise CorrelationError("invalid " + field)
     if isinstance(value, str) and HEX.fullmatch(value):
         value = int(value, 16)
-    if not isinstance(value, int) or not 0 < value <= 0xFFFFFFFF:
+    # TrinityCore's reserved UNKNOWN_OPCODE is never a genuine numeric wire ID.
+    if not isinstance(value, int) or value in (0, 0xBADD) or not 0 < value <= 0xFFFFFFFF:
         raise CorrelationError("invalid " + field)
     return value
 

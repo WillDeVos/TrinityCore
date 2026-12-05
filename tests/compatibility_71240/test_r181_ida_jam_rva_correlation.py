@@ -94,6 +94,11 @@ class DispatchJamRvaCorrelation(unittest.TestCase):
                 with self.assertRaises(r181.CorrelationError):
                     r181.correlate(self.dispatch, self.jam, self.fingerprint)
 
+    def test_reserved_sentinel_is_rejected_in_catalog_as_well(self):
+        self.dispatch["handlers"][0]["opcode"] = "0xBADD"
+        with self.assertRaises(r181.CorrelationError):
+            r181.correlate(self.dispatch, self.jam, self.fingerprint)
+
     def test_missing_full_opcode_switch_witness_refused(self):
         self.dispatch["base0_switches"] = 0
         with self.assertRaises(r181.CorrelationError):
