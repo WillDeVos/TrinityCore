@@ -7,3 +7,9 @@ ALTER TABLE `name_gen` ADD COLUMN `NameType` tinyint unsigned NOT NULL DEFAULT '
 ALTER TABLE `spell_duration` ADD COLUMN `DurationPerLevel` int NOT NULL DEFAULT '0' AFTER `Duration`;
 ALTER TABLE `trait_currency_source` ADD COLUMN `SuperDistrictSetID` int NOT NULL DEFAULT '0' AFTER `TraitNodeEntryID`;
 ALTER TABLE `trait_system` ADD COLUMN `SpecializationID` int NOT NULL DEFAULT '0' AFTER `VariationType`;
+ALTER TABLE `area_table` ADD COLUMN `ExplorationLevel` tinyint NOT NULL DEFAULT '0' AFTER `UwZoneMusic`;
+ALTER TABLE `currency_types` ADD COLUMN `MaxQtyCurveID` int NOT NULL DEFAULT '0' AFTER `AccountTransferPercentage`;
+ALTER TABLE `map` ADD COLUMN `OceanLiquidTypeID` int NOT NULL DEFAULT '0' AFTER `WdtFileDataID`;
+ALTER TABLE `trait_currency` ADD COLUMN `SourcedMax` int NOT NULL DEFAULT '0' AFTER `PlayerDataElementCharacterID`;
+ALTER TABLE `character_loadout` ADD COLUMN `Field_1_60_1_69876_003` int NOT NULL DEFAULT '0' AFTER `ItemContext`;
+ALTER TABLE `faction` ADD COLUMN `RenownThresholdCurveID` int NOT NULL DEFAULT '0' AFTER `RenownCurrencyID`;

@@ -136,6 +136,7 @@ struct AreaTableEntry
     uint16 UwAmbience;
     uint16 ZoneMusic;
     uint16 UwZoneMusic;
+    int8 ExplorationLevel;
     uint16 IntroSound;
     uint32 UwIntroSound;
     uint8 FactionGroupMask;
@@ -659,6 +660,7 @@ struct CharacterLoadoutEntry
     int8 ChrClassID;
     int32 Purpose;
     uint8 ItemContext;
+    int32 Field_1_60_1_69876_003;
     Trinity::RaceMask<int32, 2> RaceMask;
 
     bool IsForNewCharacter() const { return Purpose == 9; }
@@ -1457,6 +1459,7 @@ struct CurrencyTypesEntry
     uint32 RechargingAmountPerCycle;
     uint32 RechargingCycleDurationMS;
     float AccountTransferPercentage;
+    int32 MaxQtyCurveID;
     uint8 OrderIndex;
     float RecraftReagentCountPercentage;
     uint8 OrderSource;
@@ -1683,6 +1686,7 @@ struct FactionEntry
     uint16 ParagonFactionID;
     int32 RenownFactionID;
     int32 RenownCurrencyID;
+    int32 RenownThresholdCurveID;
     std::array<int16, 4> ReputationClassMask;
     std::array<uint16, 4> ReputationFlags;
     std::array<int32, 4> ReputationBase;
@@ -2921,6 +2925,7 @@ struct MapEntry
     int16 WindSettingsID;
     int32 ZmpFileDataID;
     int32 WdtFileDataID;
+    int32 OceanLiquidTypeID;
     int32 NavigationMaxDistance;
     int32 PreloadFileDataID;
     std::array<int32, 3> Flags;
@@ -4497,6 +4502,7 @@ struct TraitCurrencyEntry
     int32 Icon;
     int32 PlayerDataElementAccountID;
     int32 PlayerDataElementCharacterID;
+    int32 SourcedMax;
 
     TraitCurrencyType GetType() const { return static_cast<TraitCurrencyType>(Type); }
 };
