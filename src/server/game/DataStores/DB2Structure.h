@@ -2079,6 +2079,7 @@ struct GlobalCurveEntry
     uint32 ID;
     int32 CurveID;
     int32 Type;
+    int32 Subtype;
 };
 
 struct GlyphBindableSpellEntry
@@ -3155,6 +3156,7 @@ struct NameGenEntry
     char const* Name;
     int8 RaceID;
     int8 Sex;
+    uint8 NameType;
 };
 
 struct NamesProfanityEntry
@@ -3890,6 +3892,7 @@ struct SpellDurationEntry
 {
     uint32 ID;
     int32 Duration;
+    int32 DurationPerLevel;
     int32 MaxDuration;
     int32 DurationPerResource;
 };
@@ -4508,6 +4511,7 @@ struct TraitCurrencySourceEntry
     int32 AchievementID;
     int32 PlayerLevel;
     int32 TraitNodeEntryID;
+    int32 SuperDistrictSetID;
     int32 OrderIndex;
 };
 
@@ -4649,6 +4653,7 @@ struct TraitSystemEntry
     int32 TraitChangeSpell;
     int32 ItemID;
     int32 VariationType;
+    int32 SpecializationID;
 
     TraitSystemVariationType GetVariationType() const { return static_cast<TraitSystemVariationType>(VariationType); }
 };

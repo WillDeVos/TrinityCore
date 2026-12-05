@@ -2462,14 +2462,15 @@ struct GemPropertiesLoadInfo
 
 struct GlobalCurveLoadInfo
 {
-    static constexpr DB2FieldMeta Fields[3] =
+    static constexpr DB2FieldMeta Fields[4] =
     {
         { .IsSigned = false, .Type = FT_INT, .Name = "ID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "CurveID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "Type" },
+        { .IsSigned = true, .Type = FT_INT, .Name = "Subtype" },
     };
 
-    static constexpr DB2LoadInfo Instance{ Fields, 3, &GlobalCurveMeta::Instance, HOTFIX_SEL_GLOBAL_CURVE };
+    static constexpr DB2LoadInfo Instance{ Fields, 4, &GlobalCurveMeta::Instance, HOTFIX_SEL_GLOBAL_CURVE };
 };
 
 struct GlyphBindableSpellLoadInfo
@@ -4185,15 +4186,16 @@ struct MythicPlusSeasonLoadInfo
 
 struct NameGenLoadInfo
 {
-    static constexpr DB2FieldMeta Fields[4] =
+    static constexpr DB2FieldMeta Fields[5] =
     {
         { .IsSigned = false, .Type = FT_INT, .Name = "ID" },
         { .IsSigned = false, .Type = FT_STRING_NOT_LOCALIZED, .Name = "Name" },
         { .IsSigned = true, .Type = FT_BYTE, .Name = "RaceID" },
         { .IsSigned = true, .Type = FT_BYTE, .Name = "Sex" },
+        { .IsSigned = false, .Type = FT_BYTE, .Name = "NameType" },
     };
 
-    static constexpr DB2LoadInfo Instance{ Fields, 4, &NameGenMeta::Instance, HOTFIX_SEL_NAME_GEN };
+    static constexpr DB2LoadInfo Instance{ Fields, 5, &NameGenMeta::Instance, HOTFIX_SEL_NAME_GEN };
 };
 
 struct NamesProfanityLoadInfo
@@ -5344,15 +5346,16 @@ struct SpellCooldownsLoadInfo
 
 struct SpellDurationLoadInfo
 {
-    static constexpr DB2FieldMeta Fields[4] =
+    static constexpr DB2FieldMeta Fields[5] =
     {
         { .IsSigned = false, .Type = FT_INT, .Name = "ID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "Duration" },
+        { .IsSigned = true, .Type = FT_INT, .Name = "DurationPerLevel" },
         { .IsSigned = true, .Type = FT_INT, .Name = "MaxDuration" },
         { .IsSigned = true, .Type = FT_INT, .Name = "DurationPerResource" },
     };
 
-    static constexpr DB2LoadInfo Instance{ Fields, 4, &SpellDurationMeta::Instance, HOTFIX_SEL_SPELL_DURATION };
+    static constexpr DB2LoadInfo Instance{ Fields, 5, &SpellDurationMeta::Instance, HOTFIX_SEL_SPELL_DURATION };
 };
 
 struct SpellEffectLoadInfo
@@ -6287,7 +6290,7 @@ struct TraitCurrencyLoadInfo
 
 struct TraitCurrencySourceLoadInfo
 {
-    static constexpr DB2FieldMeta Fields[9] =
+    static constexpr DB2FieldMeta Fields[10] =
     {
         { .IsSigned = false, .Type = FT_STRING, .Name = "Requirement" },
         { .IsSigned = false, .Type = FT_INT, .Name = "ID" },
@@ -6297,10 +6300,11 @@ struct TraitCurrencySourceLoadInfo
         { .IsSigned = true, .Type = FT_INT, .Name = "AchievementID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "PlayerLevel" },
         { .IsSigned = true, .Type = FT_INT, .Name = "TraitNodeEntryID" },
+        { .IsSigned = true, .Type = FT_INT, .Name = "SuperDistrictSetID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "OrderIndex" },
     };
 
-    static constexpr DB2LoadInfo Instance{ Fields, 9, &TraitCurrencySourceMeta::Instance, HOTFIX_SEL_TRAIT_CURRENCY_SOURCE };
+    static constexpr DB2LoadInfo Instance{ Fields, 10, &TraitCurrencySourceMeta::Instance, HOTFIX_SEL_TRAIT_CURRENCY_SOURCE };
 };
 
 struct TraitDefinitionLoadInfo
@@ -6504,7 +6508,7 @@ struct TraitSubTreeLoadInfo
 
 struct TraitSystemLoadInfo
 {
-    static constexpr DB2FieldMeta Fields[6] =
+    static constexpr DB2FieldMeta Fields[7] =
     {
         { .IsSigned = false, .Type = FT_INT, .Name = "ID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "Flags" },
@@ -6512,9 +6516,10 @@ struct TraitSystemLoadInfo
         { .IsSigned = true, .Type = FT_INT, .Name = "TraitChangeSpell" },
         { .IsSigned = true, .Type = FT_INT, .Name = "ItemID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "VariationType" },
+        { .IsSigned = true, .Type = FT_INT, .Name = "SpecializationID" },
     };
 
-    static constexpr DB2LoadInfo Instance{ Fields, 6, &TraitSystemMeta::Instance, HOTFIX_SEL_TRAIT_SYSTEM };
+    static constexpr DB2LoadInfo Instance{ Fields, 7, &TraitSystemMeta::Instance, HOTFIX_SEL_TRAIT_SYSTEM };
 };
 
 struct TraitTreeLoadInfo

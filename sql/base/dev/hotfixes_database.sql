@@ -4238,6 +4238,7 @@ CREATE TABLE `global_curve` (
   `ID` int unsigned NOT NULL DEFAULT '0',
   `CurveID` int NOT NULL DEFAULT '0',
   `Type` int NOT NULL DEFAULT '0',
+  `Subtype` int NOT NULL DEFAULT '0',
   `VerifiedBuild` int NOT NULL DEFAULT '0',
   PRIMARY KEY (`ID`,`VerifiedBuild`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -6971,6 +6972,7 @@ CREATE TABLE `name_gen` (
   `Name` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `RaceID` tinyint NOT NULL DEFAULT '0',
   `Sex` tinyint NOT NULL DEFAULT '0',
+  `NameType` tinyint unsigned NOT NULL DEFAULT '0',
   `VerifiedBuild` int NOT NULL DEFAULT '0',
   PRIMARY KEY (`ID`,`VerifiedBuild`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -8789,6 +8791,7 @@ DROP TABLE IF EXISTS `spell_duration`;
 CREATE TABLE `spell_duration` (
   `ID` int unsigned NOT NULL DEFAULT '0',
   `Duration` int NOT NULL DEFAULT '0',
+  `DurationPerLevel` int NOT NULL DEFAULT '0',
   `MaxDuration` int NOT NULL DEFAULT '0',
   `DurationPerResource` int NOT NULL DEFAULT '0',
   `VerifiedBuild` int NOT NULL DEFAULT '0',
@@ -10146,6 +10149,7 @@ CREATE TABLE `trait_currency_source` (
   `AchievementID` int NOT NULL DEFAULT '0',
   `PlayerLevel` int NOT NULL DEFAULT '0',
   `TraitNodeEntryID` int NOT NULL DEFAULT '0',
+  `SuperDistrictSetID` int NOT NULL DEFAULT '0',
   `OrderIndex` int NOT NULL DEFAULT '0',
   `VerifiedBuild` int NOT NULL DEFAULT '0',
   PRIMARY KEY (`ID`,`VerifiedBuild`)
@@ -10509,6 +10513,7 @@ CREATE TABLE `trait_system` (
   `TraitChangeSpell` int NOT NULL DEFAULT '0',
   `ItemID` int NOT NULL DEFAULT '0',
   `VariationType` int NOT NULL DEFAULT '0',
+  `SpecializationID` int NOT NULL DEFAULT '0',
   `VerifiedBuild` int NOT NULL DEFAULT '0',
   PRIMARY KEY (`ID`,`VerifiedBuild`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
