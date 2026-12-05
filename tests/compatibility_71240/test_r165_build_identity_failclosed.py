@@ -21,7 +21,9 @@ class BuildIdentity71240(unittest.TestCase):
         self.assertEqual(len(re.findall(r"^\(71240,", build_keys, re.M)), 0,
                          "Never manufacture a 71240 key or copy the 70961 key")
         self.assertIn("ClientBuild::GetBuildInfo(account.Game.Build)", self.socket)
-        self.assertIn("buildInfo->AuthKeys", self.socket)
+        self.assertIn("ClientBuild::FindAuthKey(buildInfo, buildVariant)", self.socket)
+        metadata = (ROOT / "src/server/shared/Realm/ClientBuildInfo.h").read_text(encoding="utf-8")
+        self.assertIn("std::ranges::find(buildInfo->AuthKeys, variant, &AuthKey::Variant)", metadata)
         self.assertIn("SendAuthResponseError(ERROR_BAD_VERSION)", self.socket)
 
 if __name__ == "__main__":

@@ -681,8 +681,8 @@ void WorldSocket::HandleAuthSessionCallback(WorldPackets::Auth::AuthSession cons
         .Arch = ClientBuild::Arch::Id(joinTicket->clientarch()),
         .Type = ClientBuild::Type::Id(joinTicket->type())
     };
-    auto clientBuildAuthKey = std::ranges::find(buildInfo->AuthKeys, buildVariant, &ClientBuild::AuthKey::Variant);
-    if (clientBuildAuthKey == buildInfo->AuthKeys.end())
+    ClientBuild::AuthKey const* clientBuildAuthKey = ClientBuild::FindAuthKey(buildInfo, buildVariant);
+    if (!clientBuildAuthKey)
     {
         SendAuthResponseError(ERROR_BAD_VERSION);
         TC_LOG_ERROR("network", "WorldSocket::HandleAuthSession: Missing client build auth key for build {} variant {}-{}-{} ({}).", account.Game.Build,

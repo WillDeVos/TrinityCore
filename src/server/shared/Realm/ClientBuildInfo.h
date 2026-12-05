@@ -19,6 +19,7 @@
 #define TRINITYCORE_CLIENT_BUILD_INFO_H
 
 #include "FourCC.h"
+#include <algorithm>
 #include <array>
 #include <string_view>
 #include <vector>
@@ -113,6 +114,16 @@ struct Info
     std::array<char, 4> HotfixVersion;
     std::vector<AuthKey> AuthKeys;
 };
+
+// Exact metadata lookup only: never substitute another build or variant.
+inline AuthKey const* FindAuthKey(Info const* buildInfo, VariantId const& variant)
+{
+    if (!buildInfo)
+        return nullptr;
+
+    auto key = std::ranges::find(buildInfo->AuthKeys, variant, &AuthKey::Variant);
+    return key != buildInfo->AuthKeys.end() ? &*key : nullptr;
+}
 
 TC_SHARED_API void LoadBuildInfo();
 TC_SHARED_API Info const* GetBuildInfo(uint32 build);
