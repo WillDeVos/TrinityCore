@@ -1816,6 +1816,10 @@ void DB2FileLoader::LoadHeaders(DB2FileSource* source, DB2FileLoadInfo const* lo
             if (columnMeta[i].CompressionType != DB2ColumnCompression::Pallet)
                 continue;
 
+            if (columnMeta[i].AdditionalDataSize % sizeof(DB2PalletValue) != 0)
+                throw DB2FileLoadException(Trinity::StringFormat("Invalid WDC5 pallet data size in {} for field {}: {} bytes is not a multiple of {}",
+                    source->GetFileName(), i, columnMeta[i].AdditionalDataSize, sizeof(DB2PalletValue)));
+
             palletValues[i] = std::make_unique<DB2PalletValue[]>(columnMeta[i].AdditionalDataSize / sizeof(DB2PalletValue));
             if (!source->Read(palletValues[i].get(), columnMeta[i].AdditionalDataSize))
                 throw DB2FileLoadException(Trinity::StringFormat("Unable to read field pallet values from {} for field {}", source->GetFileName(), i));
@@ -1826,6 +1830,10 @@ void DB2FileLoader::LoadHeaders(DB2FileSource* source, DB2FileLoadInfo const* lo
         {
             if (columnMeta[i].CompressionType != DB2ColumnCompression::PalletArray)
                 continue;
+
+            if (columnMeta[i].AdditionalDataSize % sizeof(DB2PalletValue) != 0)
+                throw DB2FileLoadException(Trinity::StringFormat("Invalid WDC5 pallet array data size in {} for field {}: {} bytes is not a multiple of {}",
+                    source->GetFileName(), i, columnMeta[i].AdditionalDataSize, sizeof(DB2PalletValue)));
 
             palletArrayValues[i] = std::make_unique<DB2PalletValue[]>(columnMeta[i].AdditionalDataSize / sizeof(DB2PalletValue));
             if (!source->Read(palletArrayValues[i].get(), columnMeta[i].AdditionalDataSize))
@@ -1841,6 +1849,10 @@ void DB2FileLoader::LoadHeaders(DB2FileSource* source, DB2FileLoadInfo const* lo
 
             if (!columnMeta[i].AdditionalDataSize)
                 continue;
+
+            if (columnMeta[i].AdditionalDataSize % sizeof(DB2CommonValue) != 0)
+                throw DB2FileLoadException(Trinity::StringFormat("Invalid WDC5 common data data size in {} for field {}: {} bytes is not a multiple of {}",
+                    source->GetFileName(), i, columnMeta[i].AdditionalDataSize, sizeof(DB2CommonValue)));
 
             commonData[i] = std::make_unique<DB2CommonValue[]>(columnMeta[i].AdditionalDataSize / sizeof(DB2CommonValue));
             if (!source->Read(commonData[i].get(), columnMeta[i].AdditionalDataSize))

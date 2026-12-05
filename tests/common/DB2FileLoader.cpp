@@ -12,13 +12,14 @@
 #include <string>
 #include <vector>
 
-// Synthetic WDC5 headers only. Never read an installed WoW client or account data.
+// Synthetic WDC5 headers and data only. Never read an installed WoW client or account data.
 namespace
 {
 class MemoryWdc5Source final : public DB2FileSource
 {
 public:
-    explicit MemoryWdc5Source(uint32 declaredColumnMetaSize, bool includeRecord = false)
+    explicit MemoryWdc5Source(uint32 declaredColumnMetaSize, bool includeRecord = false,
+        uint32 compression = 0, uint32 additionalSize = 0, bool includeAdditionalPayload = false)
     {
         DB2Header header{};
         header.Signature = 0x35434457; // WDC5 little-endian
@@ -26,6 +27,8 @@ public:
         header.FieldCount = 1;
         header.TotalFieldCount = 1;
         header.ColumnMetaSize = declaredColumnMetaSize;
+        header.PalletDataSize = (compression == 3 || compression == 4) ? additionalSize : 0;
+        header.CommonDataSize = compression == 2 ? additionalSize : 0;
         header.IndexField = 0;
         header.LayoutHash = 0x71240717;
         header.RecordCount = includeRecord ? 1 : 0;
@@ -37,8 +40,15 @@ public:
         // 24-byte uncompressed column-metadata entry, optional inline-ID row.
         std::size_t sectionSize = includeRecord ? sizeof(DB2SectionHeader) : 0;
         std::size_t rowOffset = sizeof(DB2Header) + sectionSize + 4 + 24;
-        _bytes.resize(rowOffset + (includeRecord ? sizeof(uint32) : 0));
+        _bytes.resize(rowOffset + (includeRecord ? sizeof(uint32) : 0) +
+            (includeAdditionalPayload ? additionalSize : 0));
         std::memcpy(_bytes.data(), &header, sizeof(header));
+        // WDC5's packed 24-byte column descriptor: AdditionalDataSize at +4,
+        // CompressionType at +8. These test constants are format fields, not opcodes.
+        std::size_t columnOffset = sizeof(DB2Header) + sectionSize + 4;
+        std::memcpy(_bytes.data() + columnOffset + 4, &additionalSize, sizeof(additionalSize));
+        std::memcpy(_bytes.data() + columnOffset + 8, &compression, sizeof(compression));
+        _additionalOffset = columnOffset + 24;
         if (includeRecord)
         {
             DB2SectionHeader section{};
@@ -53,6 +63,8 @@ public:
     bool IsOpen() const override { return true; }
     bool Read(void* buffer, std::size_t count) override
     {
+        if (count && _position >= _additionalOffset)
+            ++_additionalReadAttempts;
         if (count > _bytes.size() - _position)
             return false;
         if (count)
@@ -75,9 +87,13 @@ public:
         return DB2EncryptedSectionHandling::Skip;
     }
 
+    std::size_t GetAdditionalReadAttempts() const { return _additionalReadAttempts; }
+
 private:
     std::vector<uint8> _bytes;
     std::size_t _position = 0;
+    std::size_t _additionalOffset = 0;
+    std::size_t _additionalReadAttempts = 0;
 };
 }
 
@@ -136,4 +152,45 @@ TEST_CASE("WDC5 synthetic inline-ID record decodes through the real native loade
     uint32 materializedId = 0;
     std::memcpy(&materializedId, index[42], sizeof(materializedId));
     REQUIRE(materializedId == 42);
+}
+
+TEST_CASE("WDC5 compressed column additional data contains whole entries", "[DB2][WDC5]")
+{
+    // Common data entries are 8-byte ID/value pairs. Pallet and pallet-array
+    // entries are 4-byte values. Valid lengths must continue to load.
+    struct CompressionCase { uint32 Type; uint32 EntrySize; };
+    for (CompressionCase const& c : std::array<CompressionCase, 3>{{ {2, 8}, {3, 4}, {4, 4} }})
+    {
+        INFO("Compression type " << c.Type);
+        MemoryWdc5Source valid(24, false, c.Type, c.EntrySize, true);
+        DB2FileLoader loader;
+        REQUIRE_NOTHROW(loader.LoadHeaders(&valid, nullptr));
+        REQUIRE(valid.GetAdditionalReadAttempts() == 1);
+        REQUIRE(valid.GetPosition() == int64(valid.GetFileSize()));
+    }
+}
+
+TEST_CASE("WDC5 rejects partial compressed column entries before reading", "[DB2][WDC5]")
+{
+    struct CompressionCase { uint32 Type; uint32 EntrySize; char const* Label; };
+    for (CompressionCase const& c : std::array<CompressionCase, 3>{{ {2, 8, "common data"}, {3, 4, "pallet"}, {4, 4, "pallet array"} }})
+    {
+        INFO("Compression type " << c.Type);
+        // No malformed payload is supplied: a preflight must refuse the
+        // declared partial entry before issuing any additional-data read.
+        MemoryWdc5Source invalid(24, false, c.Type, c.EntrySize + 1, false);
+        DB2FileLoader loader;
+        bool rejectedForMismatch = false;
+        try
+        {
+            loader.LoadHeaders(&invalid, nullptr);
+        }
+        catch (DB2FileLoadException const& e)
+        {
+            std::string message(e.what());
+            rejectedForMismatch = message.find(std::string("Invalid WDC5 ") + c.Label + " data size") != std::string::npos;
+        }
+        REQUIRE(rejectedForMismatch);
+        REQUIRE(invalid.GetAdditionalReadAttempts() == 0);
+    }
 }
