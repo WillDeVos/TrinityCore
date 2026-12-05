@@ -4,9 +4,11 @@
  */
 #include "tc_catch2.h"
 #include "DB2FileLoader.h"
+#include "DB2Meta.h"
 #include <array>
 #include <cstring>
 #include <limits>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -16,7 +18,7 @@ namespace
 class MemoryWdc5Source final : public DB2FileSource
 {
 public:
-    explicit MemoryWdc5Source(uint32 declaredColumnMetaSize)
+    explicit MemoryWdc5Source(uint32 declaredColumnMetaSize, bool includeRecord = false)
     {
         DB2Header header{};
         header.Signature = 0x35434457; // WDC5 little-endian
@@ -24,9 +26,28 @@ public:
         header.FieldCount = 1;
         header.TotalFieldCount = 1;
         header.ColumnMetaSize = declaredColumnMetaSize;
-        // One four-byte field entry and one 24-byte column-meta payload.
-        _bytes.resize(sizeof(DB2Header) + 4 + 24);
+        header.IndexField = 0;
+        header.LayoutHash = 0x71240717;
+        header.RecordCount = includeRecord ? 1 : 0;
+        header.RecordSize = includeRecord ? sizeof(uint32) : 0;
+        header.SectionCount = includeRecord ? 1 : 0;
+        header.MinId = includeRecord ? 42 : 0;
+        header.MaxId = includeRecord ? 42 : 0;
+        // WDC5 header, optional section, four-byte field entry,
+        // 24-byte uncompressed column-metadata entry, optional inline-ID row.
+        std::size_t sectionSize = includeRecord ? sizeof(DB2SectionHeader) : 0;
+        std::size_t rowOffset = sizeof(DB2Header) + sectionSize + 4 + 24;
+        _bytes.resize(rowOffset + (includeRecord ? sizeof(uint32) : 0));
         std::memcpy(_bytes.data(), &header, sizeof(header));
+        if (includeRecord)
+        {
+            DB2SectionHeader section{};
+            section.FileOffset = uint32(rowOffset);
+            section.RecordCount = 1;
+            std::memcpy(_bytes.data() + sizeof(DB2Header), &section, sizeof(section));
+            uint32 recordId = 42;
+            std::memcpy(_bytes.data() + rowOffset, &recordId, sizeof(recordId));
+        }
     }
 
     bool IsOpen() const override { return true; }
@@ -86,4 +107,33 @@ TEST_CASE("WDC5 invalid column metadata sizes are rejected before reading", "[DB
         }
         REQUIRE(rejectedForMismatch);
     }
+}
+
+TEST_CASE("WDC5 synthetic inline-ID record decodes through the real native loader", "[DB2][71240][WDC5]")
+{
+    // One unsigned 32-bit inline ID. The layout hash is synthetic;
+    // this tests the actual production loader, not any original Blizzard DB2.
+    DB2MetaField metaFields[] = { { FT_INT, 1, false } };
+    DB2Meta metadata{ 9999, 0, -1, 1, 1, 0x71240717, metaFields };
+    DB2FieldMeta fields[] = { { false, FT_INT, "ID" } };
+    DB2FileLoadInfo loadInfo(fields, 1, &metadata);
+    MemoryWdc5Source source(24, true);
+    DB2FileLoader loader;
+
+    REQUIRE_NOTHROW(loader.Load(&source, &loadInfo));
+    REQUIRE(loader.GetRecordCount() == 1);
+    DB2Record record = loader.GetRecord(0);
+    REQUIRE(bool(record));
+    REQUIRE(record.GetId() == 42);
+    REQUIRE(record.GetUInt32(0, 0) == 42);
+
+    uint32 indexSize = 0;
+    char** rawIndex = nullptr;
+    std::unique_ptr<char[]> materialized(loader.AutoProduceData(indexSize, rawIndex));
+    std::unique_ptr<char*[]> index(rawIndex);
+    REQUIRE(indexSize == 43);
+    REQUIRE(index[42] != nullptr);
+    uint32 materializedId = 0;
+    std::memcpy(&materializedId, index[42], sizeof(materializedId));
+    REQUIRE(materializedId == 42);
 }
