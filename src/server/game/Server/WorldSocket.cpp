@@ -16,6 +16,7 @@
  */
 
 #include "WorldSocket.h"
+#include "WorldSocketAuth.h"
 #include "AuthenticationPackets.h"
 #include "BattlenetRpcErrorCodes.h"
 #include "CharacterPackets.h"
@@ -38,6 +39,7 @@
 #include "World.h"
 #include "WorldPacket.h"
 #include "WorldSession.h"
+#include <openssl/crypto.h>
 #include <zlib.h>
 
 #pragma pack(push, 1)
@@ -690,19 +692,15 @@ void WorldSocket::HandleAuthSessionCallback(WorldPackets::Auth::AuthSession cons
         return;
     }
 
-    Trinity::Crypto::SHA512 digestKeyHash;
-    digestKeyHash.UpdateData(account.Game.KeyData.data(), account.Game.KeyData.size());
-    digestKeyHash.UpdateData(clientBuildAuthKey->Key.data(), clientBuildAuthKey->Key.size());
-    digestKeyHash.Finalize();
+    // The full SHA512 HMAC is used only for the first AuthSession::DigestLength
+    // bytes on the wire (24 for the current client protocol). Keep the build
+    // variant and its 16-byte key selection strictly unchanged and fail closed.
+    auto const expectedDigest = Trinity::WorldSocketAuth::CalculateAuthSessionProof(
+        account.Game.KeyData, clientBuildAuthKey->Key, authSession->LocalChallenge, _serverChallenge, AuthCheckSeed);
+    static_assert(WorldPackets::Auth::AuthSession::DigestLength <= Trinity::Crypto::HMAC_SHA512::DIGEST_LENGTH);
 
-    Trinity::Crypto::HMAC_SHA512 hmac(digestKeyHash.GetDigest());
-    hmac.UpdateData(authSession->LocalChallenge);
-    hmac.UpdateData(_serverChallenge);
-    hmac.UpdateData(AuthCheckSeed);
-    hmac.Finalize();
-
-    // Check that Key and account name are the same on client and server
-    if (memcmp(hmac.GetDigest().data(), authSession->Digest.data(), authSession->Digest.size()) != 0)
+    // Check client proof in constant time; never log a digest or build key.
+    if (CRYPTO_memcmp(expectedDigest.data(), authSession->Digest.data(), authSession->Digest.size()) != 0)
     {
         SendAuthResponseError(ERROR_DENIED);
         TC_LOG_ERROR("network", "WorldSocket::HandleAuthSession: Authentication failed for account: {} ('{}') address: {}", account.Game.Id, joinTicket->gameaccount(), address);
