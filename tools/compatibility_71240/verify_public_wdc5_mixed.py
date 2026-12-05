@@ -147,11 +147,31 @@ def main():
                     raise EvidenceError("binary layout/version/count mismatch")
                 db2 = root / (name + ".db2")
                 db2.write_bytes(binary)
+                # Log only aggregate binary metadata even when comparison fails.
+                # No encrypted identifiers, record values or private data.
+                section_count, = struct.unpack_from("<I", binary, 200)
+                if section_count > (len(binary) - 204) // 40:
+                    raise EvidenceError("section header count exceeds file length")
+                section_records = tagged_records = section_copies = 0
+                for n in range(section_count):
+                    tag, _, records, _, _, _, _, _, copies = struct.unpack_from(
+                        "<Q8I", binary, 204 + n * 40)
+                    section_records += records
+                    tagged_records += records if tag else 0
+                    section_copies += copies
+                print(json.dumps({"table": name, "csv_rows": len(rows),
+                    "header_records": count, "section_records": section_records,
+                    "tagged_section_records": tagged_records, "declared_copies": section_copies,
+                    "binary_sha256": hashlib.sha256(binary).hexdigest(),
+                    "csv_sha256": hashlib.sha256(payload).hexdigest()}), flush=True)
                 result = subprocess.run([executable, name, str(db2), str(reference)],
                     text=True, capture_output=True, timeout=60, check=False)
-                if result.returncode or not result.stdout.startswith("R190_NATIVE_PUBLIC_WDC5_PASS"):
+                for line in result.stdout.splitlines():
+                    if line.startswith(("R192_NATIVE_RECORD_COUNTS", "R190_NATIVE_PUBLIC_WDC5_PASS")):
+                        print(line, flush=True)
+                if result.returncode or not any(line.startswith("R190_NATIVE_PUBLIC_WDC5_PASS")
+                                                for line in result.stdout.splitlines()):
                     raise EvidenceError(f"native comparison rejected table (exit {result.returncode}): {result.stderr[:250]}")
-                print(result.stdout.strip(), flush=True)
                 print(json.dumps({"table": name, "requested_build": BUILD, "fileDataId": fdid,
                     "layout_hash": layout, "record_count": len(rows),
                     "materialized_fields": len(rows) * len(columns),

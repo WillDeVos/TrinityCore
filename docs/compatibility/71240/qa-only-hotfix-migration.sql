@@ -16,3 +16,4 @@ ALTER TABLE `faction` ADD COLUMN `RenownThresholdCurveID` int NOT NULL DEFAULT '
 ALTER TABLE `item` ADD COLUMN `ItemPetFoodID` int NOT NULL DEFAULT '0' AFTER `SheatheType`;
 ALTER TABLE `item` CHANGE COLUMN `Unknown1200` `AmmunitionType` tinyint unsigned NOT NULL DEFAULT '0';
 ALTER TABLE `item_sparse` ADD COLUMN `AmmunitionType` tinyint unsigned NOT NULL DEFAULT '0' AFTER `OverallQualityID`;
+ALTER TABLE `skill_line_ability` ADD COLUMN `Field_5_5_4_67090_0141` int NOT NULL DEFAULT '0' AFTER `SkillupSkillLineID`, ADD COLUMN `Field_5_5_4_67090_0142` int NOT NULL DEFAULT '0' AFTER `Field_5_5_4_67090_0141`;

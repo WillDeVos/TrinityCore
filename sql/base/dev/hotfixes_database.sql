@@ -8374,6 +8374,8 @@ CREATE TABLE `skill_line_ability` (
   `UniqueBit` smallint NOT NULL DEFAULT '0',
   `TradeSkillCategoryID` smallint NOT NULL DEFAULT '0',
   `SkillupSkillLineID` smallint NOT NULL DEFAULT '0',
+  `Field_5_5_4_67090_0141` int NOT NULL DEFAULT '0',
+  `Field_5_5_4_67090_0142` int NOT NULL DEFAULT '0',
   `RaceMask1` int NOT NULL DEFAULT '0',
   `RaceMask2` int NOT NULL DEFAULT '0',
   `VerifiedBuild` int NOT NULL DEFAULT '0',

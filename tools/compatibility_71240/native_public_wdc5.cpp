@@ -177,7 +177,7 @@ try
         ScalarWidth(meta.Fields[i].Type);
         Require(meta.Fields[i].ArraySize != 0, "empty metadata array");
         for (uint32 element = 0; element < meta.Fields[i].ArraySize; ++element)
-            fields.push_back({meta.Fields[i].IsSigned, meta.Fields[i].Type, "Scalar"});
+            fields.push_back({meta.IsSignedField(i), meta.Fields[i].Type, "Scalar"});
     }
     DB2FileLoadInfo info(fields.data(), fields.size(), &meta);
     Rows expected = ReadExpected(argv[3], fields.size());
@@ -190,6 +190,20 @@ try
     for (auto const& field : fields)
         packedWidth += ScalarWidth(field.Type);
     Require(meta.GetRecordSize() == packedWidth, "materialized width mismatch");
+    // Diagnostic only: a mismatch is still a failure. Never treat a skipped
+    // encrypted section or a partial public CSV as complete acceptance.
+    uint64 sectionRecords = 0, taggedRecords = 0;
+    for (uint32 i = 0; i < loader.GetHeader().SectionCount; ++i)
+    {
+        DB2SectionHeader const& section = loader.GetSectionHeader(i);
+        sectionRecords += section.RecordCount;
+        if (section.TactId && section.TactId != DUMMY_KNOWN_TACT_ID)
+            taggedRecords += section.RecordCount;
+    }
+    std::cout << "R192_NATIVE_RECORD_COUNTS table=" << argv[1]
+        << " csv_rows=" << expected.size() << " header_records=" << loader.GetRecordCount()
+        << " section_records=" << sectionRecords << " tagged_section_records=" << taggedRecords
+        << " copy_records=" << loader.GetRecordCopyCount() << std::endl;
     Require(loader.GetRecordCount() <= expected.size(), "unexpected native record count");
     Require(loader.GetRecordCopyCount() <= expected.size(), "unexpected copy count");
     Require(loader.GetMaxId() <= 10000000, "native index exceeds test bound");

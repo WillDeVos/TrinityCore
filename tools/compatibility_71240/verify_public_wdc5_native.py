@@ -83,7 +83,8 @@ def main():
                 db2.write_bytes(binary)
                 result = subprocess.run([executable, name, str(db2), str(reference)],
                     text=True, capture_output=True, timeout=60, check=False)
-                if result.returncode or not result.stdout.startswith("R190_NATIVE_PUBLIC_WDC5_PASS"):
+                if result.returncode or not any(line.startswith("R190_NATIVE_PUBLIC_WDC5_PASS")
+                                                for line in result.stdout.splitlines()):
                     raise EvidenceError(f"native loader rejected table (exit {result.returncode}); {result.stderr[:250]}")
                 print(result.stdout.strip(), flush=True)
                 evidence = {"table": name, "requested_build": BUILD, "fileDataId": item["fileDataId"],
