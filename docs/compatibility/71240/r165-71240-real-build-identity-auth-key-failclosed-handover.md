@@ -1,0 +1,9 @@
+# R165 — Exact 12.1.7.71240 build identity in first-party auth SQL (still fail-closed)
+
+Parent R164 `509deb1985ec2f7dcb052c799335671a8aa27eb9`. The actual first-party `sql/base/auth_database.sql` seed now contains the real version `(71240,12,1,7,NULL)` in `build_info`, using publicly verified genuine installed Retail client build. **This is not a workaround for authentication**, and DOES NOT authorize client login or server deployment.
+
+Authenticating `WorldSocket` sources explicitly require `ClientBuild::GetBuildInfo(account.Game.Build)` then `buildInfo->AuthKeys` exact matching variant. The database has **NO 71240 build_auth_key**. The genuine original 16-byte Win-x64 Retail 71240 client key is not available in verified evidence. Reusing the 70961 key or introducing zeros would be a false and incompatible change; **we did neither**. The source regression `tests/compatibility_71240/test_r165_build_identity_failclosed.py` proves build identity and absence of fraudulent key, preserving WorldSocket checks.
+
+Optional isolated QA-only SQL preview `docs/compatibility/71240/qa-only-auth-build-info.sql` is NOT an auto-applied migration; untouched existing databases (DELL) still have no 71240 build_info row. Do not interpret changed repository seed as applied. The remaining major tasks: obtain authorized, reproducible real build/arch authentication key, capture 71240 original CMSG/SMSG numeric opcodes with validation, actual original WDC5 record decoder QA, full native CI, isolated auth+world/character acceptance.
+
+R164 ported 26/26 publicly detected DB2 metadata layout hashes and source fields, 13 of which with full first-party loader/SQL/record integration. R165 does not change those 26 or claim player login. No original client vault, DELL, account, auth DB, or production changed; draft PR stays unmerged.
