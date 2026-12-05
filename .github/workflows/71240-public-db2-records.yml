@@ -1,0 +1,21 @@
+name: Retail 71240 public DB2 record acceptance
+on:
+  push:
+    branches:
+      - engineering/71240-five-db2-runtime-port-20261205
+    paths:
+      - 'tools/compatibility_71240/verify_public_db2_csv.py'
+      - '.github/workflows/71240-public-db2-records.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-record-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate requested exact-build public scalar DB2 rows
+        run: python3 tools/compatibility_71240/verify_public_db2_csv.py

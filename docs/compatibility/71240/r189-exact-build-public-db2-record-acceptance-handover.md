@@ -1,0 +1,14 @@
+# R189 — Exact requested-build public DB2 record acceptance
+
+Parent R188 `eb3ffe08e65fbeb0999aac1745f886ce5abe688c`. Target original retail 12.1.7.71240 only. PR #1 remains draft/unmerged; client copies/vault and DELL unchanged.
+
+## CI and upstream
+R186 all nine completed workflows green (including real Ghidra). R187 110/110 source tests on push and PR. R188 source-contract jobs 145818260086 and 145818281818 independently logged **112/112 tests OK each**. R187/R188 native jobs still running on initial check, no new completed failure found. Official TrinityCore master f5a3869bd73be6c35257980b4ec24ba4f927a1c8 already integrated; WowPacketParser master 62422dd148baffa340725acc952f136c3a8078a8 remains older 12.1.5.70961. No new trusted 71240 auth or opcode information.
+
+## Separate public data route
+WoW.tools service was retired in 2025 and links to Wago.tools; public DB2 CSV endpoints are documented by community consumers. Attempted direct web retrieval of exact 12.1.7.71240 TraitSystem, GlobalCurve and SpellDuration CSVs but web tool could not retrieve them. Added a narrow, independent public-data hosted CI job, no owner host access or secrets. The new `verify_public_db2_csv.py` requests only four scalar table exports at `https://wago.tools/db2/{table}/csv?build=12.1.7.71240`, refuses redirects, non-CSV response, empty, missing or wrong columns, bad row width, noninteger or out-of-width values and duplicate IDs. Uses exact independently pinned R166 DBD field definitions; external-ID tables gain explicit ID column. Emits only aggregate counts, CSV digest and schema-level data, no raw game rows or values. Limits each response to 16 MiB. No latest-build fallback, no authentication, no retry around access denial.
+
+The provider's requested version is **not** cryptographic proof of original client file bytes; even successful CSV acceptance does not prove original WDC5 binary decoding. Existing private R136 real original offline read 41 TraitSystem rows/287 typed reads remains independent historical evidence. New public report may be compared with it, but counts can differ due to public data processing. Public HTTP or schema failure is a real failed acceptance and must be recorded; no claim of actual records until completed CI. Five offline tests added to exercise validation; expected 117 source tests. No additional synthetic Ghidra cycle.
+
+## Limits and next step
+Original LENOVO executable analysis is not newly performed. Owner's expanded authorization is retained, subject to independent tool restrictions; no prior refusal bypassed. Genuine 71240 Win-x64 build auth key and original-client network opcode semantics remain unknown. No changes to authentication, opcodes, SQL, protected client/vault or DELL; original client is not yet demonstrated playable. Verify public-data workflow actual status, repair genuine source/native failures, and continue exact client compatibility with verified evidence.
