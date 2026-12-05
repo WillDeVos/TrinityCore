@@ -480,8 +480,8 @@ class Retail71240DB2SourceContracts(unittest.TestCase):
     def test_item_71240_renames_existing_byte_without_changing_width(self):
         for source in (self.load, self.structure, self.queries, self.schema):
             self.assertNotIn("Unknown1200", source)
-        item_load = re.search(r"struct ItemLoadInfo\\n\\{[\\s\\S]*?^\\};", self.load, re.M).group()
-        columns = re.findall(r'\\.Name = "([^"]+)"', item_load)
+        item_load = re.search(r"struct ItemLoadInfo\n\{[\s\S]*?^\};", self.load, re.M).group()
+        columns = re.findall(r'\.Name = "([^"]+)"', item_load)
         self.assertEqual(columns.index("ItemPetFoodID"), columns.index("SheatheType") + 1)
         self.assertEqual(columns.count("AmmunitionType"), 1)
         self.assertEqual(columns.count("ItemPetFoodID"), 1)
