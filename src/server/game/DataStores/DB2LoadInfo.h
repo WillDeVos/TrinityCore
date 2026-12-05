@@ -2736,7 +2736,7 @@ struct ImportPriceWeaponLoadInfo
 
 struct ItemLoadInfo
 {
-    static constexpr DB2FieldMeta Fields[16] =
+    static constexpr DB2FieldMeta Fields[17] =
     {
         { .IsSigned = false, .Type = FT_INT, .Name = "ID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "ClassID" },
@@ -2744,19 +2744,20 @@ struct ItemLoadInfo
         { .IsSigned = false, .Type = FT_BYTE, .Name = "Material" },
         { .IsSigned = true, .Type = FT_BYTE, .Name = "InventoryType" },
         { .IsSigned = false, .Type = FT_BYTE, .Name = "SheatheType" },
+        { .IsSigned = true, .Type = FT_INT, .Name = "ItemPetFoodID" },
         { .IsSigned = true, .Type = FT_BYTE, .Name = "SoundOverrideSubclassID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "IconFileDataID" },
         { .IsSigned = false, .Type = FT_INT, .Name = "ItemGroupSoundsID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "ContentTuningID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "ModifiedCraftingReagentItemID" },
-        { .IsSigned = false, .Type = FT_BYTE, .Name = "Unknown1200" },
+        { .IsSigned = false, .Type = FT_BYTE, .Name = "AmmunitionType" },
         { .IsSigned = true, .Type = FT_INT, .Name = "CraftingQualityID" },
         { .IsSigned = true, .Type = FT_INT, .Name = "ItemSquishEraID" },
         { .IsSigned = false, .Type = FT_FLOAT, .Name = "RecraftReagentCountPercentage" },
         { .IsSigned = false, .Type = FT_BYTE, .Name = "OrderSource" },
     };
 
-    static constexpr DB2LoadInfo Instance{ Fields, 16, &ItemMeta::Instance, HOTFIX_SEL_ITEM };
+    static constexpr DB2LoadInfo Instance{ Fields, 17, &ItemMeta::Instance, HOTFIX_SEL_ITEM };
 };
 
 struct ItemAppearanceLoadInfo
@@ -3367,7 +3368,7 @@ struct ItemSetSpellLoadInfo
 
 struct ItemSparseLoadInfo
 {
-    static constexpr DB2FieldMeta Fields[103] =
+    static constexpr DB2FieldMeta Fields[104] =
     {
         { .IsSigned = false, .Type = FT_INT, .Name = "ID" },
         { .IsSigned = false, .Type = FT_STRING, .Name = "Description" },
@@ -3472,9 +3473,10 @@ struct ItemSparseLoadInfo
         { .IsSigned = true, .Type = FT_BYTE, .Name = "RequiredLevel" },
         { .IsSigned = true, .Type = FT_BYTE, .Name = "InventoryType" },
         { .IsSigned = true, .Type = FT_BYTE, .Name = "OverallQualityID" },
+        { .IsSigned = false, .Type = FT_BYTE, .Name = "AmmunitionType" },
     };
 
-    static constexpr DB2LoadInfo Instance{ Fields, 103, &ItemSparseMeta::Instance, HOTFIX_SEL_ITEM_SPARSE };
+    static constexpr DB2LoadInfo Instance{ Fields, 104, &ItemSparseMeta::Instance, HOTFIX_SEL_ITEM_SPARSE };
 };
 
 struct ItemSpecLoadInfo

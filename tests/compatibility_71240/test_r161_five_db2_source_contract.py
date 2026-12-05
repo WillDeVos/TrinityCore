@@ -297,6 +297,149 @@ SPECS = [
       "ReputationRaceMask42"
     ],
     "metaCount": 21
+  },
+  {
+    "name": "Item",
+    "table": "item",
+    "newHash": "9A2A4834",
+    "field": "ItemPetFoodID",
+    "cpp": "int32",
+    "sqltype": "int",
+    "metaCount": 16,
+    "cols": [
+      "ID",
+      "ClassID",
+      "SubclassID",
+      "Material",
+      "InventoryType",
+      "SheatheType",
+      "ItemPetFoodID",
+      "SoundOverrideSubclassID",
+      "IconFileDataID",
+      "ItemGroupSoundsID",
+      "ContentTuningID",
+      "ModifiedCraftingReagentItemID",
+      "AmmunitionType",
+      "CraftingQualityID",
+      "ItemSquishEraID",
+      "RecraftReagentCountPercentage",
+      "OrderSource"
+    ]
+  },
+  {
+    "name": "ItemSparse",
+    "table": "item_sparse",
+    "newHash": "6FCC3191",
+    "field": "AmmunitionType",
+    "cpp": "uint8",
+    "sqltype": "tinyint unsigned",
+    "metaCount": 68,
+    "cols": [
+      "ID",
+      "Description",
+      "Display3",
+      "Display2",
+      "Display1",
+      "Display",
+      "ExpansionID",
+      "DmgVariance",
+      "LimitCategory",
+      "DurationInInventory",
+      "QualityModifier",
+      "BagFamily",
+      "StartQuestID",
+      "LanguageID",
+      "ItemRange",
+      "StatPercentageOfSocket1",
+      "StatPercentageOfSocket2",
+      "StatPercentageOfSocket3",
+      "StatPercentageOfSocket4",
+      "StatPercentageOfSocket5",
+      "StatPercentageOfSocket6",
+      "StatPercentageOfSocket7",
+      "StatPercentageOfSocket8",
+      "StatPercentageOfSocket9",
+      "StatPercentageOfSocket10",
+      "StatPercentEditor1",
+      "StatPercentEditor2",
+      "StatPercentEditor3",
+      "StatPercentEditor4",
+      "StatPercentEditor5",
+      "StatPercentEditor6",
+      "StatPercentEditor7",
+      "StatPercentEditor8",
+      "StatPercentEditor9",
+      "StatPercentEditor10",
+      "StatModifierBonusStat1",
+      "StatModifierBonusStat2",
+      "StatModifierBonusStat3",
+      "StatModifierBonusStat4",
+      "StatModifierBonusStat5",
+      "StatModifierBonusStat6",
+      "StatModifierBonusStat7",
+      "StatModifierBonusStat8",
+      "StatModifierBonusStat9",
+      "StatModifierBonusStat10",
+      "Stackable",
+      "MaxCount",
+      "MinReputation",
+      "RequiredAbility",
+      "AllowableRace1",
+      "AllowableRace2",
+      "SellPrice",
+      "BuyPrice",
+      "VendorStackCount",
+      "PriceVariance",
+      "PriceRandomValue",
+      "Flags1",
+      "Flags2",
+      "Flags3",
+      "Flags4",
+      "Flags5",
+      "FactionRelated",
+      "ModifiedCraftingReagentItemID",
+      "ContentTuningID",
+      "PlayerLevelToItemLevelCurveID",
+      "ItemLevelOffsetCurveID",
+      "ItemLevelOffsetItemLevel",
+      "ItemSquishEraID",
+      "ItemNameDescriptionID",
+      "RequiredTransmogHoliday",
+      "RequiredHoliday",
+      "GemProperties",
+      "SocketMatchEnchantmentId",
+      "TotemCategoryID",
+      "InstanceBound",
+      "ZoneBound1",
+      "ZoneBound2",
+      "ItemSet",
+      "LockID",
+      "PageID",
+      "ItemDelay",
+      "MinFactionID",
+      "RequiredSkillRank",
+      "RequiredSkill",
+      "ItemLevel",
+      "AllowableClass",
+      "ArtifactID",
+      "SpellWeight",
+      "SpellWeightCategory",
+      "SocketType1",
+      "SocketType2",
+      "SocketType3",
+      "SheatheType",
+      "Material",
+      "PageMaterialID",
+      "Bonding",
+      "DamageDamageType",
+      "ContainerSlots",
+      "RequiredPVPMedal",
+      "RequiredPVPRank",
+      "RequiredLevel",
+      "InventoryType",
+      "OverallQualityID",
+      "AmmunitionType"
+    ]
   }
 ]
 
@@ -309,7 +452,7 @@ class Retail71240DB2SourceContracts(unittest.TestCase):
         cls.queries = (ROOT / "src/server/database/Database/Implementation/HotfixDatabase.cpp").read_text()
         cls.schema = (ROOT / "sql/base/dev/hotfixes_database.sql").read_text()
 
-    def test_exact_five_source_surfaces(self):
+    def test_exact_thirteen_source_surfaces(self):
         for s in SPECS:
             with self.subTest(s=s["name"]):
                 n = s["name"]
@@ -333,6 +476,15 @@ class Retail71240DB2SourceContracts(unittest.TestCase):
                 q = self.queries.split("// " + n + ".db2", 1)[1].split("\n    //", 1)[0]
                 literals = re.findall(r'"([^"]*)"', q)
                 self.assertIn("SELECT " + ", ".join(s["cols"]) + " FROM " + s["table"], "".join(literals))
+
+    def test_item_71240_renames_existing_byte_without_changing_width(self):
+        for source in (self.load, self.structure, self.queries, self.schema):
+            self.assertNotIn("Unknown1200", source)
+        item_load = re.search(r"struct ItemLoadInfo\\n\\{[\\s\\S]*?^\\};", self.load, re.M).group()
+        columns = re.findall(r'\\.Name = "([^"]+)"', item_load)
+        self.assertEqual(columns.index("ItemPetFoodID"), columns.index("SheatheType") + 1)
+        self.assertEqual(columns.count("AmmunitionType"), 1)
+        self.assertEqual(columns.count("ItemPetFoodID"), 1)
 
 if __name__ == "__main__":
     unittest.main()

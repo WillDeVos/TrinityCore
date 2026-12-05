@@ -2230,12 +2230,13 @@ struct ItemEntry
     uint8 Material;
     int8 InventoryType;
     uint8 SheatheType;
+    int32 ItemPetFoodID;
     int8 SoundOverrideSubclassID;
     int32 IconFileDataID;
     uint32 ItemGroupSoundsID;
     int32 ContentTuningID;
     int32 ModifiedCraftingReagentItemID;
-    uint8 Unknown1200;
+    uint8 AmmunitionType;
     int32 CraftingQualityID;
     int32 ItemSquishEraID;
     float RecraftReagentCountPercentage;
@@ -2664,6 +2665,7 @@ struct ItemSparseEntry
     int8 RequiredLevel;
     int8 InventoryType;
     int8 OverallQualityID;
+    uint8 AmmunitionType;
 };
 
 struct ItemSpecEntry

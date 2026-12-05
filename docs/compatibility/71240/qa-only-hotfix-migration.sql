@@ -13,3 +13,6 @@ ALTER TABLE `map` ADD COLUMN `OceanLiquidTypeID` int NOT NULL DEFAULT '0' AFTER 
 ALTER TABLE `trait_currency` ADD COLUMN `SourcedMax` int NOT NULL DEFAULT '0' AFTER `PlayerDataElementCharacterID`;
 ALTER TABLE `character_loadout` ADD COLUMN `Field_1_60_1_69876_003` int NOT NULL DEFAULT '0' AFTER `ItemContext`;
 ALTER TABLE `faction` ADD COLUMN `RenownThresholdCurveID` int NOT NULL DEFAULT '0' AFTER `RenownCurrencyID`;
+ALTER TABLE `item` ADD COLUMN `ItemPetFoodID` int NOT NULL DEFAULT '0' AFTER `SheatheType`;
+ALTER TABLE `item` CHANGE COLUMN `Unknown1200` `AmmunitionType` tinyint unsigned NOT NULL DEFAULT '0';
+ALTER TABLE `item_sparse` ADD COLUMN `AmmunitionType` tinyint unsigned NOT NULL DEFAULT '0' AFTER `OverallQualityID`;
