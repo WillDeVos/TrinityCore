@@ -26,8 +26,15 @@ class NativeWorldSocketContract(unittest.TestCase):
         self.assertRegex(native, r"std::array<uint8,\s*64>\s+AccountKey")
         self.assertIn("WorldSocketAuth::CalculateAuthSessionProof", world)
         self.assertIn("CRYPTO_memcmp(", world)
-        self.assertIn("clientBuildAuthKey == buildInfo->AuthKeys.end()", world)
-        self.assertIn("SendAuthResponseError(ERROR_BAD_VERSION)", world)
+        # R196 centralizes exact variant lookup; retain the rejection contract.
+        auth = world.split("void WorldSocket::HandleAuthSessionCallback", 1)[1].split(
+            "void WorldSocket::LoadSessionPermissionsCallback", 1)[0]
+        lookup = auth.index("ClientBuild::FindAuthKey(buildInfo, buildVariant)")
+        rejection = auth.index("if (!clientBuildAuthKey)", lookup)
+        proof = auth.index("WorldSocketAuth::CalculateAuthSessionProof", rejection)
+        self.assertIn("SendAuthResponseError(ERROR_BAD_VERSION)", auth[rejection:proof])
+        self.assertIn("return;", auth[rejection:proof])
+        self.assertLess(proof, auth.index("CRYPTO_memcmp(", proof))
 
     def test_independent_hmac_matches_native_synthetic_64byte_vector(self):
         account = bytes(range(64))  # synthetic, NOT a player account/session key
