@@ -8,7 +8,6 @@
 #include "CryptoHash.h"
 #include "HMAC.h"
 #include <array>
-#include <span>
 
 namespace Trinity::WorldSocketAuth
 {
@@ -17,10 +16,11 @@ namespace Trinity::WorldSocketAuth
 // from the *exact* build/variant's build_auth_key row; the caller checks that
 // the key exists before calling this function. Do not invent a fallback key.
 //
+// Both the account session key and the 16-byte variant key have exact lengths.
 // Full HMAC-SHA512 is returned; the current AuthSession wire proof is the
 // leading 24 bytes. This helper never opens a socket or exports secrets.
 inline Crypto::HMAC_SHA512::Digest CalculateAuthSessionProof(
-    std::span<uint8 const> accountSessionKey,
+    std::array<uint8, 64> const& accountSessionKey,
     std::array<uint8, 16> const& buildAuthKey,
     std::array<uint8, 32> const& clientChallenge,
     std::array<uint8, 32> const& serverChallenge,
