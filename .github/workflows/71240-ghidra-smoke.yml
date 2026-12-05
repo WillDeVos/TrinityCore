@@ -1,0 +1,54 @@
+name: Retail 71240 real Ghidra Win64 analyzer smoke
+on:
+  push:
+    branches:
+      - engineering/71240-five-db2-runtime-port-20261205
+    paths:
+      - 'tools/compatibility_71240/ghidra/**'
+      - '.github/workflows/71240-ghidra-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-ghidra:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Download official Ghidra 12.2 and verify pinned SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/r185-ghidra"
+          cd "$RUNNER_TEMP/r185-ghidra"
+          curl --fail --location --retry 3 --output ghidra.zip https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip
+          echo '2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  ghidra.zip' | sha256sum --check
+          unzip -q ghidra.zip
+          GHIDRA_HEADLESS="$(find "$PWD" -maxdepth 4 -type f -path '*/support/analyzeHeadless' -print -quit)"
+          test -n "$GHIDRA_HEADLESS"
+          echo "GHIDRA_HEADLESS=$GHIDRA_HEADLESS" >> "$GITHUB_ENV"
+      - name: Compile real Win-x64 synthetic PE with clang and lld
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v clang && command -v lld-link || { sudo apt-get update -qq; sudo apt-get install -y clang lld; }
+          mkdir -p "$RUNNER_TEMP/r185-fixture"
+          clang --target=x86_64-pc-windows-msvc -O2 -fno-stack-protector -fno-optimize-sibling-calls -c tools/compatibility_71240/ghidra/dispatch_fixture.c -o "$RUNNER_TEMP/r185-fixture/dispatch.obj"
+          lld-link /entry:entry /subsystem:console /nodefaultlib /out:"$RUNNER_TEMP/r185-fixture/dispatch.exe" "$RUNNER_TEMP/r185-fixture/dispatch.obj"
+          file "$RUNNER_TEMP/r185-fixture/dispatch.exe"
+          objdump -d "$RUNNER_TEMP/r185-fixture/dispatch.exe" | grep -E 'call|jmp.*\*' || true
+      - name: Run real Ghidra decompiler and verify exact case-to-callee recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/r185-fixture"
+          hash="$(sha256sum "$root/dispatch.exe" | cut -d' ' -f1)"
+          mkdir -p "$root/project"
+          "$GHIDRA_HEADLESS" "$root/project" fixture -import "$root/dispatch.exe" -analysisTimeoutPerFile 240 -scriptPath "$GITHUB_WORKSPACE/tools/compatibility_71240/ghidra" -postScript R185GhidraCases.java "$root/report.json" fixture "$hash" 128 120 -deleteProject
+          python3 tools/compatibility_71240/ghidra/verify_fixture.py "$root/dispatch.exe" "$root/report.json"
