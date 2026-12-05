@@ -26,9 +26,11 @@ class DirectClientSwitchEvidence(unittest.TestCase):
         self.switches = [{"switch_ea": SWITCH, "default_ea": BASE + 0x3800,
                           "cases": [
                               {"case_value": 0x440002, "target_ea": TARGET,
-                               "function_start_ea": FUNCTION},
+                               "function_start_ea": FUNCTION,
+                               "direct_call_eas": [BASE + 0x2000]},
                               {"case_value": 0x3D002A, "target_ea": BASE + 0x3110,
-                               "function_start_ea": BASE + 0x3100}
+                               "function_start_ea": BASE + 0x3100,
+                               "direct_call_eas": [BASE + 0x3100]}
                           ]}]
         self.jam = {"build": 71240, "cmsg_messages": [
             {"name": "ClientAuthSessionRecord", "handler_rva": "0x2000"}],
@@ -43,6 +45,7 @@ class DirectClientSwitchEvidence(unittest.TestCase):
         self.assertEqual(out["cases"][1]["case_value"], "0x440002")
         self.assertEqual(out["cases"][1]["target_rva"], "0x2010")
         self.assertEqual(out["cases"][1]["function_rva"], "0x2000")
+        self.assertEqual(out["cases"][1]["direct_call_target_rvas"], ["0x2000"])
         self.assertEqual(out["cases"][1]["switch_rva"], "0x1100")
         self.assertFalse(out["numeric_opcode_handler_semantics_verified"])
         self.assertNotIn("wire_opcode", str(out))
@@ -126,6 +129,40 @@ class DirectClientSwitchEvidence(unittest.TestCase):
         self.assertFalse(out["build_auth_key_verified"])
         self.assertFalse(out["numeric_opcode_handler_semantics_verified"])
         self.assertFalse(out["production_source_modified"])
+
+    def test_containing_dispatcher_is_not_mistaken_for_direct_called_handler(self):
+        # Both client JAM names are present but the case contains no actual CALL.
+        self.switches[0]["cases"][0]["direct_call_eas"] = []
+        output = r183.correlate_with_jam(self.export(), self.jam)
+        self.assertEqual(output["direct_case_client_jam_rva_matches"], 1)
+        self.assertFalse(any(m["client_jam_name"] == "ClientAuthSessionRecord"
+                             for m in output["matches"]))
+
+    def test_direct_callee_can_differ_from_containing_dispatcher(self):
+        self.switches[0]["cases"][0]["function_start_ea"] = BASE + 0x1100
+        output = r183.correlate_with_jam(self.export(), self.jam)
+        self.assertEqual(output["direct_case_client_jam_rva_matches"], 2)
+        match = next(m for m in output["matches"] if m["client_jam_name"] == "ClientAuthSessionRecord")
+        self.assertEqual(match["case_containing_dispatcher_rva"], "0x1100")
+        self.assertEqual(match["function_rva"], "0x2000")
+        self.assertTrue(match["direct_call_to_jam_function_observed"])
+
+    def test_no_indirect_or_outside_text_callee_claim(self):
+        self.switches[0]["cases"][0]["direct_call_eas"] = [BASE + 0x999999]
+        output = r183.correlate_with_jam(self.export(), self.jam)
+        self.assertEqual(output["direct_case_client_jam_rva_matches"], 1)
+
+    def test_malformed_direct_callee_evidence_is_refused(self):
+        self.switches[0]["cases"][0]["direct_call_eas"] = ["0x2000"]
+        with self.assertRaises(r183.CaseExtractionError):
+            self.export()
+
+    def test_real_ida_collector_reads_call_xrefs_from_basic_blocks(self):
+        body = TOOL.read_text(encoding="utf-8")
+        self.assertIn("ida_gdl.FlowChart(", body)
+        self.assertIn("idautils.XrefsFrom(", body)
+        self.assertIn("ida_xref.fl_CN", body)
+        self.assertIn("ida_xref.fl_CF", body)
 
     def test_original_71240_unavailable_ida_does_not_get_stub_proof(self):
         with self.assertRaises(r183.CaseExtractionError):
