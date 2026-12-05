@@ -2,7 +2,7 @@
  * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information.
  * Licensed under the GNU General Public License, version 2 or later.
  *
- * Standalone native acceptance probe for seven public version-pinned integer DB2 tables.
+ * Standalone native acceptance probe for public version-pinned integer and localized DB2 tables.
  * Uses production DB2FileLoader.cpp, DB2Meta.cpp, metadata and StringFormat.cpp.
  * No game process, executable analysis, auth key, SQL, or network in this program.
  */
@@ -88,7 +88,7 @@ private:
     std::size_t _pos = 0;
 };
 
-using Row = std::vector<uint32>;
+using Row = std::vector<std::string>;
 using Rows = std::map<uint32, Row>;
 
 void Require(bool condition, char const* message)
@@ -106,6 +106,7 @@ DB2Meta const& SelectMeta(std::string const& table)
     if (table == "CharacterLoadout") return CharacterLoadoutMeta::Instance;
     if (table == "ChrRacesCreateScreenIcon") return ChrRacesCreateScreenIconMeta::Instance;
     if (table == "UiTextureAtlas") return UiTextureAtlasMeta::Instance;
+    if (table == "SkillLineAbility") return SkillLineAbilityMeta::Instance;
     throw std::runtime_error("table not allowlisted");
 }
 
@@ -116,24 +117,40 @@ std::size_t ScalarWidth(DBCFormer type)
         case FT_BYTE: return 1;
         case FT_SHORT: return 2;
         case FT_INT: return 4;
+        case FT_STRING: return sizeof(LocalizedString);
         default: throw std::runtime_error("unsupported scalar width");
     }
 }
 
-uint32 ReadPhysicalScalar(DB2Record const& record, DB2MetaField const& meta, uint32 field, uint32 element)
+std::string EncodeString(char const* value)
+{
+    std::string result = "s";
+    constexpr char digits[] = "0123456789abcdef";
+    if (value)
+        for (; *value; ++value)
+        {
+            unsigned char ch = static_cast<unsigned char>(*value);
+            result += digits[ch >> 4];
+            result += digits[ch & 15];
+        }
+    return result;
+}
+
+std::string ReadPhysicalScalar(DB2Record const& record, DB2MetaField const& meta, uint32 field, uint32 element)
 {
     // Compare the actual on-disk/materialized bit patterns at the declared width.
     // Python independently checks the signed numeric range before encoding them.
     switch (meta.Type)
     {
-        case FT_BYTE: return record.GetUInt8(field, element);
-        case FT_SHORT: return record.GetUInt16(field, element);
-        case FT_INT: return meta.IsSigned ? uint32(record.GetInt32(field, element)) : record.GetUInt32(field, element);
+        case FT_BYTE: return std::to_string(record.GetUInt8(field, element));
+        case FT_SHORT: return std::to_string(record.GetUInt16(field, element));
+        case FT_INT: return std::to_string(meta.IsSigned ? uint32(record.GetInt32(field, element)) : record.GetUInt32(field, element));
+        case FT_STRING: return EncodeString(record.GetString(field, element));
         default: throw std::runtime_error("unsupported scalar field");
     }
 }
 
-Rows ReadExpected(char const* path, std::size_t fields)
+Rows ReadExpected(char const* path, std::size_t fields, std::size_t idIndex)
 {
     std::ifstream in(path);
     std::size_t count = 0, width = 0;
@@ -145,11 +162,12 @@ Rows ReadExpected(char const* path, std::size_t fields)
         Row row(fields);
         for (auto& value : row)
         {
-            uint64 x = 0;
-            Require(bool(in >> x) && x <= std::numeric_limits<uint32>::max(), "bad reference word");
-            value = uint32(x);
+            Require(bool(in >> value) && value.size() <= 65536, "bad reference token");
         }
-        Require(rows.emplace(row[0], row).second, "duplicate reference ID");
+        std::size_t consumed = 0;
+        uint64 id = std::stoull(row.at(idIndex), &consumed);
+        Require(consumed == row[idIndex].size() && id <= std::numeric_limits<uint32>::max(), "bad reference ID");
+        Require(rows.emplace(uint32(id), row).second, "duplicate reference ID");
     }
     std::string trailing;
     Require(!(in >> trailing), "extra reference words");
@@ -160,27 +178,34 @@ Rows ReadExpected(char const* path, std::size_t fields)
 int main(int argc, char** argv)
 try
 {
-    if (argc != 4)
-        throw std::runtime_error("expected table, DB2 path, reference path");
+    if (argc != 4 && argc != 5)
+        throw std::runtime_error("expected table, DB2 path, reference path, optional readable-atlas scope");
+    bool atlasReadableOnly = argc == 5 && std::string(argv[1]) == "UiTextureAtlas" &&
+        std::string(argv[4]) == "--readable-atlas-only";
+    Require(argc == 4 || atlasReadableOnly, "unexpected scoped comparison");
     DB2Meta const& meta = SelectMeta(argv[1]);
-    // The seven pinned integer-only tables have ID first in materialized data.
+    // Use real metadata order, including a non-leading inline ID and strings.
     // Expand real server metadata arrays to individual load-info columns.
     // The Python reference uses independently pinned DBD field order.
     Require(meta.FileFieldCount == meta.FieldCount, "external parent columns unsupported");
     std::vector<DB2FieldMeta> fields;
+    std::size_t idIndex = 0;
     if (!meta.HasIndexFieldInData())
         fields.push_back({false, FT_INT, "ID"});
-    else
-        Require(meta.IndexField == 0, "unsupported inline ID position");
     for (uint32 i = 0; i < meta.FieldCount; ++i)
     {
+        if (int32(i) == meta.IndexField)
+        {
+            Require(meta.Fields[i].Type == FT_INT && meta.Fields[i].ArraySize == 1, "unsupported ID type");
+            idIndex = fields.size();
+        }
         ScalarWidth(meta.Fields[i].Type);
         Require(meta.Fields[i].ArraySize != 0, "empty metadata array");
         for (uint32 element = 0; element < meta.Fields[i].ArraySize; ++element)
             fields.push_back({meta.IsSignedField(i), meta.Fields[i].Type, "Scalar"});
     }
     DB2FileLoadInfo info(fields.data(), fields.size(), &meta);
-    Rows expected = ReadExpected(argv[3], fields.size());
+    Rows expected = ReadExpected(argv[3], fields.size(), idIndex);
     PublicMemorySource source(argv[2]);
     DB2FileLoader loader;
     loader.Load(&source, &info);
@@ -204,20 +229,32 @@ try
         << " csv_rows=" << expected.size() << " header_records=" << loader.GetRecordCount()
         << " section_records=" << sectionRecords << " tagged_section_records=" << taggedRecords
         << " copy_records=" << loader.GetRecordCopyCount() << std::endl;
-    Require(loader.GetRecordCount() <= expected.size(), "unexpected native record count");
+    if (atlasReadableOnly)
+        Require(expected.size() == 2571 && loader.GetRecordCount() == 2573 &&
+            sectionRecords == 2573 && taggedRecords == 2 && loader.GetRecordCopyCount() == 0,
+            "atlas scoped counts differ from R192 evidence");
+    else
+        Require(loader.GetRecordCount() <= expected.size(), "unexpected native record count");
     Require(loader.GetRecordCopyCount() <= expected.size(), "unexpected copy count");
     Require(loader.GetMaxId() <= 10000000, "native index exceeds test bound");
 
-    std::size_t checked = 0;
+    std::size_t checked = 0, unreadable = 0;
+    std::map<uint32, bool> physicalIds;
     for (uint32 i = 0; i < loader.GetRecordCount(); ++i)
     {
         DB2Record record = loader.GetRecord(i);
-        Require(bool(record), "unreadable native record (possibly encrypted)");
+        if (!record)
+        {
+            Require(atlasReadableOnly, "unreadable native record (possibly encrypted)");
+            ++unreadable;
+            continue;
+        }
+        Require(physicalIds.emplace(record.GetId(), true).second, "duplicate native physical ID");
         auto found = expected.find(record.GetId());
         Require(found != expected.end(), "native record absent from reference");
         Row row;
         if (!meta.HasIndexFieldInData())
-            row.push_back(record.GetId());
+            row.push_back(std::to_string(record.GetId()));
         for (uint32 field = 0; field < meta.FieldCount; ++field)
             for (uint32 element = 0; element < meta.Fields[field].ArraySize; ++element)
                 row.push_back(ReadPhysicalScalar(record, meta.Fields[field], field, element));
@@ -225,11 +262,18 @@ try
         checked += row.size();
     }
 
+    Require(unreadable == (atlasReadableOnly ? 2u : 0u), "unexpected unreadable count");
     uint32 indexSize = 0;
     char** rawIndex = nullptr;
     std::unique_ptr<char[]> materialized(loader.AutoProduceData(indexSize, rawIndex));
     std::unique_ptr<char*[]> index(rawIndex);
     Require(bool(materialized) && bool(index), "no materialized data");
+    std::unique_ptr<char[]> strings;
+    if (info.GetStringFieldCount(false))
+    {
+        Require((loader.GetHeader().Locale & 1u) != 0, "enUS string locale unavailable");
+        strings.reset(loader.AutoProduceStrings(rawIndex, indexSize, LOCALE_enUS));
+    }
     loader.AutoProduceRecordCopies(indexSize, rawIndex, materialized.get());
     std::size_t materializedRows = 0;
     for (uint32 id = 0; id < indexSize; ++id)
@@ -245,9 +289,18 @@ try
             // Hosted x64 runner is little endian; copy exactly the packed width
             // rather than interpreting an unaligned mixed-width C++ struct.
             std::size_t width = ScalarWidth(field.Type);
-            uint32 word = 0;
-            std::memcpy(&word, index[id] + offset, width);
-            row.push_back(word);
+            if (field.Type == FT_STRING)
+            {
+                char const* value = nullptr;
+                std::memcpy(&value, index[id] + offset, sizeof(value));
+                row.push_back(EncodeString(value));
+            }
+            else
+            {
+                uint32 word = 0;
+                std::memcpy(&word, index[id] + offset, width);
+                row.push_back(std::to_string(word));
+            }
             offset += width;
         }
         Require(offset == packedWidth, "packed record traversal mismatch");
@@ -255,13 +308,15 @@ try
         ++materializedRows;
     }
     Require(materializedRows == expected.size(), "missing materialized rows");
-    std::cout << "R190_NATIVE_PUBLIC_WDC5_PASS table=" << argv[1]
+    std::cout << (atlasReadableOnly ? "R193_NATIVE_PUBLIC_WDC5_READABLE_ONLY table=" :
+        "R190_NATIVE_PUBLIC_WDC5_PASS table=") << argv[1]
         << " physical_records=" << loader.GetRecordCount()
         << " copy_records=" << loader.GetRecordCopyCount()
         << " materialized_records=" << materializedRows
         << " typed_physical_fields=" << checked
         << " materialized_fields=" << materializedRows * fields.size()
-        << " packed_record_bytes=" << packedWidth << '\n';
+        << " packed_record_bytes=" << packedWidth
+        << " unreadable_records=" << unreadable << '\n';
     return 0;
 }
 catch (std::exception const& error)

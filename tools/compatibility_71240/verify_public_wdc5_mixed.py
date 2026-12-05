@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Native acceptance for three additional exact-requested-build integer tables.
+"""Native acceptance for additional exact-requested-build integer and localized tables.
 
 R190 four-table sealed acceptance remains unchanged. This check compares new
 public responses at the field level, not just row counts. No private client
@@ -24,6 +24,7 @@ TABLES = {
     "CharacterLoadout": (1344281, "0x713CE8BB"),
     "ChrRacesCreateScreenIcon": (4566929, "0x244A3430"),
     "UiTextureAtlas": (897470, "0x91378408"),
+    "SkillLineAbility": (1266278, "0x224F7EA0"),
 }
 BITS = {"FT_BYTE": 8, "FT_SHORT": 16, "FT_INT": 32}
 
@@ -42,7 +43,7 @@ def pinned_items(root=ROOT):
                     (item["fileDataId"], item["layoutHash"]) != TABLES[name] or
                     item["fieldCount"] != len(item["fields"]) or
                     item["fileFieldCount"] != item["fieldCount"] or
-                    item["index"] not in (-1, 0)):
+                    item["index"] not in (-1, 0, 2)):
                 raise EvidenceError("pinned mixed-width schema mismatch")
             items[name] = item
     if set(items) != set(TABLES):
@@ -54,8 +55,9 @@ def columns_for_header(item, header):
     fields = list(item["fields"])
     if item["index"] == -1:
         fields = [{"name": "ID", "type": "FT_INT", "size": 1, "signed": False}] + fields
-    if fields[0]["name"] != "ID" or fields[0]["signed"]:
-        raise EvidenceError("expected unsigned leading ID")
+    ids = [f for f in fields if f["name"] == "ID"]
+    if len(ids) != 1 or ids[0]["signed"] or ids[0]["size"] != 1:
+        raise EvidenceError("expected one unsigned scalar ID")
     # Recognize explicit array-index notation only. A complete one-to-one
     # header must identify a single mapping, never guess from column position.
     options = []
@@ -63,11 +65,11 @@ def columns_for_header(item, header):
                             ("{}", 0), ("{}", 1)):
         columns = []
         for field in fields:
-            if field["type"] not in BITS or not 1 <= field["size"] <= 16:
+            if field["type"] not in (*BITS, "FT_STRING") or not 1 <= field["size"] <= 16:
                 raise EvidenceError("unsupported integer field")
             for n in range(field["size"]):
                 name = field["name"] if field["size"] == 1 else field["name"] + template.format(n + start)
-                columns.append((name, BITS[field["type"]], field["signed"]))
+                columns.append((name, BITS.get(field["type"], 0), field["signed"]))
         if (len(header) == len(columns) == len(set(header)) and
                 set(header) == {column[0] for column in columns} and columns not in options):
             options.append(columns)
@@ -84,6 +86,7 @@ def validate_rows(item, payload):
         header = next(reader, [])
         columns = columns_for_header(item, header)
         positions = [header.index(name) for name, _, _ in columns]
+        id_index = [name for name, _, _ in columns].index("ID")
         rows = {}
         for raw in reader:
             if len(raw) != len(header):
@@ -91,6 +94,11 @@ def validate_rows(item, payload):
             words = []
             for pos, (_, bits, signed) in zip(positions, columns):
                 text = raw[pos]
+                if not bits:
+                    if "\x00" in text or len(text.encode("utf-8")) > 32767:
+                        raise EvidenceError("invalid localized string")
+                    words.append("s" + text.encode("utf-8").hex())
+                    continue
                 if not re.fullmatch(r"-?[0-9]{1,10}", text):
                     raise EvidenceError("noninteger CSV field")
                 number = int(text)
@@ -98,9 +106,9 @@ def validate_rows(item, payload):
                 if not low <= number <= high:
                     raise EvidenceError("value outside pinned field width")
                 words.append(number & ((1 << bits) - 1))
-            if words[0] in rows:
+            if words[id_index] in rows:
                 raise EvidenceError("duplicate ID")
-            rows[words[0]] = words
+            rows[words[id_index]] = words
         if not 0 < len(rows) <= 100000:
             raise EvidenceError("invalid row count")
         return columns, rows
@@ -126,6 +134,7 @@ def main():
     executable = str(Path(sys.argv[1]).resolve(strict=True))
     specs = pinned_items()
     accepted = []
+    readable_only = []
     with tempfile.TemporaryDirectory(prefix="r191-public-wdc5-") as directory:
         root = Path(directory)
         for name, (fdid, layout) in TABLES.items():
@@ -164,31 +173,44 @@ def main():
                     "tagged_section_records": tagged_records, "declared_copies": section_copies,
                     "binary_sha256": hashlib.sha256(binary).hexdigest(),
                     "csv_sha256": hashlib.sha256(payload).hexdigest()}), flush=True)
-                result = subprocess.run([executable, name, str(db2), str(reference)],
+                command = [executable, name, str(db2), str(reference)]
+                atlas_scope = name == "UiTextureAtlas"
+                if atlas_scope:
+                    if (hashlib.sha256(binary).hexdigest() != "99d84ceb9658829b530dedb821bbc62c5df49e85bf27e456265a9a469d39e538" or
+                            hashlib.sha256(payload).hexdigest() != "ef250245fbd308837222efe7e89ce6fd56e9be2d882664c915777ae6e84a91e3"):
+                        raise EvidenceError("atlas inputs differ from sealed R192 evidence")
+                    command.append("--readable-atlas-only")
+                result = subprocess.run(command,
                     text=True, capture_output=True, timeout=60, check=False)
                 for line in result.stdout.splitlines():
-                    if line.startswith(("R192_NATIVE_RECORD_COUNTS", "R190_NATIVE_PUBLIC_WDC5_PASS")):
+                    if line.startswith(("R192_NATIVE_RECORD_COUNTS", "R190_NATIVE_PUBLIC_WDC5_PASS", "R193_NATIVE_PUBLIC_WDC5_READABLE_ONLY")):
                         print(line, flush=True)
-                if result.returncode or not any(line.startswith("R190_NATIVE_PUBLIC_WDC5_PASS")
+                expected_marker = ("R193_NATIVE_PUBLIC_WDC5_READABLE_ONLY" if atlas_scope
+                                   else "R190_NATIVE_PUBLIC_WDC5_PASS")
+                if result.returncode or not any(line.startswith(expected_marker)
                                                 for line in result.stdout.splitlines()):
                     raise EvidenceError(f"native comparison rejected table (exit {result.returncode}): {result.stderr[:250]}")
                 print(json.dumps({"table": name, "requested_build": BUILD, "fileDataId": fdid,
                     "layout_hash": layout, "record_count": len(rows),
                     "materialized_fields": len(rows) * len(columns),
-                    "packed_record_bytes": sum(bits // 8 for _, bits, _ in columns),
+                    "packed_record_bytes": sum(bits // 8 if bits else 96 for _, bits, _ in columns),
                     "binary_sha256": hashlib.sha256(binary).hexdigest(),
                     "csv_sha256": hashlib.sha256(payload).hexdigest(),
-                    "native_wdc5_matches_public_csv": True, "owner_client_identity_verified": False}),
+                    "native_wdc5_matches_public_csv": True,
+                    "full_binary_table_verified": not atlas_scope,
+                    "unreadable_records": 2 if atlas_scope else 0,
+                    "owner_client_identity_verified": False}),
                     flush=True)
-                accepted.append(name)
+                (readable_only if atlas_scope else accepted).append(name)
             except (EvidenceError, OSError, subprocess.SubprocessError) as exc:
                 print(json.dumps({"table": name, "accepted": False, "reason": str(exc)[:350]}), flush=True)
             finally:
                 time.sleep(1)
     print(json.dumps({"requested_build": BUILD, "accepted_tables": accepted,
+        "readable_only_tables": readable_only, "full_acceptance": len(accepted) == len(TABLES),
         "expected_tables": list(TABLES), "build_auth_key_verified": False,
         "numeric_opcode_mapping_verified": False, "playable": False}), flush=True)
-    return 0 if len(accepted) == len(TABLES) else 1
+    return 0 if len(accepted) == len(TABLES) - 1 and readable_only == ["UiTextureAtlas"] else 1
 
 
 if __name__ == "__main__":

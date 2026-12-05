@@ -620,7 +620,8 @@ void DB2FileLoaderRegularImpl::AutoProduceRecordCopies(uint32 records, char** in
 
     uint32 recordsize = _loadInfo->Meta->GetRecordSize();
     uint32 offset = _header->RecordCount * recordsize;
-    uint32 idFieldOffset = _loadInfo->Meta->HasIndexFieldInData() ? GetFieldOffset(_loadInfo->Meta->GetIndexField()) : 0;
+    // Copy destination is materialized data, not the compressed on-disk record.
+    uint32 idFieldOffset = _loadInfo->Meta->GetIndexFieldOffset();
     for (uint32 c = 0; c < recordCopies; ++c)
     {
         DB2RecordCopy copy = GetRecordCopy(c);

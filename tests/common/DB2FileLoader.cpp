@@ -60,6 +60,40 @@ public:
         }
     }
 
+    struct NonLeadingCopyTag { };
+    explicit MemoryWdc5Source(NonLeadingCopyTag)
+    {
+        DB2Header header{};
+        header.Signature = 0x35434457;
+        header.Version = 5;
+        header.FieldCount = header.TotalFieldCount = 2;
+        header.ColumnMetaSize = 48;
+        header.IndexField = 1;
+        header.LayoutHash = 0x71240718;
+        header.RecordCount = 1;
+        header.RecordSize = 8;
+        header.SectionCount = 1;
+        header.MinId = 42;
+        header.MaxId = 43;
+        std::size_t columnOffset = sizeof(DB2Header) + sizeof(DB2SectionHeader) + 8;
+        std::size_t rowOffset = columnOffset + 48;
+        _bytes.resize(rowOffset + 8 + sizeof(DB2RecordCopy));
+        DB2SectionHeader section{};
+        section.FileOffset = uint32(rowOffset);
+        section.RecordCount = 1;
+        section.CopyTableCount = 1;
+        std::memcpy(_bytes.data(), &header, sizeof(header));
+        std::memcpy(_bytes.data() + sizeof(header), &section, sizeof(section));
+        uint16 physicalIdBitOffset = 32;
+        std::memcpy(_bytes.data() + columnOffset + 24, &physicalIdBitOffset, sizeof(physicalIdBitOffset));
+        _bytes[rowOffset] = 77;
+        uint32 id = 42;
+        std::memcpy(_bytes.data() + rowOffset + 4, &id, sizeof(id));
+        DB2RecordCopy copy{43, 42};
+        std::memcpy(_bytes.data() + rowOffset + 8, &copy, sizeof(copy));
+        _additionalOffset = columnOffset + 48;
+    }
+
     bool IsOpen() const override { return true; }
     bool Read(void* buffer, std::size_t count) override
     {
@@ -193,4 +227,29 @@ TEST_CASE("WDC5 rejects partial compressed column entries before reading", "[DB2
         REQUIRE(rejectedForMismatch);
         REQUIRE(invalid.GetAdditionalReadAttempts() == 0);
     }
+}
+
+TEST_CASE("WDC5 regular copy writes ID at materialized rather than physical offset", "[DB2][WDC5]")
+{
+    DB2MetaField metaFields[] = { {FT_BYTE, 1, false}, {FT_INT, 1, false} };
+    DB2Meta metadata{9999, 1, -1, 2, 2, 0x71240718, metaFields};
+    DB2FieldMeta fields[] = { {false, FT_BYTE, "Value"}, {false, FT_INT, "ID"} };
+    DB2FileLoadInfo info(fields, 2, &metadata);
+    MemoryWdc5Source source(MemoryWdc5Source::NonLeadingCopyTag{});
+    DB2FileLoader loader;
+    REQUIRE_NOTHROW(loader.Load(&source, &info));
+    REQUIRE(loader.GetRecordCopyCount() == 1);
+    REQUIRE(metadata.GetIndexFieldOffset() == 1);
+    uint32 size = 0;
+    char** rawIndex = nullptr;
+    std::unique_ptr<char[]> rows(loader.AutoProduceData(size, rawIndex));
+    std::unique_ptr<char*[]> index(rawIndex);
+    loader.AutoProduceRecordCopies(size, rawIndex, rows.get());
+    REQUIRE(size == 44);
+    REQUIRE(index[42] != nullptr);
+    REQUIRE(index[43] != nullptr);
+    uint32 id = 0;
+    std::memcpy(&id, index[43] + 1, sizeof(id));
+    REQUIRE(id == 43);
+    REQUIRE(uint8(index[43][0]) == 77);
 }
