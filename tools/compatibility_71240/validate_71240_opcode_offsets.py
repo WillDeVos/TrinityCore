@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read-only original-client PE/offset corroboration for *unverified* 71240 opcodes.
 
-This gate checks only provenance and file-offset range, NOT packet semantics.
+This gate checks provenance, file-offset range, and actual raw DWORD equality; NOT packet semantics.
 No code injection, game launch, process access, executable dumping or source edits.
 """
 import argparse
@@ -56,6 +56,11 @@ def corroborate(candidate, fingerprint, exe, build_info, core,
                  if start <= offset and offset + 4 <= start + len(data)]
         if len(found) != 1:
             raise EvidenceError("candidate points outside a complete inspectable PE section")
+        # R175: a fabricated numeric value + a real PE section offset is NOT
+        # evidence. Require its exact little-endian DWORD in the original PE.
+        # This is still only a byte-level witness, never semantic opcode proof.
+        if int.from_bytes(raw[offset:offset + 4], "little") != int(observation["opcode"], 16):
+            raise EvidenceError("declared opcode word is absent at its PE file offset")
         contexts.append({"symbol": observation["symbol"], "section": found[0]})
     return {
         "schema": SCHEMA,
@@ -66,12 +71,13 @@ def corroborate(candidate, fingerprint, exe, build_info, core,
         "bytes_or_keys_exported": False,
         "source_modified": False,
         "file_offset_sections_checked": True,
+        "file_offset_dword_equality_checked": True,
         "candidate_count": report["candidate_count"],
         "candidate_sections": sorted(contexts, key=lambda x: x["symbol"]),
         "auth_key_verified": False,
         "opcodes_verified": False,
         "status": "UNVERIFIED_STATIC_CANDIDATES_ONLY",
-        "warning": ("An offset in .text/.rdata/.data does not prove a packet dispatch "
+        "warning": ("Even the same four-byte DWORD at a validated PE offset does not prove a packet dispatch "
                     "table, symbolic mapping or authentication key. Independent "
                     "disassembly semantics and authorized protocol corroboration required.")
     }

@@ -37,6 +37,9 @@ class OriginalPeOffsetGate(unittest.TestCase):
             at = section + i * 40
             raw[at:at + len(name)] = name
             struct.pack_into("<II", raw, at + 16, 0x100, off)
+        # Two actual, synthetic opcode-like DWORDs at their asserted offsets.
+        struct.pack_into("<I", raw, 0x210, 0x440002)
+        struct.pack_into("<I", raw, 0x304, 0x440002)
         self.exe.write_bytes(raw)
         self.info.write_text("Product!STRING:0|Version!STRING:0\nwow|12.1.7.71240\n", encoding="utf-8")
         self.fp = inspect(self.exe, self.info)
@@ -91,6 +94,24 @@ class OriginalPeOffsetGate(unittest.TestCase):
     def test_exact_original_pin_rejects_all_synthetic_executables(self):
         with self.assertRaises(GATE.EvidenceError):
             GATE.corroborate(self.candidate, self.fp, self.exe, self.info, self.core)
+
+    def test_original_offset_alone_cannot_validate_a_fabricated_dword(self):
+        for offset in (0x210, 0x304):
+            with self.subTest(offset=offset):
+                fabricated = {**self.candidate, "observations": [
+                    {"symbol": "CMSG_AUTH_SESSION", "opcode": "0x440003",
+                     "file_offset": offset}
+                ]}
+                with self.assertRaisesRegex(GATE.EvidenceError, "absent at"):
+                    self.report(candidate=fabricated)
+
+    def test_real_section_with_no_matching_word_is_refused(self):
+        fabricated = {**self.candidate, "observations": [
+            {"symbol": "CMSG_AUTH_SESSION", "opcode": "0x440002",
+             "file_offset": 0x220}
+        ]}
+        with self.assertRaisesRegex(GATE.EvidenceError, "absent at"):
+            self.report(candidate=fabricated)
 
     def test_bad_candidate_provenance_rejected_before_sections(self):
         with self.assertRaises(GATE.EvidenceError):
