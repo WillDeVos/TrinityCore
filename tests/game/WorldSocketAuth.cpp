@@ -205,3 +205,109 @@ TEST_CASE("WorldSocket continued-session proof binds connection key, session key
         REQUIRE(differsInWireProof(changed));
     }
 }
+
+
+namespace
+{
+struct FakeTrafficKeySchedule
+{
+    std::array<uint8, 64> Account {};
+    std::array<uint8, 32> Local {};
+    std::array<uint8, 32> Server {};
+    std::array<uint8, 32> SessionSeed {};
+    std::array<uint8, 32> EncryptionSeed {};
+
+    FakeTrafficKeySchedule()
+    {
+        for (std::size_t i = 0; i < Account.size(); ++i)
+            Account[i] = uint8(i);
+        for (std::size_t i = 0; i < Local.size(); ++i)
+        {
+            Local[i] = uint8(i);
+            Server[i] = uint8(i + 32);
+            SessionSeed[i] = uint8(i + 64);
+            EncryptionSeed[i] = uint8(i + 96);
+        }
+    }
+
+    SessionKey DeriveSession() const
+    {
+        return Trinity::WorldSocketAuth::DeriveSessionKey(Account, Local, Server, SessionSeed);
+    }
+
+    std::array<uint8, 32> DeriveEncryption() const
+    {
+        return Trinity::WorldSocketAuth::DeriveEncryptionKey(DeriveSession(), Local, Server, EncryptionSeed);
+    }
+};
+}
+
+TEST_CASE("WorldSocket real 40-byte session schedule and 32-byte packet key match independent SHA512 vectors", "[WorldSocket][71240][Auth]")
+{
+    // Independent Python hashlib/hmac vector using wholly synthetic inputs.
+    // Key schedule: SHA512(Account) -> HMAC(server||local||sessionSeed) ->
+    // SHA512-half-mixer -> 40-byte SessionKey; then
+    // HMAC(SessionKey, local||server||encryptionSeed)[:32].
+    FakeTrafficKeySchedule fake;
+    std::array<uint8, 40> expectedSession = { 0x47, 0x57, 0x6C, 0x55, 0xF4, 0x2C, 0x5C, 0xDA, 0x51, 0x32, 0xD7, 0x48, 0x35, 0xC5, 0x33, 0xCE, 0xEE, 0xB1, 0xE9, 0x87, 0x7B, 0xF0, 0x88, 0xFF, 0xEF, 0xFE, 0x2E, 0x61, 0xA6, 0xA4, 0x7B, 0x40, 0x0F, 0x53, 0xCE, 0xCC, 0xED, 0xB9, 0x3E, 0x22 };
+    std::array<uint8, 32> expectedEncryption = { 0x04, 0xDA, 0xDB, 0x27, 0x46, 0x20, 0xFB, 0x68, 0x12, 0x7A, 0x98, 0xBA, 0x93, 0x3D, 0x2B, 0x88, 0x3E, 0x67, 0x49, 0x60, 0x48, 0x27, 0xFA, 0x1A, 0x51, 0x99, 0x07, 0x89, 0x79, 0x67, 0xF5, 0xE6 };
+    static_assert(SESSION_KEY_LENGTH == 40);
+    REQUIRE(fake.DeriveSession() == expectedSession);
+    REQUIRE(fake.DeriveEncryption() == expectedEncryption);
+
+    SessionKey continuedKey {};
+    for (std::size_t i = 0; i < continuedKey.size(); ++i)
+        continuedKey[i] = uint8(i);
+    std::array<uint8, 32> expectedContinuedEncryption = { 0x0E, 0xB8, 0x6F, 0xCE, 0x54, 0xA5, 0xD5, 0x39, 0xB4, 0x94, 0xF0, 0xAF, 0xAE, 0xFF, 0xBC, 0x00, 0x27, 0x58, 0x43, 0x43, 0xE7, 0xBA, 0x50, 0x09, 0x89, 0x17, 0x21, 0x04, 0xD9, 0x5D, 0xCD, 0x54 };
+    REQUIRE(Trinity::WorldSocketAuth::DeriveEncryptionKey(continuedKey, fake.Local, fake.Server, fake.EncryptionSeed)
+        == expectedContinuedEncryption);
+}
+
+TEST_CASE("WorldSocket traffic keys bind every actual input rather than a guessed 71240 key", "[WorldSocket][71240][Auth]")
+{
+    FakeTrafficKeySchedule baseline;
+    SessionKey const session = baseline.DeriveSession();
+    auto const encrypted = baseline.DeriveEncryption();
+
+    SECTION("64-byte account session key")
+    {
+        auto changed = baseline;
+        changed.Account[63] ^= 0x80;
+        REQUIRE(changed.DeriveSession() != session);
+        REQUIRE(changed.DeriveEncryption() != encrypted);
+    }
+    SECTION("local challenge")
+    {
+        auto changed = baseline;
+        changed.Local[10] ^= 0x40;
+        REQUIRE(changed.DeriveSession() != session);
+        REQUIRE(changed.DeriveEncryption() != encrypted);
+    }
+    SECTION("server challenge")
+    {
+        auto changed = baseline;
+        changed.Server[5] ^= 0x20;
+        REQUIRE(changed.DeriveSession() != session);
+        REQUIRE(changed.DeriveEncryption() != encrypted);
+    }
+    SECTION("session key seed")
+    {
+        auto changed = baseline;
+        changed.SessionSeed[0] ^= 1;
+        REQUIRE(changed.DeriveSession() != session);
+        REQUIRE(changed.DeriveEncryption() != encrypted);
+    }
+    SECTION("encryption seed affects traffic key, not session key")
+    {
+        auto changed = baseline;
+        changed.EncryptionSeed[31] ^= 1;
+        REQUIRE(changed.DeriveSession() == session);
+        REQUIRE(changed.DeriveEncryption() != encrypted);
+    }
+    SECTION("encryption key binds session key")
+    {
+        auto changedSession = session;
+        changedSession[39] ^= 1;
+        REQUIRE(Trinity::WorldSocketAuth::DeriveEncryptionKey(changedSession, baseline.Local, baseline.Server, baseline.EncryptionSeed) != encrypted);
+    }
+}

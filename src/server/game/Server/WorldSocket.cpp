@@ -35,7 +35,6 @@
 #include "RBAC.h"
 #include "RealmList.pb.h"
 #include "ScriptMgr.h"
-#include "SessionKeyGenerator.h"
 #include "World.h"
 #include "WorldPacket.h"
 #include "WorldSession.h"
@@ -708,27 +707,12 @@ void WorldSocket::HandleAuthSessionCallback(WorldPackets::Auth::AuthSession cons
         return;
     }
 
-    Trinity::Crypto::SHA512 keyData;
-    keyData.UpdateData(account.Game.KeyData.data(), account.Game.KeyData.size());
-    keyData.Finalize();
-
-    Trinity::Crypto::HMAC_SHA512 sessionKeyHmac(keyData.GetDigest());
-    sessionKeyHmac.UpdateData(_serverChallenge);
-    sessionKeyHmac.UpdateData(authSession->LocalChallenge);
-    sessionKeyHmac.UpdateData(SessionKeySeed);
-    sessionKeyHmac.Finalize();
-
-    SessionKeyGenerator<Trinity::Crypto::SHA512> sessionKeyGenerator(sessionKeyHmac.GetDigest());
-    sessionKeyGenerator.Generate(_sessionKey.data(), 40);
-
-    Trinity::Crypto::HMAC_SHA512 encryptKeyGen(_sessionKey);
-    encryptKeyGen.UpdateData(authSession->LocalChallenge);
-    encryptKeyGen.UpdateData(_serverChallenge);
-    encryptKeyGen.UpdateData(EncryptionKeySeed);
-    encryptKeyGen.Finalize();
-
-    // only first 32 bytes of the hmac are used
-    memcpy(_encryptKey.data(), encryptKeyGen.GetDigest().data(), 32);
+    // Derive the exact 40-byte traffic session key and then its 32-byte
+    // packet-encryption key; both are independently covered by native vectors.
+    _sessionKey = Trinity::WorldSocketAuth::DeriveSessionKey(
+        account.Game.KeyData, authSession->LocalChallenge, _serverChallenge, SessionKeySeed);
+    _encryptKey = Trinity::WorldSocketAuth::DeriveEncryptionKey(
+        _sessionKey, authSession->LocalChallenge, _serverChallenge, EncryptionKeySeed);
 
     LoginDatabasePreparedStatement* stmt = nullptr;
 
@@ -933,14 +917,8 @@ void WorldSocket::HandleAuthContinuedSessionCallback(WorldPackets::Auth::AuthCon
         return;
     }
 
-    Trinity::Crypto::HMAC_SHA512 encryptKeyGen(_sessionKey);
-    encryptKeyGen.UpdateData(authSession->LocalChallenge);
-    encryptKeyGen.UpdateData(_serverChallenge);
-    encryptKeyGen.UpdateData(EncryptionKeySeed);
-    encryptKeyGen.Finalize();
-
-    // only first 32 bytes of the hmac are used
-    memcpy(_encryptKey.data(), encryptKeyGen.GetDigest().data(), 32);
+    _encryptKey = Trinity::WorldSocketAuth::DeriveEncryptionKey(
+        _sessionKey, authSession->LocalChallenge, _serverChallenge, EncryptionKeySeed);
 
     SendPacketAndLogOpcode(*WorldPackets::Auth::EnterEncryptedMode(_encryptKey, true).Write());
     AsyncRead(Trinity::Net::InvokeReadHandlerCallback<WorldSocket>{ .Socket = this });

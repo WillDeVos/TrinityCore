@@ -8,6 +8,8 @@
 #include "AuthDefines.h"
 #include "CryptoHash.h"
 #include "HMAC.h"
+#include "SessionKeyGenerator.h"
+#include <algorithm>
 #include <array>
 #include <bit>
 
@@ -61,6 +63,53 @@ inline Crypto::HMAC_SHA512::Digest CalculateAuthContinuedSessionProof(
     proof.UpdateData(continuedSessionSeed);
     proof.Finalize();
     return proof.GetDigest();
+}
+
+
+ // Exact primary-session key schedule from WorldSocket::HandleAuthSessionCallback:
+ // this is not the variant-specific build_auth_key and contains no 71240 key.
+ // IMPORTANT: the server challenge is signed before the client challenge here,
+ // unlike the primary AuthSession proof and the encryption-key derivation.
+inline SessionKey DeriveSessionKey(
+    std::array<uint8, 64> const& accountSessionKey,
+    std::array<uint8, 32> const& clientChallenge,
+    std::array<uint8, 32> const& serverChallenge,
+    std::array<uint8, 32> const& sessionKeySeed)
+{
+    Crypto::SHA512 keyData;
+    keyData.UpdateData(accountSessionKey);
+    keyData.Finalize();
+
+    Crypto::HMAC_SHA512 sessionKeyHmac(keyData.GetDigest());
+    sessionKeyHmac.UpdateData(serverChallenge);
+    sessionKeyHmac.UpdateData(clientChallenge);
+    sessionKeyHmac.UpdateData(sessionKeySeed);
+    sessionKeyHmac.Finalize();
+
+    SessionKey derivedSessionKey {};
+    SessionKeyGenerator<Crypto::SHA512> generator(sessionKeyHmac.GetDigest());
+    generator.Generate(derivedSessionKey.data(), SESSION_KEY_LENGTH);
+    return derivedSessionKey;
+}
+
+// This key authenticates/encrypts subsequent packet traffic, so its exact
+// 32-byte truncation and order matter before numeric CMSGs can be decoded.
+// It is used by both realm and continued instance sockets.
+inline std::array<uint8, 32> DeriveEncryptionKey(
+    SessionKey const& derivedSessionKey,
+    std::array<uint8, 32> const& clientChallenge,
+    std::array<uint8, 32> const& serverChallenge,
+    std::array<uint8, 32> const& encryptionKeySeed)
+{
+    Crypto::HMAC_SHA512 encryptionHmac(derivedSessionKey);
+    encryptionHmac.UpdateData(clientChallenge);
+    encryptionHmac.UpdateData(serverChallenge);
+    encryptionHmac.UpdateData(encryptionKeySeed);
+    encryptionHmac.Finalize();
+
+    std::array<uint8, 32> encryptionKey {};
+    std::copy_n(encryptionHmac.GetDigest().begin(), encryptionKey.size(), encryptionKey.begin());
+    return encryptionKey;
 }
 
 }
